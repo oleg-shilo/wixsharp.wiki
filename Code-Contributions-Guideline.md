@@ -1,6 +1,3 @@
-
-# Code Contributions Guideline
-
 If you want to contribute to the project then grab the latest code from Git and after you are happy with your implementation create the PullRequest.
 
 As an architectural guide line there are few points that are not necessarily obvious:
@@ -12,7 +9,7 @@ Wix# isn't a C# binding for WiX. It is a new API interface (an adapter) that is 
 Wix# and WiX are ultimately related but they are working on completely different levels and serving very different purpose. This is the reason why Wix# does not deal with many WiX entities (e.g. Component). You can read more about the Wix# fundamental purpose on [InfoQ](http://www.infoq.com/articles/WixSharp)
 
 *<u>_Push XML generation into Wix# entities_</u>*<br>
-When possible place XML emitting routines in the corresponding entities. Initial Wix# code architecture was revolving around Compiler class. Today when the volume of code base is much higher the Compiler.BuildWxs is becoming a heavy wight routine, which is desirable not to overload with new XML emitting functionality. The all recently added types now contain ToXml() method that Compiler is using to obtain the XML. Thus Compiler is mainly responsible for the placement of this XML but not for its generation. The Compiler.ProcessCertificates and Certificate.ToXml is a good example for illustrating the point. The following is the Certificate.ToXml implementation:
+When possible place XML emitting routines in the corresponding entities. Initial Wix# code architecture was revolving around `Compiler` class. Today, when the volume of the codebase is much higher the `Compiler.BuildWxs` is becoming a heavy weight routine. Thus, it's desirable not to overload it with new XML emitting functionality. All recently added types  contain `ToXml()` method that `Compiler` is using to obtain the XML. Thus `Compiler` is mainly responsible for the placement of this XML but not for its generation. The `Compiler.ProcessCertificates` and `Certificate.ToXml` is a good example for illustrating the point. The following is the `Certificate.ToXml` implementation:
 
 ```C#
 public XContainer[] ToXml()
@@ -33,9 +30,8 @@ public XContainer[] ToXml()
 }
 ```
 
-
-*<u>_Benefit from an extensive XML manipulation Wix# API_</u>*<br>
-The Wix# XML fluent method extensions allow simple XML manipulations without dealing with namespaces. Thus all lookup operations are based on the matching LocalNames instead of Names. For all practical reasons it is much more convenient then specifying the namespaces all the time. The extensions map all major lookup operations: 
+*<u>_Take advantage from an extensive XML manipulation Wix# API_</u>*<br>
+The Wix# XML fluent method extensions allow simple XML manipulations without dealing with namespaces. Thus all lookup operations are based on the matching LocalNames instead of Names. For all practical reasons it is more convenient than specifying the namespaces all the time. The extensions map all major lookup operations: 
 
 ```C#
 //XContainer.Single equivalent
@@ -48,7 +44,7 @@ document.FindAll("Package");
 document.Select("Wix/Product/Package");
 ```
 
-The SetAttribute extension is smart enough to decide if the attribute needs to be created, updated or not changed depending on its existence and the value passed by the developer.  SetAttribute can process key/value pair(s). It also handles nullables (e.g. bool? is not added/set unless it has a value). And it also translates bool into a WiX compatible "yes/no":
+The `SetAttribute` extension is smart enough to decide if the attribute needs to be created, updated or not changed depending on its existence and the value passed by the developer.  `SetAttribute` can process key/value pair(s). It also handles nullables (e.g. `bool?` is not added/set unless it has a value). And it also translates bool into a WiX compatible "yes/no":
 
 ```C#
 //This is an extended fluent version of XElement.SetAttributeValue
