@@ -9,11 +9,11 @@ While most of the deployment scenarios reflected in the product samples are self
 * [Working with registry](#working-with-registry)
 * [Windows Services](#windows-services)
 * [.NET prerequisite](#net-prerequisite)
-* [.NET compatibility]()
-* [Including files dynamically (working with wild card source location)]()
-* [Product upgrades]()
-* [Working with environment variables]()
-* [Properties]()
+* [.NET compatibility](#net-compatibility)
+* [Including files dynamically (working with wild card source location)](#including-files-dynamically-working-with-wild-card-source-location)
+* [Product upgrades](#product-upgrades)
+* [Working with environment variables](#working-with-environment-variables)
+* [Properties](#properties)
 * [Deferred actions]()
 * [x64 components]()
 * [Managed Custom Actions]()
@@ -169,10 +169,10 @@ project.SetNetFxPrerequisite("NETFRAMEWORK30_SP_LEVEL and NOT NETFRAMEWORK30_SP_
 ```
 The full list of properties and values for can be found here:  http://wixtoolset.org/documentation/manual/v3/customactions/wixnetfxextension.html
 
-.NET compatibility
+### .NET compatibility
 
 WixSharp.dll, which implements built-in Custom Actions and Standard UI Dialogs, is compiled against .NET v3.5. There is a good reason for this. This version represents a good compromise between functionality and availability on the potential target systems. Of course it doesn't mean that you can now only build msi that targets systems hosting .NET v3.5. No. The by default Wix# will pack any embedded assembly with the app.config file that controls how the assembly will be hosted on the target system during the installation. The same config file also controls CLR compatibility. The below is the default config file content:
-
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
     <startup useLegacyV2RuntimeActivationPolicy="true">
@@ -184,18 +184,20 @@ WixSharp.dll, which implements built-in Custom Actions and Standard UI Dialogs, 
         <supportedRuntime version="v1.1.4322"/>
     </startup>
 </configuration>
+```
 However if for whatever reason the default config file is not suitable for your case you can specify any config file of your choice:
-
+```C#
 project.CAConfigFile = "app.config";
+```
 Note there was at least one compatibility issue report regarding external UI setup being run on .NET 4.6 target system: http://wixsharp.codeplex.com/discussions/645142
 
-Including files dynamically (working with wild card source location)
-Sample: LaunchConditions, Release Folder, WildCard Files
+### Including files dynamically (working with wild card source location)
+_Sample: LaunchConditions, Release Folder, WildCard Files_
 
 Dealing with the static file structure (to be deployed) is straight forward. However in many cases you may want include in your MSI different sets of files depending on various conditions. For example you create the Wix# project for deploying all files from the Release folder of the Visual Studio project. Once you defined Wix# build script you don't want to update it every time your VS project is changed (e.g. )
 
 Sometimes the set of files to be installed is a subject to the application (to be installed) configuration. For example every new release can contain different set of the dlls or the documentation files. It would very impractical to redefine the Wix# Project every time the new release setup file is to be built. Wix# allows dynamic inclusion of the files in the project by using Files class with the wildcard path definition:
-
+```c#
 var project =
     new Project("MyProduct",
         new Dir(@"%ProgramFiles%\My Company\My Product",
@@ -203,11 +205,13 @@ var project =
             new ExeFileShortcut("Uninstall My Product", 
                                 "[System64Folder]msiexec.exe", 
                                 "/x [ProductCode]")));
+```
 The code sample above shows how to include into project all files from the 'Release' folder and all it's subfolders. The Files constructor accepts exclusion attributes making it a convenient option for processing the Visual Studio build directories:
-
-new Files(@"Release\*.*", "*.pdb", "*.obj"),
-NOTE: It is important to remember that the wild cards are resolved into a collection of files during the Compiler.Build call. Thus if you want to aqccess any of these files before calling Compiler.Build you need to to trigger resolving the wildcard definitions explicitly. The following code snippet shows how to ensure the executable form the release folder will have the corresponding shortcut file created during the installation:  
-
+```C#
+new Files(@"Release\*.*", "*.pdb", "*.obj"),...
+```
+NOTE: It is important to remember that the wild cards are resolved into a collection of files during the `Compiler.Build` call. Thus if you want to aqccess any of these files before calling Compiler.Build you need to to trigger resolving the wildcard definitions explicitly. The following code snippet shows how to ensure the executable form the release folder will have the corresponding shortcut file created during the installation:  
+```c#
 project.ResolveWildCards()
        .FindFile((f) => f.Name.EndsWith("MyApp.exe"))
        .First()
@@ -215,69 +219,69 @@ project.ResolveWildCards()
                                new FileShortcut("MyApp.exe", "INSTALLDIR"),
                                new FileShortcut("MyApp.exe", "%Desktop%")
                            };
-When you need to have more control over the project subdirectories generation during resolving the wild cards you may want to use DirFiles class. It is a logical equivalent of Files class except it only collects the files from the top directory:
-
+```
+When you need to have more control over the project subdirectories generation during resolving the wild cards you may want to use `DirFiles` class. It is a logical equivalent of Files class except it only collects the files from the top directory:
+```C#
 new Project("MyProduct",
     new Dir(@"%ProgramFiles%\MyCompany\MyProduct",
         new DirFiles(@"\\BuildServer\MyProduct\LatestRelease\*.*"),
         new Dir("Docs", 
             new DirFiles(@"\\DocumentationServer\MyProduct\*.chm"),
- 
- 
+``` 
 
-Product upgrades
-Sample: MajorUpgrade1,MajorUpgrade2
+### Product upgrades
+_Sample: MajorUpgrade1,MajorUpgrade2_
 
-Upgrading is a relatively simple deployment concept. However its MSI implementation is a bit convoluted and not very intuitive. Wix# allows handling the upgrade scenarion in a relatively simple way. Working with the product identities is described in the 'Identities and Naming' section and this section covers the actual upgrade implementation.
+Upgrading is a relatively simple deployment concept. However its MSI implementation is a bit convoluted and not very intuitive. Wix# allows handling the upgrade scenario in a relatively simple way. Working with the product identities is described in the 'Identities and Naming' section and this section covers the actual upgrade implementation.
 
-MSI recognizes Major and Minor upgrade scenarios. However the practical application of Minor Upgrades is practically non existent and the latest MS deployment technology ClickOnce does not even allow any equivalent of MinorUpgrad.
+MSI recognizes _Major _and _Minor Upgrade_ scenarios. However the practical application of _Minor Upgrades_ is almost non existent and the latest MS deployment technology ClickOnce does not even allow any equivalent of _Minor Upgrade_.
 
 Wix# API provides a special class MajorUpgradeStrategy that defines the upgrade model desired for your product. It includes (as per MSI specification):
 - Range of the versions allowed to be upgraded by your msi (UpgradeVersions)  
 - Range of the versions forbidden to be upgraded by your msi (PreventDowngradingVersions)  
 - Error message to be displayed on the restricted downgrade attempt (NewerProductInstalledErrorMessage)
 
-In the wast majority of case upgrades are not concerned about the specific versions and can be expressed by a single statement: "Upgrade if the installed version is older".
+In the vast majority of case upgrades are not concerned about the specific versions and can be expressed by a single statement: "Upgrade if the installed version is older".
 
-This can be codded as follows:
-
+This can be coded as follows:
+```C#
 project.MajorUpgradeStrategy = new MajorUpgradeStrategy
 {
     UpgradeVersions = VersionRange.OlderThanThis,
     PreventDowngradingVersions = VersionRange.NewerThanThis,
     NewerProductInstalledErrorMessage = "Newer version already installed"
 };
-In fact MajorUpgradeStrategy already has the code predefined as Default so the code above can be further simplified:
-
+```
+In fact `MajorUpgradeStrategy` already has the code predefined as Default so the code above can be further simplified:
+```C#
 project.MajorUpgradeStrategy = MajorUpgradeStrategy.Default
-
+```
 Note: Note: MajorUpgradeStrategy yields WiX UpgradeVersion element, which is arguably the most comprehensive upgrade definition. However in the later versions of WiX a simplified upgrade definition has been introduced. It relies on MajorUpgrade WiX element. For most of the upgrade scenarios you will find MajorUpgrade allows achieve the same result with much less effort. Wix# supports MajorUpgrade element via MajorUpgrade member:
-
+```C#
 project.MajorUpgrade = new MajorUpgrade
 {    
     Schedule = UpgradeSchedule.afterInstallInitialize,
     DowngradeErrorMessage = "A later version of [ProductName] is already installed. Setup will now exit."
 };
-
+```
  
-
-Working with environment variables
-Sample: EnvVariables
+### Working with environment variables
+_Sample: EnvVariables_
 
 Wix# support for environment variables includes both handling the build environment variables during the MSI authoring and deployment of the environment variables on the target system.
 
-Compile Time
+_<u>Compile Time</u>_
 You can embed environment variables in any path value of the project or Dir/File property:
-
+```C#
 new Dir(@"%ProgramFiles%\My Company\My Product",
     new File(@"%bin%\MyApp.exe"),
 ...
 project.OutDir = @"%LATEST_RELEASE%\MSI";
 project.SourceBaseDir = "%LATEST_RELEASE%";
- 
-Deploy time
+```
+_<u>Deploy Time</u>_
 The support for deploying environment variables is fairly consistent with the WiX model for environment variables:
-
+```C#
 var project =
     new Project("MyProduct",
         ...
@@ -285,24 +289,29 @@ var project =
         new EnvironmentVariable("PATH", "[INSTALLDIR]") 
         { Part = EnvVarPart.last });
  
+```
 
-Properties
-Sample: Properties, PropertyRef, SetPropertiesWith Wix# implementing properties is straight forward:
+### Properties
+_Sample: Properties, PropertyRef, SetPropertiesWith_ 
 
+Wix# implementing properties is straightforward:
+```C#
 var project =
     new Project("MyProduct",
         ...
         new Property("Gritting", "Hello World!"),
         new Property("Title", "Properties Test Setup"),
+```
 However the code above is only appropriate for setting the properties to the hardcoded values but not to the values that include references to other properties. MSI/WiX prohibits this and requires a custom action instead. With Wix# this problem is solved with the syntax very similar to the code above:
-
+```C#
 var project =
     new Project("MyProduct",
         ...
         new Property("Gritting", "Hello World!"),
         new SetPropertyAction("Title", "[PRODUCT_NAME] Setup"),
-And of course you can always set the property to any value if you do this from the ManagedCustomAction:
-
+```
+And of course you can always set the property to any value if you do this from the `ManagedCustomAction`:
+```C#
 [CustomAction]
 public static ActionResult OnInstallStart(Session session)
 {
@@ -310,10 +319,12 @@ public static ActionResult OnInstallStart(Session session)
 
     return ActionResult.Success;
 }
+```
 Referencing any external property can be achieved with PropertyRef class:
-
+```C#
 var project = new Project("Setup",
                   new PropertyRef("NETFRAMEWORK20"),
+```
 Property "NETFRAMEWORK20" is defined and initialized by the WiX framework outside of the user code.
 
 Deferred actions
