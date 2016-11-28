@@ -1,0 +1,77 @@
+## WixSharp Installation
+
+Building MSI with Wix# is quite simple. But first you need prepare your building environment: 
+
+* Download (and extract) Wix# binaries from the [Releases](https://github.com/oleg-shilo/wixsharp/releases) section. You may but don’t have to download WiX as Wix# package already contains compatible copy of WiX.
+* If you don't have WiX installed, create environment variable WIXSHARP_WIXDIR pointing to the WiX ‘bin’ folder
+  - you can do it either manually. Normally the ‘bin’ path is `<WixSharp>\Wix_bin\bin`
+  - or you can just execute install.cmd from the Wix# package
+You will need to ensure that `WIXSHARP_WIXDIR` was properly creates as otherwise Wix# may not be able to find WiX compilers.
+
+_<u>*WiX Toolset installation*</u>_
+
+Wix# does require WiX binaries (compilers, linkers etc.). Wix# is capable of automatically finding WiX tools only if WiX Toolset installed. In all other cases you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
+
+>_WiX binaries can be brought to the build environment by either installing WiX Toolset, downloading Wix# suite or by adding WixSharp.wix.bin NuGet package to your project. For bringing WiX Tools from NuGet use `Install-Package WixSharp.wix.bin` command._ 
+
+Now you can build your MSIs. As an example let’s create a simple MSI for installing MyApp.exe and readme.txt files.
+```
+Target destination:  
+    [Program Files]\My Company\My Product
+
+Files to deploy:
+    <root>\Files\Docs\readme.txt<br>
+    <root>\Files\Bin\MyApp.exe
+```
+**<u>Step 1</u>**<br/>
+In the root folder create setup.cs file (build script) containing the following code:
+```C#
+using System;
+using WixSharp;
+  
+class Script 
+{
+    static public void Main()
+    {
+        var project = new Project("MyProduct",
+                          new Dir(@"%ProgramFiles%\My Company\My Product",
+                              new File(@"Files\Docs\readme.txt"),
+                              new File(@"Files\Bin\MyApp.exe")));
+ 
+        project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
+ 
+        Compiler.BuildMsi(project);
+    }
+} 
+``` 
+
+**<u>Step 2</u>**<br/>
+Now you need to execute setup.cs script. It can be bone using one of the following techniques:
+* _**Building with CS-Script**_<br/>
+  - Place both cscs.exe and WixSharp.dll from WixSharp package in the <root> directory.
+  - Run “cscs.exe setup.cs” from command prompt or batch file
+  ![Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/cmd.png)
+
+* _**Building with Notepad++**_<br/>
+  - Enable [CS-Script plugin](https://csscriptnpp.codeplex.com/) in Notepad++
+  ![CSScript.Npp](http://www.csscript.net/npp/plugin_manager.png)
+  * Place WixSharp.dll from WixSharp [package](https://github.com/oleg-shilo/wixsharp/releases) in the root directory.<br>
+Alternatively you can instruct Notepad++ to download the dll from the NuGet server by placing `//css_nuget directive` at the top of your script:
+  ```C#
+//css_nuget WixSharp.bin;
+//css_ref System.Core.dll;
+using System;
+using WixSharp;
+...
+```
+  * Load setup.cs in Notepad++ and press F5.
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/css_npp.png)
+ 
+* _**Building with Visual Studio**_<br>
+ - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
+ - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
+ - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
+ - If In the project properties ensure ‘Target framework’ is set to v3.5. _Strictly speaking you can set it to any version. "3.5" is arguebly the safest choice as this version most likely is present on all deployment targets._ 
+  ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/vs_version.png)
+ - Build/Rebuild project
+
