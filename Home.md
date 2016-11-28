@@ -40,4 +40,12 @@ Extensive collection of the code samples (<WixSharp>\Samples) from release packa
   * [Managed Setup](https://wixsharp.codeplex.com/wikipage?title=Managed%20Setup) - a must read Wix# architecture overview
 
 * [_**Code Contribution Guideline**_](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)<br>
-A small set of development points to assist developers with contributing to the Wix# project
+A small set of development points to assist developers with contributing to the Wix# project.
+
+___
+
+**_Additional/External Documentation:_**
+
+* [CodeProject article about Wix# engine](http://www.codeproject.com/KB/install/WixSharpArticle.aspx) 
+* [CodeProject article about Wix# UI Extensions](http://www.codeproject.com/Articles/804584/Wixsharp-WixSharp-UI-Extensions)
+* [Oleg Shilo interview for InfoQ](http://www.infoq.com/articles/WixSharp)
