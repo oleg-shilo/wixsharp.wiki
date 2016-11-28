@@ -1,6 +1,3 @@
-
-# _**Managed Setup Model**_
-
 _All samples in this document are from the '<Wix#>\Samples\Managed UI' folder._
 _All of the samples are also reflected in the Visual Studio templates available as a "[WixSharp Project Templates](https://wixsharp.codeplex.com/wikipage?title=Visual%20Studio%20Project%20Templates)" extension._
 
