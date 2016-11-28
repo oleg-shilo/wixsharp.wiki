@@ -14,9 +14,9 @@ While most of the deployment scenarios reflected in the product samples are self
 * [Product upgrades](#product-upgrades)
 * [Working with environment variables](#working-with-environment-variables)
 * [Properties](#properties)
-* [Deferred actions](Deferred-actions)
-* [x64 components]()
-* [Managed Custom Actions]()
+* [Deferred actions](#deferred-actions)
+* [x64 components](#x64-components)
+* [Managed Custom Actions](#managed-custom-actions)
 * [Skipping UI Dialogs]()
 * [Injecting Custom WinForm dialog]()
 * [Complete Custom External UI]()
@@ -463,30 +463,32 @@ public static ActionResult MyAction(Session session)
 _Sample: Skip_UIDialog_
 
 Modifying one of the predefined the UI dialogs sequences is relatively simple with WiX. For example skipping the Licence Agreement dialog can be achieved with the following WiX statement:
-
+```xml
 <UI>
     <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" 
              Value="InstallDirDlg"   Order="5">1</Publish>
     <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" 
              Value="WelcomeDlg"   Order="5">1</Publish>
 </UI>
-The equivalent Wix# statement semantically is very similar. The DialogSequence is a dedicate class for re-wiring UI dialogs sequence.  You can use it to connect ("sort circuit") the dialogs by associating OnClick actions of Next and Back buttons of the dialogs to be connected:
-
+```
+The equivalent Wix# statement semantically is very similar. The `DialogSequence` is a dedicated class for re-wiring UI dialogs sequence.  You can use it to connect ("short circuit") the dialogs by associating OnClick actions of Next and Back buttons of the dialogs to be connected:
+```C#
 project.CustomUI = 
         new DialogSequence()
            .On(Dialogs.WelcomeDlg, Buttons.Next, 
                new ShowDialog(Dialogs.InstallDirDlg))
            .On(Dialogs.InstallDirDlg, Buttons.Back, 
                new ShowDialog(Dialogs.WelcomeDlg));
- 
+``` 
 
-Injecting Custom WinForm dialog
-Sample: Custom_UI/CustomCLRDialog
+### Injecting Custom WinForm dialog
+_Sample: Custom_UI/CustomCLRDialog_
 
 It is also possible to inject a dialog in the predefined UI dialogs sequences. There are two possibilities for that:
 
-Native MSI UI Dialog
-Managed WinForm UI Dialog
+* Native MSI UI Dialog
+* Managed WinForm UI Dialog
+
 Support for building native a MSI UI is was available on in the earlier releases of Wix# as an experimental feature and no longer supported. It has been superseded by the "Embedded UI" feature available in v1.0.22.0 and higher. Though Wix# suite contains CustomMSIDialog sample that demonstrates the technique.
 
 Injecting a managed WinForm dialog from other hand represents more practical value as functionality wise WinForms are far superior to native MSI UI and much easier to work with. The image below is the custom dialog from the CustomCLRDialog sample:
@@ -504,8 +506,8 @@ project.InjectClrDialog("ShowCustomDialog",
                         NativeDialogs.VerifyReadyDlg);
 Arguable the "Embedded UI" (particularly Managed Standard UI Managed Standard UI) offers a much simpler development model with even greater functionality.
 
-Complete Custom External UI 
-Sample: External_UI/ConsoleSetup, External_UI/WinFormsSetup, External_UI/WpfSetup 
+### Complete Custom External UI 
+_Sample: External_UI/ConsoleSetup, External_UI/WinFormsSetup, External_UI/WpfSetup _
 
 However the ultimate UI power comes with the External UI MSI architecture. MSI allows delegating interaction to the external process while maintaining the runtime communication between the external UI and MSI runtime via dedicated MSI Interop interface.
 
@@ -539,8 +541,8 @@ It is important to note that the MSI External UI model separates completely UI, 
 
 Note that Wix# provide an extremely thin abstraction layer between the user routine and MSI runtime API thus in many cases you may have to deal with the MSI Interop directly. 
 
-Burn bootstrapper
-Sample: Bootstrapper/WixBootstrapper* 
+### Burn bootstrapper
+_Sample: Bootstrapper/WixBootstrapper*_ 
 
 Wix# allows defining the setup bundle for building a singe file bootstrapper for installing multiple products:
 
@@ -587,8 +589,8 @@ If primary package Id is not defined then the last package will be treated as th
 
 Some user feedback on Burn integration has been captured and reflected in this discussion. It is highly recommended that you read this discussion particularly if you are planing to build a custom msi and/or bootstrapper UI. However if you are using SilentBootstraper then it is a must-reading.
 
-Embedded UI 
-Sample: Custom_UI/EmbeddedUI, Custom_UI/EmbeddedUI_WPF 
+### Embedded UI 
+_Sample: Custom_UI/EmbeddedUI, Custom_UI/EmbeddedUI_WPF_ 
 
 Embedded UI is nothing else but an external UI embedded into MSI so there is no need to distribute separately. A single msi file is fully sufficient for installing the product. Thanks WiX team the integration is simple and straight forward. You just need to build the assembly implements Microsoft.Deployment.WindowsInstaller.IEmbeddedUI interface and then assign Wix# EmbeddedUI member to that assembly:
 
@@ -597,7 +599,7 @@ Wix# suite comes with the EmbeddedUI and EmbeddedUI_WPF samples , which are base
 
  
 
-Embedded UI limitations
+### Embedded UI limitations
 Note that Embedded UI runs instead of the InstallUISequence, so results of standard actions like AppSearch and costing cannot be used in your embedded UI assembly. This is the nature of the MSI Embedded UI architecture. The following blog contains a good description of this constrain: Fun with MSIEmbeddedChainer.  
 
 Note that MSI support for EmbeddedUI is available beginning with Windows Installer 4.5. Thus any OS with earlier version of Windows Installer services (e.g. WinXP) will ignore any EmbeddedUI elements (see this MSDN article). Though you can still do Injecting Custom WinForm dialog.
@@ -644,8 +646,8 @@ bool installed = AppSearch.IsProductInstalled("<GUID>");
 string[] products = AppSearch.GetProducts();
  
 
-Managed (Standard) UI 
-Sample: Managed Setup/CustomUIDialog, Managed Setup/CustomUISequence 
+### Managed (Standard) UI 
+_Sample: Managed Setup/CustomUIDialog, Managed Setup/CustomUISequence _
 
 Managed UI is a recommended Wix# UI customization approach. It is a part of the  Managed Setup API model. It is highly recommended that you read the Managed Setup documentation before choosing your MSI authoring development direction. 
 
