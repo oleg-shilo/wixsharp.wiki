@@ -1,3 +1,5 @@
+# Building MSI – Step by step tutorial
+
 ## WixSharp Installation
 
 Building MSI with Wix# is quite simple. But first you need prepare your building environment: 
