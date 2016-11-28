@@ -1,30 +1,31 @@
-## Overview
+# Overview
 * [Part 1 - Authoring MSI](https://github.com/oleg-shilo/wixsharp/wiki/Developer's-Guide) 
 * Part 2 - Deployment scenarios (this document)
 
-***
+## Deployment scenarios
 While most of the deployment scenarios reflected in the product samples are self-explanatory some of them may benefit from some extra explanations:
 
-Identities and Naming
-Working with registry
-Windows Services
-.NET prerequisite
-.NET compatibility
-Including files dynamically (working with wild card source location)
-Product upgrades
-Working with environment variables
-Properties
-Deferred actions
-x64 components
-Managed Custom Actions
-Skipping UI Dialogs
-Injecting Custom WinForm dialog
-Complete Custom External UI
-Burn bootstrapper
-Embedded UI
-Embedded UI limitations
-Managed (Standard) UI
-Identities and Naming
+* [Identities and Naming](#identities-and-naming)
+* [Working with registry](#working-with-registry)
+* [Windows Services](#windows-services)
+* [.NET prerequisite](#net-prerequisite)
+* [.NET compatibility]()
+* [Including files dynamically (working with wild card source location)]()
+* [Product upgrades]()
+* [Working with environment variables]()
+* [Properties]()
+* [Deferred actions]()
+* [x64 components]()
+* [Managed Custom Actions]()
+* [Skipping UI Dialogs]()
+* [Injecting Custom WinForm dialog]()
+* [Complete Custom External UI]()
+* [Burn bootstrapper]()
+* [Embedded UI]()
+* [Embedded UI limitations]()
+* [Managed (Standard) UI]()
+
+### Identities and Naming
 
 Many of the MSI concepts are not very intuitive and over complicated. One of the the biggest MSI blunder is the deployment identities. For example, one would think that MSI identity ProductId uniquely identifies a product. And when you hear 'product' you may immediately think of Notepad++, Visual Studio 2015 or Windows 10... However in MSI domain ProductId is a unique identifier of a single msi file. Thus two msi for Notepad++ v6.7.4 and v6.7.5 have different ProductIds even if they are  deploying the same product Notepad++.
 
@@ -33,7 +34,7 @@ From the other hand, ProductUpgradeCode may seem like something that associated 
 MSI is using ProductUpgradeCode implement upgrades. It is in fact a vital component, without which it is impossible to define relationship between different versions of the same product. And yet... MSI considers it as optional. Meaning that MSI built with the default settings  installs the product that is impossible to upgrade ever. You can remove it and install a new version manually but you cannot upgrade it.
 
 Wix# is trying to bring some order in all this. Instead of already taken ProductId and UpgradeCode (which are still available if required) it introduces on ProductGUID (Project.GUID). Wix# compiler uses Project.GUID as a seed for deterministic auto-generation of both product Id and UpgradeCode. Thus you can have your deployment for two versions of the product as follows:
-
+```C#
 //script AB
 project.new Version("1.0.0.0");
 project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
@@ -41,65 +42,67 @@ project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
 //script B
 project.new Version("2.0.0.0");
 project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
-
+```
 The both produced msi files will have the same ProductUpgradeCode and unique ProductId exactly as MSI requires. In fact, if you are building a one off msi you can even skip assigning Project.GUID and Wix# will use a random one. Unconditional initialization of UpgradeCode by Wix# compiler also allows every msi produced with it to be 'upgradable'.
 
 Naming it is another form of identity of the MSI/WiX entities. For example MSI/WiX requires ever directory to have both Name and Id. Id is used as an internal reference and the name is used as the name of the directory created on the target system after deployment. Wix# allows omitting use of Id in C# code:  
-
+```C#
 new Project("MyProduct",
     new Dir(@"%ProgramFiles%\My Company\My Product",
         new File(@"Files\Bin\MyApp.exe"),
         new Dir("Docs",
             new File(@"Files\Docs\Manual.txt"))));
+```
 In the sample above the Ids are auto-generated from the entity names. The Id generation algorithm takes care about possible Id duplications by using special suffixes. The auto-Ids are generated on the first access thus various Id evaluations in your code (e.g. if (file.Id.EndsWith("Services.exe"))) may affect on the final Id allocation outcome.
 
 Thus if you are really need to have 100% deterministic id allocation deterministic you may want to use explicit Ids:
-
+```C#
 new Project("MyProduct",
     new Dir(new Id("PRODUCT_INSTALLDIR"), @"%ProgramFiles%\My Company\My Product",
         new File(new Id("App_File"), @"Files\Bin\MyApp.exe"),
         new Dir("Manual",
             new File(new Id("Manual_File"), @"Files\Docs\Manual.txt"))));
-            
-Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See "Explicit IDs" sample for details.
+```            
+Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See `Explicit IDs` sample for details.
 
-The target install directory has special importance. The install directory is a the first directory containing the files to be installed. In the code sample above it will be "%ProgramFiles%\My Company\My Product". And if user doesn't specify the Id for the install directory Wix# always assigned it to the "INSTALLDIR".
+The target install directory has special importance. The install directory is a the first directory containing the files to be installed. In the code sample above it will be `%ProgramFiles%/My Company/My Product`. And if user doesn't specify the Id for the install directory Wix# always assigned it to the `INSTALLDIR`.
 
-Working with registry
-Sample: Registry
+### Working with registry
+_Sample: Registry_
 
 When deploying registry entries you have the option to add the registry values one by one or you can import the values from the registry file:
-
+```C#
 var project =
     new Project("MyProduct",
         ...
         new RegFile("MyProduct.reg"), 
         new RegValue(RegistryHive.LocalMachine, @"Software\.....         
         new RegValue(RegistryHive.LocalMachine @"Software\.....
+```
 When importing the registry file it is important to remember that not all the types of the reg file are supported by MSI. Only the following reg file values can be mapped to the MSI registry value types:
-
+```
 DWORD
 REG_BINARY
 REG_EXPAND_SZ
 REG_MULTI_SZ
 REG_SZ
-
-By default Wix# compiler will throw an exception if unsupported registry value type is found but this behaviour can be overwritten by setting the RegFileImporter.SkipUnknownTypes flag.
+```
+By default Wix# compiler will throw an exception if unsupported registry value type is found but this behaviour can be overwritten by setting the `RegFileImporter.SkipUnknownTypes` flag.
 
 You also have an option to import all RegValues form the regfile manually and then add them to the project either one by one or as the whole collection.
+```C#
+RegValue[] values = Tasks.ImportRegFile("MyProduct.reg");
+...
+var project = new Project("MyProduct", values.ToWObject(), ...
+//or 
+project.ImportRegFile("MyProduct.reg");
+``` 
 
-   RegValue[] values = Tasks.ImportRegFile("MyProduct.reg");
-   ...
-   var project = new Project("MyProduct", values.ToWObject(), ...
-   //or 
-   project.ImportRegFile("MyProduct.reg");
- 
-
-Windows Services
-Sample: WinService\With_InstrallUtil; WinService\With_WiX
+### Windows Services
+_Sample: WinService/With_InstrallUtil; WinService/With_WiX_
 
 Installing windows services can be done either by using built-in standard .NET installUtil.exe. Wix# implemented dedicated routines for installing/uninstalling and starting/stopping windows services. If you decide to deploy the service this way you need to call the service control routine from the custom action:
-
+```C#
 var project =
     new Project("My Product",
         new Dir(@"%ProgramFiles%\My Company\My Product",
@@ -128,8 +131,9 @@ public class CustomActions
         });
     }
     ...
+```
 Alternatively you can deploy windows service using native WiX functionality. In many cases you would prefer this service deployment model as it is fully consistent with the WiX recommended practices.
-
+```C#
 File service;
 var project =
     new Project("My Product",
@@ -143,13 +147,13 @@ service.ServiceInstaller = new ServiceInstaller
                                 StopOn = SvcEvent.InstallUninstall_Wait,
                                 RemoveOn = SvcEvent.Uninstall_Wait,
                             };
-  
+```
 
-.NET prerequisite
-Sample: LaunchConditions
+### .NET prerequisite
+_Sample: LaunchConditions_
 
-There are various ways of validating that a specific version of .NET is present on the target system. The recommended one is by calling SetNetFxPrerequisite of the project. When calling this method you should pass the string expression representing a presence of the desired verion of .NET. This in turn sets the corresponding LaunchConditions based on the corresponding property of the WiX NetFxExtension extension: 
-
+There are various ways of validating that a specific version of .NET is present on the target system. The recommended one is by calling `SetNetFxPrerequisite `of the project. When calling this method you should pass the string expression representing a presence of the desired version of .NET. This in turn sets the corresponding LaunchConditions based on the corresponding property of the WiX `NetFxExtension` extension: 
+```C#
 var project = new Project("Setup",
     new Dir(@"%ProgramFiles%\My Company\My Product",
         new File(@"Files\MyApp.exe")));
@@ -157,11 +161,13 @@ var project = new Project("Setup",
 project.SetNetFxPrerequisite("NETFRAMEWORK20='#1'");
  
 Compiler.BuildMsi(project);
+```
 Though in some cases the conditions can be more complicated:
-
+```C#
 project.SetNetFxPrerequisite("NETFRAMEWORK45 >= '#378389'", ...);
 project.SetNetFxPrerequisite("NETFRAMEWORK30_SP_LEVEL and NOT NETFRAMEWORK30_SP_LEVEL='#0'", ...);
-The full list of properties and values for can be found here http://wixtoolset.org/documentation/manual/v3/customactions/wixnetfxextension.html
+```
+The full list of properties and values for can be found here:  http://wixtoolset.org/documentation/manual/v3/customactions/wixnetfxextension.html
 
 .NET compatibility
 
