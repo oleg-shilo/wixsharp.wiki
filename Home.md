@@ -1,3 +1,4 @@
+## Wix# (WixSharp)   managed interface for WiX
 _The project is currently being prepared for migration to GitHub from CodePlex: [Wix#](https://wixsharp.codeplex.com/). Thus some links may still point to CodeProject Wiki articles._
 
 >_The first publicly available version of Wix# was published in 2009 on CodeProject. The original [CodeProject article](http://www.codeproject.com/KB/install/WixSharpArticle.aspx) along with this [interview for InfoQ](http://www.infoq.com/articles/WixSharp) offer the best explanations of the reasons behind Wix#. They describe very well the problems and common deployment challenges that Wix# is trying to solve. They also provides a good overview of the existing deployment authoring solutions and approaches._
