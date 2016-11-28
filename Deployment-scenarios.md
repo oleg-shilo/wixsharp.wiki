@@ -270,7 +270,7 @@ _Sample: EnvVariables_
 
 Wix# support for environment variables includes both handling the build environment variables during the MSI authoring and deployment of the environment variables on the target system.
 
-_<u>Compile Time</u>_
+_<u>Compile Time</u>_<br>
 You can embed environment variables in any path value of the project or Dir/File property:
 ```C#
 new Dir(@"%ProgramFiles%\My Company\My Product",
@@ -279,7 +279,7 @@ new Dir(@"%ProgramFiles%\My Company\My Product",
 project.OutDir = @"%LATEST_RELEASE%\MSI";
 project.SourceBaseDir = "%LATEST_RELEASE%";
 ```
-_<u>Deploy Time</u>_
+_<u>Deploy Time</u>_<br>
 The support for deploying environment variables is fairly consistent with the WiX model for environment variables:
 ```C#
 var project =
@@ -513,7 +513,7 @@ However the ultimate UI power comes with the External UI MSI architecture. MSI a
 
 This is the most flexible UI technique available as there is no restriction at all on how your UI implemented and how it is hosted at runtime. It can be anything. It can be a WPF, WinForm or even a console application for that matter. The topic is covered in details in this {CodeProject article}(http://www.codeproject.com/Articles/804584/Wixsharp-WixSharp-UI-Extensions). The following is a custom WPF UI from the WpfSetup sample:
 
-![image](![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wpf_ui.png))
+![image](![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wpf_ui.png)
 
 WixSharp provides a lean interface for integrating the UI application. This is the fragment of the WinForm based setup  sample:
 ```C#
