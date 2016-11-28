@@ -17,13 +17,13 @@ While most of the deployment scenarios reflected in the product samples are self
 * [Deferred actions](#deferred-actions)
 * [x64 components](#x64-components)
 * [Managed Custom Actions](#managed-custom-actions)
-* [Skipping UI Dialogs]()
-* [Injecting Custom WinForm dialog]()
-* [Complete Custom External UI]()
-* [Burn bootstrapper]()
-* [Embedded UI]()
-* [Embedded UI limitations]()
-* [Managed (Standard) UI]()
+* [Skipping UI Dialogs](#skipping-ui-dialogs)
+* [Injecting Custom WinForm dialog](#injecting-custom-winform-dialog)
+* [Complete Custom External UI](#complete-custom-external-ui)
+* [Burn bootstrapper](#burn-bootstrapper)
+* [Embedded UI](#embedded-ui)
+* [Embedded UI limitations](#embedded-ui-limitations)
+* [Managed (Standard) UI](#managed-standard-ui)
 
 ### Identities and Naming
 
@@ -492,26 +492,26 @@ It is also possible to inject a dialog in the predefined UI dialogs sequences. T
 Support for building native a MSI UI is was available on in the earlier releases of Wix# as an experimental feature and no longer supported. It has been superseded by the "Embedded UI" feature available in v1.0.22.0 and higher. Though Wix# suite contains CustomMSIDialog sample that demonstrates the technique.
 
 Injecting a managed WinForm dialog from other hand represents more practical value as functionality wise WinForms are far superior to native MSI UI and much easier to work with. The image below is the custom dialog from the CustomCLRDialog sample:
-
-
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/clrdialog-runtime.png)
 
 Strictly speaking user defined managed dialog is not injected in the UI sequence as MSI cannot understand managed UI. Instead a special managed custom action is scheduled as a first "start up action" of a native dialog. This action hides the native dialog and instead displays the managed dialog. When user presses "Next" button the managed dialog becomes invisible and the native one displayed instead.
 
-  
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/clrdialog.png)
 
 This technique is relatively simple. But it does require a special care when implementing the "injection":
-
+```C#
 project.InjectClrDialog("ShowCustomDialog", 
                         NativeDialogs.InstallDirDlg, 
                         NativeDialogs.VerifyReadyDlg);
-Arguable the "Embedded UI" (particularly Managed Standard UI Managed Standard UI) offers a much simpler development model with even greater functionality.
+```
+Arguable the "Embedded UI" (particularly Managed Standard UI ([Managed Standard UI](#managed-standard-ui)) offers a much simpler development model with even greater functionality.
 
 ### Complete Custom External UI 
-_Sample: External_UI/ConsoleSetup, External_UI/WinFormsSetup, External_UI/WpfSetup _
+_Sample: External_UI/ConsoleSetup, External_UI/WinFormsSetup, External_UI/WpfSetup_
 
 However the ultimate UI power comes with the External UI MSI architecture. MSI allows delegating interaction to the external process while maintaining the runtime communication between the external UI and MSI runtime via dedicated MSI Interop interface.
 
-This is the most flexible UI technique available as there is no restriction at all on how your UI implemented and how it is hosted at runtime. It can be anything. It can be a WPF, WinForm or even a console application for that matter. The topic is covered in details in this CodeProject article. The following is a custom WPF UI from the WpfSetup sample:
+This is the most flexible UI technique available as there is no restriction at all on how your UI implemented and how it is hosted at runtime. It can be anything. It can be a WPF, WinForm or even a console application for that matter. The topic is covered in details in this {CodeProject article}(http://www.codeproject.com/Articles/804584/Wixsharp-WixSharp-UI-Extensions). The following is a custom WPF UI from the WpfSetup sample:
 
 
 
