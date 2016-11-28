@@ -1,6 +1,6 @@
 ## Overview
-* Authoring MSI (this document)
-* Deployment scenarios
+* Part 1 - Authoring MSI (this document)
+* [Part 2 - Deployment scenarios](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios)
 
 ***
 
