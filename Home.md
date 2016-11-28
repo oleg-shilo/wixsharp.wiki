@@ -1,7 +1,7 @@
 # Wix# (WixSharp) - managed interface for WiX
 _The project is currently being prepared for migration to GitHub from CodePlex: [Wix#](https://wixsharp.codeplex.com/). Thus some links may still point to CodeProject Wiki articles._
 
->The first publicly available version of Wix# was published in 2009 on CodeProject. The original [CodeProject article](http://www.codeproject.com/KB/install/WixSharpArticle.aspx) along with this [interview for InfoQ](http://www.infoq.com/articles/WixSharp) offer the best explanations of the reasons behind Wix#. They describe very well the problems and common deployment challenges that Wix# is trying to solve. They also provides a good overview of the existing deployment authoring solutions and approaches.
+>_The first publicly available version of Wix# was published in 2009 on CodeProject. The original [CodeProject article](http://www.codeproject.com/KB/install/WixSharpArticle.aspx) along with this [interview for InfoQ](http://www.infoq.com/articles/WixSharp) offer the best explanations of the reasons behind Wix#. They describe very well the problems and common deployment challenges that Wix# is trying to solve. They also provides a good overview of the existing deployment authoring solutions and approaches._
 
 
 Wix# is a framework for building a complete MSI or WiX source code by using script files written with the C# syntax. The simple code snippet below is a typical MSI setup authored with Wix#:
@@ -35,7 +35,7 @@ XML documentation contains the code samples (embedded in the class summaries) as
 Extensive collection of the code samples (<WixSharp>\Samples) from release package. This is the most useful source of information and the best way of learning Wix#. All samples are self-sufficient and cover an extremely wide range of the deployment scenarios. The code samples make a significant part of the total Wix# codebase volume.
 
 * _**CodePlex Wiki**_
-  * [Building MSI](https://wixsharp.codeplex.com/wikipage?title=Building%20MSI%20with%20WixSharp%20%E2%80%93%20Step%20by%20step%20tutorial) – Step by step tutorial
+  * [Building MSI](https://github.com/oleg-shilo/wixsharp/wiki/Building-MSI-%E2%80%93-Step-by-step-tutorial) – Step by step tutorial
   * [Developer's Guide](https://wixsharp.codeplex.com/wikipage?title=Developer%27s%20Guide)
   * [Managed Setup](https://wixsharp.codeplex.com/wikipage?title=Managed%20Setup) - a must read Wix# architecture overview
 
