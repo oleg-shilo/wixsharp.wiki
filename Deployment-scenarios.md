@@ -14,7 +14,7 @@ While most of the deployment scenarios reflected in the product samples are self
 * [Product upgrades](#product-upgrades)
 * [Working with environment variables](#working-with-environment-variables)
 * [Properties](#properties)
-* [Deferred actions]()
+* [Deferred actions](Deferred-actions)
 * [x64 components]()
 * [Managed Custom Actions]()
 * [Skipping UI Dialogs]()
@@ -325,57 +325,59 @@ Referencing any external property can be achieved with PropertyRef class:
 var project = new Project("Setup",
                   new PropertyRef("NETFRAMEWORK20"),
 ```
-Property "NETFRAMEWORK20" is defined and initialized by the WiX framework outside of the user code.
+Property `NETFRAMEWORK20` is defined and initialized by the WiX framework outside of the user code.
 
-Deferred actions
-Sample: DeferredActions
+### Deferred actions
+_Sample: DeferredActions_
 
-Deferred Actins, without too much details, are custom actions that are executed in a different runtime context comparing to the regular custom actions and standard actions. Deferred Actins play important role in addressing the MSI restrictions associated with the user security context. For example Deferred Actions are the only way to perform during setup any activity that require user elevation. Though Deferred Actions themselves associated with some serious limitations.
+_Deferred Actions_, without too much details, are custom actions that are executed in a different runtime context comparing to the regular custom actions and standard actions. _Deferred Actions_ play important role in addressing the MSI restrictions associated with the user security context. For example _Deferred Actions_ are the only way to perform during setup any activity that require user elevation. Though Deferred Actions themselves associated with some serious limitations.
 
-Thus Deferred custom actions cannot access any session property as the session is terminated at the time of the action execution. MSI's standard way of overcoming this limitation is to:
+Thus _Deferred Actions_ cannot access any session property as the session is terminated at the time of the action execution. MSI's standard way of overcoming this limitation is to:
 
-create a new custom action for setting the property
-set the property name to the name of the deferred action
-set the property value to the specially formatted map
-schedule the execution of the custom action
-access the mapped properties only via Microsoft.Deployment.WindowsInstaller.Session.CustomActionData.
+* create a new custom action for setting the property
+* set the property name to the name of the deferred action
+* set the property value to the specially formatted map
+* schedule the execution of the custom action
+* access the mapped properties only via `Microsoft.Deployment.WindowsInstaller.Session.CustomActionData`.
+
 With Wix# all this can be done in a single hit. Wix# fully automates creation of the all mapping infrastructure. But before you start using mapped properties you need to understand the MSI property mapping paradigm.
 
-With MSI mapping you are required to declare upfront what standard properties (or property containing values) you are going to use in the runtime context of the Deferred action. Declaring is achieved via specially formatted string:
-
-<deferred_prop1>=<standard_prop1>[;<deferred_propN>=<standard_propN>]
+With MSI mapping you are required to declare upfront what standard properties (or property containing values) you are going to use in the runtime context of the Deferred action. Declaring is achieved via specially formatted string:<br>
+`<deferred_prop1>=<standard_prop1>[;<deferred_propN>=<standard_propN>]`
 
 The following is the example of how ElevateManagedAction (it is automatically initialized as differed one) maps standard properties:
-
+```C#
 new ElevatedManagedAction("OnInstall")
 {
     UsesProperties = "D_INSTALLDIR=[INSTALLDIR];[D_PRODUCT]=[PRODUCT]"
 }
+```
 Though Wix# syntax is more forgiving and you can use coma as a delimiter and you can also skip the assignment if you want to use the same names for the both properties. Thus the following two statements are semantically identical.
-
+```C#
 UsesProperties = "INSTALLDIR=[INSTALLDIR];[PRODUCT]=[PRODUCT]"
 UsesProperties = "INSTALLDIR, PRODUCT"   
-
+```
 In fact all Managed actions have always UILevel and INSTALLDIR mapped by default: 
-
+```C#
 class ManagedAction : Action
 {
    public string DefaultUsesProperties = "INSTALLDIR,UILevel";
-Consuming the mapped properties isn't straight forward. You cannot use session["INSTALLDIR"] as the session object is already cleared at the time of deferred execution. Thus you have to use an alternative set of properties session.CustomActionData["INSTALLDIR"]. Though Wix# simplifies this by providing an extension method that return the property value transparently regardless of which property collection contains it:
-
+```
+Consuming the mapped properties isn't straightforward. You cannot use `session["INSTALLDIR"]` as the session object is already cleared at the time of deferred execution. Thus you have to use an alternative set of properties `session.CustomActionData["INSTALLDIR"]`. Though Wix# simplifies this by providing an extension method that return the property value transparently regardless of which property collection contains it:
+```C#
 [CustomAction]
 public static ActionResult OnInstall(Session session)
 {
     session.Log(session.Property("INSTALLDIR"));
- 
+``` 
 
-x64 components
-Sample: Install on x64
+### x64 components
+_Sample: Install on x64_
 
 MSI does not provide any solution for CPU neutral setup. Thus individual setups need to be built for every CPU architecture to be deployed on. Unfortunately the WiX follows the case and the WiX code, which targets x86 has to be heavily modified before it can be used to build x64 setup. This includes a different name for the 'Program Files' directory, special attributes for the Package and all Component elements.
 
 Wix# allows all this to be done with a single Platform assignment statement:
-
+```C#
 var project =
     new Project("MyProduct",
         new Dir(@"%ProgramFiles%\My Company\My Product",
@@ -383,15 +385,16 @@ var project =
             ...
  
 project.Platform = Platform.x64;
-Note: while Wix# compiler auto-maps %ProgramFiles% into platform specific path you can still use %ProgramFiles64Folder% (or semantically identical %ProgramFiles64%) if required. 
+```
+_Note: while Wix# compiler auto-maps` %ProgramFiles%` into platform specific path you can still use `%ProgramFiles64Folder% `(or semantically identical `%ProgramFiles64%`) if required_. 
 
-Managed Custom Actions
-Sample: DTF (Managed CA), Different Scenarios\Debugging, Different Scenarios\Embedded, Different Scenarios\EmbeddedMultipleActions, Different Scenarios\External C# file, Different Scenarios\ExternalAssembly, Different Scenarios\STAThread
+### Managed Custom Actions
+_Sample: DTF (Managed CA), Different Scenarios\Debugging, Different Scenarios\Embedded, Different Scenarios\EmbeddedMultipleActions, Different Scenarios\External C# file, Different Scenarios\ExternalAssembly, Different Scenarios\STAThread_
 
 As opposite to MSI/WiX, which requires external modules for implementing Custom Actions, Wix# allows them to be implemented directly in the build script. And more importantly using the same language, which is used for the setup definition - C#.   
 
-The simplest custom action (ManagedAction) can be defined as follows:
-
+The simplest custom action (`ManagedAction`) can be defined as follows:
+```C#
 var project = 
     new Project("CustomActionTest",
         new ManagedAction("MyAction", Return.check, 
@@ -412,10 +415,11 @@ public class CustomActions
         return ActionResult.Success;
     }
 }
-The name of the class implementing custom action is irrelevant as long as it is public. Similarly, the actual custom action is any public static method with the ActionResult Method(Session) signature. And the last touch, the method has to be marked with the CustomAction attribute.
+```
+The name of the class implementing custom action is irrelevant as long as it is public. Similarly, the actual custom action is any public static method with the `ActionResult Method(Session)` signature. And the last touch, the method has to be marked with the `CustomAction` attribute.
 
-What can be done from ManagedAction? Practically anything. The possibilities are limitless. You can completely take advantage the full scale rich runtime, which CLR is. You can interact with the file system, check the registry, connect to the online resource, interact with the user. You have the full power of .NET at your disposal. And of course you can interact with the MSI runtime via the session object passed into the action method as a parameter. The most common use of the session object is to read and write MSI properties values:
-
+What can be done from `ManagedAction`? Practically anything. The possibilities are limitless. You can completely take advantage the full scale rich runtime, which CLR is. You can interact with the file system, check the registry, connect to the online resource, interact with the user. You have the full power of .NET at your disposal. And of course you can interact with the MSI runtime via the session object passed into the action method as a parameter. The most common use of the session object is to read and write MSI properties values:
+```C#
 [CustomAction]
 public static ActionResult OnInstallStart(Session session)
 {
@@ -423,36 +427,40 @@ public static ActionResult OnInstallStart(Session session)
  
     return ActionResult.Success;
 }
-See Properties section for details.
+```
+See [Properties](#properties) section for details.
 
-If you need elevated privileges then you need to use ElevatedManagedAction class, which schedules the custom action as deferred one. See Deferred actions section for details.
+If you need elevated privileges then you need to use `ElevatedManagedAction` class, which schedules the custom action as deferred one. See [Deferred actions](#deferred-action)section for details.
 
-Sometimes instead of the build script you may want to implement ManagedAction as a separate assembly. In such case you need to specify the location of this assembly as a second string parameter in the ManagedAction  constructor:
-
+Sometimes instead of the build script you may want to implement `ManagedAction` as a separate assembly. In such case you need to specify the location of this assembly as a second string parameter in the `ManagedAction` constructor:
+```C#
 new ManagedAction("MyAction", @"\bin\myCustomActionAssembly.dll")
 new ManagedAction("MyAction", "%this%")
-Note: a special value %this% is reserved for the build script assembly. If no assembly path is specified then %this% is assumed.
+```
+_Note: a special value `%this%` is reserved for the build script assembly. If no assembly path is specified then `%this%` is assumed._
 
-As any C# routine ManagedAction may depend on some external assemblies. Thus for the ManagedAction to run correctly on the target system the dependency assemblies need to be packaged into MSI setup.
-
+As any C# routine `ManagedAction` may depend on some external assemblies. Thus for the ManagedAction to run correctly on the target system the dependency assemblies need to be packaged into MSI setup.
+```C#
 new ManagedAction("CustomAction")
 {
     RefAssemblies = new []{"DispalyMessage.dll"}
 }
-If you need to define multiple custom actions then you may want to define a common set of assemblies to be packaged with all ManagedActions: 
-
+```
+If you need to define multiple custom actions then you may want to define a common set of assemblies to be packaged with all `ManagedActions`: 
+```C#
 project.DefaultRefAssemblies.Add("CommonAsm.dll");   
-Thanks to the fact that ManagedAction is implemented in a plain .NET assembly it can be debugged as easy as any other managed code. The most practical way of debugging is to put an assert statement and to attach the debugger when prompted:
-
+```
+Thanks to the fact that `ManagedAction `is implemented in a plain .NET assembly it can be debugged as easy as any other managed code. The most practical way of debugging is to put an assert statement and to attach the debugger when prompted:
+```
 [CustomAction]
 public static ActionResult MyAction(Session session)
 {
     Debug.Assert(false);
     ...
- 
+``` 
 
-Skipping UI Dialogs
-Sample: Skip_UIDialog
+### Skipping UI Dialogs
+_Sample: Skip_UIDialog_
 
 Modifying one of the predefined the UI dialogs sequences is relatively simple with WiX. For example skipping the Licence Agreement dialog can be achieved with the following WiX statement:
 
