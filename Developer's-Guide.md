@@ -1,5 +1,5 @@
 ## Overview
-* Authoring MSI
+* Authoring MSI (this document)
 * Deployment scenarios
 
 ***
@@ -10,7 +10,7 @@
 * [Building msi file](#building-msi-file)
 * [NuGet packages](#nuget-packages) 
 * [Building environment integration](#building-environment-integration)
-* [Overcoming Wix# limitations]()
+* [Overcoming Wix# limitations](#overcoming-wix-limitations)
 
 ### Defining Wix# Project<br>
 _&lt;Wix# Samples&gt;/CodingStyles_
