@@ -513,10 +513,10 @@ However the ultimate UI power comes with the External UI MSI architecture. MSI a
 
 This is the most flexible UI technique available as there is no restriction at all on how your UI implemented and how it is hosted at runtime. It can be anything. It can be a WPF, WinForm or even a console application for that matter. The topic is covered in details in this {CodeProject article}(http://www.codeproject.com/Articles/804584/Wixsharp-WixSharp-UI-Extensions). The following is a custom WPF UI from the WpfSetup sample:
 
-
+![image](![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wpf_ui.png))
 
 WixSharp provides a lean interface for integrating the UI application. This is the fragment of the WinForm based setup  sample:
-
+```C#
 public partial class MsiSetupForm : Form
 {
     MyProductSetup session;
@@ -537,7 +537,8 @@ public partial class MsiSetupForm : Form
         DisableButtons();
         session.StartInstall();
     }
-It is important to note that the MSI External UI model separates completely UI, msi file and MSI runtime. That is why a typical distribution model for an external UI setup is an msi file accompanied with the UI executable (often setup.exe). 
+```
+It is important to note that the MSI External UI model separates completely UI, msi file and MSI runtime. That is why a typical distribution model for an external UI setup is an msi file accompanied with the UI executable (often `setup.exe`). 
 
 Note that Wix# provide an extremely thin abstraction layer between the user routine and MSI runtime API thus in many cases you may have to deal with the MSI Interop directly. 
 
@@ -545,7 +546,7 @@ Note that Wix# provide an extremely thin abstraction layer between the user rout
 _Sample: Bootstrapper/WixBootstrapper*_ 
 
 Wix# allows defining the setup bundle for building a singe file bootstrapper for installing multiple products:
-
+```C#
 var bootstrapper =
         new Bundle("My Product",
             new PackageGroupRef("NetFx40Web"),
@@ -560,8 +561,9 @@ bootstrapper.Application.LogoFile = "logo.png";
 bootstrapper.Application.LicensePath = "licence.html";   
 
 bootstrapper.Build();
+```
 With Wix# you can also easily specify what type of the bootatrapper UI you want to use:
-
+```C#
 //Standard WiX LicenseBootstrapperApplication
 bootstrapper.Application = new LicenseBootstrapperApplication();
  
@@ -570,11 +572,11 @@ bootstrapper.Application = new();
  
 //User defined CustomBA implemented in the same Wix# project 
 bootstrapper.Application = new ManagedBootstrapperApplication("%this%");
+```
+It is important to note that when you use custom (non WiX)  like `SilentBootstrapperApplication `or even your own. WiX is no longer responsible for detecting (at startup) is the bootstrapper needs to be initialized in the Install or Uninstall mode. Any BA implements a routine responsible for this. The example of such a routine can be found in the `WixBootstrapper_NoUI` sample.
 
-It is important to note that when you use custom (non WiX)  like SilentBootstrapperApplication or even your own. WiX is no longer responsible for detecting (at startup) is the bootstrapper needs to be initialized in the Install or Uninstall mode. Any BA implements a routine responsible for this. The example of such a routine can be found in the WixBootstrapper_NoUI sample.
-
-However if you are using Wix# pre-built SilentBootstrapperApplication then you need to indicate what package in the bundle is the primary one. The presence of this package on the target system will trigger initialization of the bootstrapper in Install or Uninstall mode: 
-
+However if you are using Wix# pre-built `SilentBootstrapperApplication `then you need to indicate what package in the bundle is the primary one. The presence of this package on the target system will trigger initialization of the bootstrapper in Install or Uninstall mode: 
+```C#
 var bootstrapper =
         new Bundle("My Product",
             new PackageGroupRef("NetFx40Web"),
@@ -585,29 +587,32 @@ var bootstrapper =
                 DisplayInternalUI = true 
             }); 
 bootstrapper.Application = new SilentBootstrapperApplicationrsion("MyProductPackageId"); 
+```
 If primary package Id is not defined then the last package will be treated as the primary one.
 
-Some user feedback on Burn integration has been captured and reflected in this discussion. It is highly recommended that you read this discussion particularly if you are planing to build a custom msi and/or bootstrapper UI. However if you are using SilentBootstraper then it is a must-reading.
+Some user feedback on Burn integration has been captured and reflected in this [discussion](https://wixsharp.codeplex.com/discussions/645838). It is highly recommended that you read this discussion particularly if you are planning to build a custom msi and/or bootstrapper UI. However if you are using `SilentBootstraper` then it is a **must-read**.
 
 ### Embedded UI 
 _Sample: Custom_UI/EmbeddedUI, Custom_UI/EmbeddedUI_WPF_ 
 
-Embedded UI is nothing else but an external UI embedded into MSI so there is no need to distribute separately. A single msi file is fully sufficient for installing the product. Thanks WiX team the integration is simple and straight forward. You just need to build the assembly implements Microsoft.Deployment.WindowsInstaller.IEmbeddedUI interface and then assign Wix# EmbeddedUI member to that assembly:
-
+Embedded UI is nothing else but an external UI embedded into MSI so there is no need to distribute separately. A single msi file is fully sufficient for installing the product. Thanks WiX team the integration is simple and straight forward. You just need to build the assembly implements `Microsoft.Deployment.WindowsInstaller.IEmbeddedUI` interface and then assign Wix# `EmbeddedUI` member to that assembly:
+```C#
 project.EmbeddedUI = new EmbeddedAssembly(sys.Assembly.GetExecutingAssembly().Location);
-Wix# suite comes with the EmbeddedUI and EmbeddedUI_WPF samples , which are based on practically unmodified sample from the WiX toolset samples:
+```
+Wix# suite comes with the `EmbeddedUI` and `EmbeddedUI_WPF` samples , which are based on practically unmodified sample from the WiX toolset samples:
 
- 
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/embedded_ui.png)
 
 ### Embedded UI limitations
-Note that Embedded UI runs instead of the InstallUISequence, so results of standard actions like AppSearch and costing cannot be used in your embedded UI assembly. This is the nature of the MSI Embedded UI architecture. The following blog contains a good description of this constrain: Fun with MSIEmbeddedChainer.  
+Note that _Embedded UI_ runs **instead of** the `InstallUISequence`, so results of standard actions like AppSearch and costing cannot be used in your embedded UI assembly. This is the nature of the MSI _Embedded UI_ architecture. The following blog contains a good description of this constraint: [Fun with MSIEmbeddedChainer](http://softwareinstall.blogspot.com.au/2008/06/fun-with-msiembeddedchainer.html).
 
-Note that MSI support for EmbeddedUI is available beginning with Windows Installer 4.5. Thus any OS with earlier version of Windows Installer services (e.g. WinXP) will ignore any EmbeddedUI elements (see this MSDN article). Though you can still do Injecting Custom WinForm dialog.
+Note that MSI support for _Embedded UI_ is available beginning with Windows Installer 4.5. Thus any OS with earlier version of Windows Installer services (e.g. WinXP) will ignore any `EmbeddedUI` elements (see this [MSDN article](https://msdn.microsoft.com/en-us/library/windows/desktop/bb736317%28v=vs.85%29.aspx?f=255&MSPPError=-2147217396)). Though you can still do [Injecting Custom WinForm dialog](#injecting-custom-winform-dialog).
 
-Thus all InstallUISequence standard and custom actions (if any) will need to be implemented in the user assembly of the class implementing IEmbeddedUI interface. The good candidate for the placement is the IEmbeddedUI.Initialize(...) method.
+Thus all `InstallUISequence` standard and custom actions (if any) will need to be implemented in the user assembly of the class implementing `IEmbeddedUI` interface. The good candidate for the placement is the `IEmbeddedUI.Initialize(...)` method.
 
-Managed UI allows simplified mechanism for implementing InstallUISequence actions. You can implement the required actions in the UIInitialized event handler:
+Managed UI allows simplified mechanism for implementing InstallUISequence actions. You can implement the required actions in the `UIInitialized` event handler:
 
+```C#
 project.UIInitialized += UIInitialized;
 ...
 static void UIInitialized(SetupEventArgs e)
@@ -629,10 +634,11 @@ static void UIInitialized(SetupEventArgs e)
         }
     }
 }
-Wix# also implements C# 'assistance' routines that can laverage the well known MSI AppSearch functionality: 
-
+```
+Wix# also implements C# 'assistance' routines that can leverage the well known MSI AppSearch functionality: 
+```C#
 bool keyExist = AppSearch.RegKeyExists(Registry.LocalMachine,
-                                        @"System\CurrentControlSet\services");
+                                      @"System\CurrentControlSet\services");
  
 object regValue = AppSearch.GetRegValue(Registry.ClassesRoot, ".txt", null);
  
@@ -644,7 +650,7 @@ string name = AppSearch.GetProductName("<GUID>");
 bool installed = AppSearch.IsProductInstalled("<GUID>");
  
 string[] products = AppSearch.GetProducts();
- 
+``` 
 
 ### Managed (Standard) UI 
 _Sample: Managed Setup/CustomUIDialog, Managed Setup/CustomUISequence _
