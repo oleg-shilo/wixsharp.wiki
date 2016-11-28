@@ -39,5 +39,5 @@ Extensive collection of the code samples (<WixSharp>\Samples) from release packa
   * [Developer's Guide](https://wixsharp.codeplex.com/wikipage?title=Developer%27s%20Guide)
   * [Managed Setup](https://wixsharp.codeplex.com/wikipage?title=Managed%20Setup) - a must read Wix# architecture overview
 
-* [_**Code Contribution Guideline**_](https://wixsharp.codeplex.com/wikipage?title=Code%20Contributions)<br>
+* [_**Code Contribution Guideline**_](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)<br>
 A small set of development points to assist developers with contributing to the Wix# project
