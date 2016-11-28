@@ -653,14 +653,14 @@ string[] products = AppSearch.GetProducts();
 ``` 
 
 ### Managed (Standard) UI 
-_Sample: Managed Setup/CustomUIDialog, Managed Setup/CustomUISequence _
+_Sample: Managed Setup/CustomUIDialog, Managed Setup/CustomUISequence_
 
-Managed UI is a recommended Wix# UI customization approach. It is a part of the  Managed Setup API model. It is highly recommended that you read the Managed Setup documentation before choosing your MSI authoring development direction. 
+Managed UI is a recommended Wix# UI customization approach. It is a part of the  Managed Setup API model. It is highly recommended that you read the [Managed Setup](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model) documentation before choosing your MSI authoring development direction. 
 
-Managed UI is a Wix# abstraction API layer combined with the set of predefined standard MSI dialogs implemented as WinForms classes. It is the most powerful and straight forward Custom UI model available with Wix#. The combines the strengths of other UI models ad yet eliminates their shortcomings. The conceptual differences between available UI models are described in the Managed UI section of Managed Setup.
+Managed UI is a Wix# abstraction API layer combined with the set of predefined standard MSI dialogs implemented as WinForms classes. It is the most powerful and straightforward Custom UI model available with Wix#. The combines the strengths of other UI models ad yet eliminates their shortcomings. The conceptual differences between available UI models are described in the Managed UI section of [Managed Setup](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model).
 
-A typical Managed UI project (e.g. created form Wix# VS project templates) defines the deployment logic in the  ManagedProject instance: 
-
+A typical Managed UI project (e.g. created form Wix# VS project templates) defines the deployment logic in the  `ManagedProject` instance: 
+```C#
 var project = new ManagedProject("ManagedSetup",
                     new Dir(@"%ProgramFiles%\My Company\My Product",
                         new File(@"..\Files\bin\MyApp.exe"),
@@ -681,16 +681,19 @@ project.ManagedUI.ModifyDialogs.Add(Dialogs.MaintenanceType)
                                .Add(Dialogs.Features)
                                .Add(Dialogs.Progress)
                                .Add(Dialogs.Exit);
-The project has a special field ManagedUI, which defines two collections of UI dialogs. One is for displaying UI during the product installation (e.g. double-clicking msi file) and another one for the product modification (e.g. clicking 'modify' in the control panel 'Programs and Features' view). Note that 'Restore' and 'Uninstall' scenarios are not associated with any custom UI and the MSI runtime is using its native UI instead.
+```
+The project has a special field `ManagedUI`, which defines two collections of UI dialogs. One is for displaying UI during the product installation (e.g. double-clicking msi file) and another one for the product modification (e.g. clicking 'modify' in the control panel 'Programs and Features' view). Note that 'Restore' and 'Uninstall' scenarios are not associated with any custom UI and the MSI runtime is using its native UI instead.
 
-The code defines a typical/standard UI thus instead of re-defining it again and again you can just use set ManagedUI to the predefined 'Default' instance:
-
+The code defines a typical/standard UI thus instead of re-defining it again and again you can just use set `ManagedUI` to the predefined 'Default' instance:
+```C#
 project.ManagedUI = ManagedUI.Default;
-If you don't want to have any UI at all then you can use another predefined ManagedUI value:
-
+```
+If you don't want to have any UI at all then you can use another predefined `ManagedUI` value:
+```C#
 project.ManagedUI = ManagedUI.Empty;
-You can freely change the sequence of dialogs (e.g. remove some) or you can insert your own custom dialog. A custom dialog is jut a ordinary WinForm class that implements IManagedDialog interface. You can derive your form from the WixShar ManagedForm class, which provides the default interface implementation: 
-
+```
+You can freely change the sequence of dialogs (e.g. remove some) or you can insert your own custom dialog. A custom dialog is jut a ordinary WinForm class that implements `IManagedDialog` interface. You can derive your form from the `WixSharp.ManagedForm` class, which provides the default interface implementation: 
+```C#
 public partial class UserNameDialog : ManagedForm, IManagedDialog
 {
     public UserNameDialog()
@@ -724,37 +727,36 @@ public partial class UserNameDialog : ManagedForm, IManagedDialog
         Shell.Cancel();
     }
     ...
-Thanks to the MsiRuntime base class member you have the full access to the underlying MSI session. Thus you can extract the embedded MSI resources or access the session properties. MsiRuntime is also responsible for the localization.
+```
+Thanks to the `MsiRuntime` base class member you have the full access to the underlying MSI session. Thus you can extract the embedded MSI resources or access the session properties. _MsiRuntime_ is also responsible for the localization.
 
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ui_localization.png)
 
-
-Thus if you embed any text surrounded by square brackets in any Control.Text of your UI element MsiRuntile will try to substitute it with the value from the localization file or the runtime MSI property. The substitution will happen when dialog is initialized. Though you can trigger the dialog localization at any time by calling base class Localize() method. Alternatively you can localize an individual string values with MsiRuntime.Localize():
-
+Thus if you embed any text surrounded by square brackets in any Control.Text of your UI element MsiRuntile will try to substitute it with the value from the localization file or the runtime MSI property. The substitution will happen when dialog is initialized. Though you can trigger the dialog localization at any time by calling base class `Localize()` method. Alternatively you can localize an individual string values with `MsiRuntime.Localize()`:
+```C#
 nextButton.Text = "[WixUINext]";
 Localize();
 //or
 nextButton.Text = MsiRuntime.Localize("WixUINext");
+```
 And scheduling the new custom dialog is straight forward:
-
+```C#
 project.ManagedUI = new ManagedUI();
 project.ManagedUI.InstallDialogs.Add<WelcomeDialog>()
                                 .Add<MyProduct.UserNameDialog>()
                                 .Add<ProgressDialog>()
                                 .Add<ExitDialog>();
- 
-
+``` 
 It is also possible to change the look and behavior of any standard dialog. This can be achieved by creating the VS project from the "Custom UI" template. The freshly created project will contain a source code for all standard dialogs and the customization will be no different to the customization of any WinForm application:
-
-
-
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/completeui_vs.png)
 Note that Wix# default implementation of Features Dialog offers an alternative simplified user experience when interacting with features tree view. Thus the all features in the tree have checkboxes instead of the usual clickable icons with context menus.
-
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/FeatureItemRendering.png)
  
 
 The user experience is very simple and intuitive. If the feature's checkbox is checked the feature will be installed, otherwise it will not. If the feature is defined as read-only (user cannot change its "to be installed" state) the check box will be disabled and user will not be able to change its checked state.
 
-Limitations: 
+_Limitations:_ 
 
-Windows WinForms TreeView control doesn't natively indicate read-only mode for nodes. Thus Wix# visually indicates read-only mode with grayed out checkbox and text. However some target systems may not fully support advanced custom rendering (owner draw) for TreeView. Thus Wix# may disable graying out of read only check boxes if it detects that the system is rendering incompatible. Alternatively you can disable advanced rendering unconditionally with project.MinimalCustomDrawing = true. This limitation does not affect feature node text, which will be grayed out always for all read-only nodes.
+Windows WinForms TreeView control doesn't natively indicate read-only mode for nodes. Thus Wix# visually indicates read-only mode with grayed out checkbox and text. However some target systems may not **fully** support advanced custom rendering (owner draw) for TreeView. Thus Wix# may disable graying out of read only check boxes if it detects that the system is rendering incompatible. Alternatively you can disable advanced rendering unconditionally with `project.MinimalCustomDrawing = true`. This limitation does not affect feature node text, which will be grayed out always for all read-only nodes.
 
 Read more in this discussion: https://wixsharp.codeplex.com/discussions/656266
