@@ -492,11 +492,11 @@ It is also possible to inject a dialog in the predefined UI dialogs sequences. T
 Support for building native a MSI UI is was available on in the earlier releases of Wix# as an experimental feature and no longer supported. It has been superseded by the "Embedded UI" feature available in v1.0.22.0 and higher. Though Wix# suite contains CustomMSIDialog sample that demonstrates the technique.
 
 Injecting a managed WinForm dialog from other hand represents more practical value as functionality wise WinForms are far superior to native MSI UI and much easier to work with. The image below is the custom dialog from the CustomCLRDialog sample:
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/wiki_images/clrdialog-runtime.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/clrdialog-runtime.png)
 
 Strictly speaking user defined managed dialog is not injected in the UI sequence as MSI cannot understand managed UI. Instead a special managed custom action is scheduled as a first "start up action" of a native dialog. This action hides the native dialog and instead displays the managed dialog. When user presses "Next" button the managed dialog becomes invisible and the native one displayed instead.
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/wiki_images/clrdialog.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/clrdialog.png)
 
 This technique is relatively simple. But it does require a special care when implementing the "injection":
 ```C#
