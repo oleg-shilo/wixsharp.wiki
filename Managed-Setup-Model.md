@@ -78,6 +78,7 @@ static void msi_AfterInstall(SetupEventArgs e)
 Scheduling of AfterInstall is slightly different to the other two events. It is actually a deferred Custom Action. This means that it will always run elevated. This implies that the actual MSI session object (```WixSharp.SetupEventArgs.Session```) is already closed and the MSI properties are no longer available (deferred actions limitation). But Wix# preserves the all important properties so they are still available for use. The ```WixSharp.SetupEventArgs.ToString``` gives a good idea what session properties can be accesses even when they are already unavailable with the native MSI session object:
 
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/AfterExecute.png)
+
 _Note that not all properties of are the `SetupEventArgs`  are populated by MSI runtime. This due to the fact that same of them are only available after the isntallation (e.g. session["Installed"])._
 ## Managed UI
 
