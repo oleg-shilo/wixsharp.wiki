@@ -1,13 +1,13 @@
 Wix# comes with various VS2013/2015 project/item templates. They are all  packed into Visual Studio Extension - [WixSharp Project Templates](https://marketplace.visualstudio.com/items?itemName=OlegShilo.WixSharpProjectTemplates), which can be downloaded from the Visual Studio Gallery or directly installed from the VS Extension manager.
 
 The extension includes 5 project templates and one item template (Custom UI Dialog).
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/Visual%20Studio%20Template.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/Visual%20Studio%20Template.png)
 
 Note, while VS templates allows embedding NuGet package configuration this feature has been reported as causing major headache for some Wix# users. The automatic package restoring happens to be fragile and it may not work reliably in some Visual Studio environments. 
 
 Thus the package information has been removed (at least for now) from the all project templates and user is required to add the package manually after creating the project from the template:
 
-![NuGet Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/nuget.png)  
+![NuGet Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/nuget.png)  
 
 _<u>WiX Toolset installation</u>_
 
@@ -47,7 +47,7 @@ public class CustomActions
 }
 ```
 However if you run the produced exe (e.g. F5) it in turn will build the desired msi. Instead of running the exe manually every time you can automate it by setting the project post-build event:<br>
-![post-build event image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/post-build%20event.png)
+![post-build event image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/post-build%20event.png)
 
 All Wx# VS samples are composed this way.
 
