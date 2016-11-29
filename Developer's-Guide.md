@@ -150,7 +150,7 @@ It is highly recommended that you read about how to build MSI using [Wix# with V
 ### NuGet packages
 
 All this can also be accomplished in a single step by adding the [WixSharp NuGet package](http://www.nuget.org/packages/WixSharp/) to the C# Console Application project. 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/nuget.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/nuget.png)
           
 _NuGet_ package integration also includes injection of the custom target for to the project build sequence. Thus you don't have to execute the build script. It will be done automatically at the end of the project build.
 
