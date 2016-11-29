@@ -50,7 +50,7 @@ Now you need to execute setup.cs script. It can be bone using one of the followi
 * _**Building with CS-Script**_<br/>
   - Place both cscs.exe and WixSharp.dll from WixSharp package in the <root> directory.
   - Run “cscs.exe setup.cs” from command prompt or batch file
-  ![Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/cmd.png)
+  ![Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/cmd.png)
 
 * _**Building with Notepad++**_<br/>
   - Enable [CS-Script plugin](https://csscriptnpp.codeplex.com/) in Notepad++
@@ -65,13 +65,13 @@ using WixSharp;
 ...
 ```
   * Load setup.cs in Notepad++ and press F5.
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/css_npp.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/css_npp.png)
  
 * _**Building with Visual Studio**_<br>
  - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
  - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
  - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
  - If In the project properties ensure ‘Target framework’ is set to v3.5. _Strictly speaking you can set it to any version. "3.5" is arguebly the safest choice as this version most likely is present on all deployment targets._ 
-  ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/tutorial/vs_version.png)
+  ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/vs_version.png)
  - Build/Rebuild project
 
