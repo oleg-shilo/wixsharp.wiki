@@ -492,11 +492,11 @@ It is also possible to inject a dialog in the predefined UI dialogs sequences. T
 Support for building native a MSI UI is was available on in the earlier releases of Wix# as an experimental feature and no longer supported. It has been superseded by the "Embedded UI" feature available in v1.0.22.0 and higher. Though Wix# suite contains CustomMSIDialog sample that demonstrates the technique.
 
 Injecting a managed WinForm dialog from other hand represents more practical value as functionality wise WinForms are far superior to native MSI UI and much easier to work with. The image below is the custom dialog from the CustomCLRDialog sample:
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/clrdialog-runtime.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/wiki_images/clrdialog-runtime.png)
 
 Strictly speaking user defined managed dialog is not injected in the UI sequence as MSI cannot understand managed UI. Instead a special managed custom action is scheduled as a first "start up action" of a native dialog. This action hides the native dialog and instead displays the managed dialog. When user presses "Next" button the managed dialog becomes invisible and the native one displayed instead.
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/clrdialog.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/wiki_images/clrdialog.png)
 
 This technique is relatively simple. But it does require a special care when implementing the "injection":
 ```C#
@@ -513,7 +513,7 @@ However the ultimate UI power comes with the External UI MSI architecture. MSI a
 
 This is the most flexible UI technique available as there is no restriction at all on how your UI implemented and how it is hosted at runtime. It can be anything. It can be a WPF, WinForm or even a console application for that matter. The topic is covered in details in this {CodeProject article}(http://www.codeproject.com/Articles/804584/Wixsharp-WixSharp-UI-Extensions). The following is a custom WPF UI from the WpfSetup sample:
 
-![image](![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wpf_ui.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/wpf_ui.png)
 
 WixSharp provides a lean interface for integrating the UI application. This is the fragment of the WinForm based setup  sample:
 ```C#
@@ -601,7 +601,7 @@ project.EmbeddedUI = new EmbeddedAssembly(sys.Assembly.GetExecutingAssembly().Lo
 ```
 Wix# suite comes with the `EmbeddedUI` and `EmbeddedUI_WPF` samples , which are based on practically unmodified sample from the WiX toolset samples:
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/embedded_ui.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/embedded_ui.png)
 
 ### Embedded UI limitations
 Note that _Embedded UI_ runs **instead of** the `InstallUISequence`, so results of standard actions like AppSearch and costing cannot be used in your embedded UI assembly. This is the nature of the MSI _Embedded UI_ architecture. The following blog contains a good description of this constraint: [Fun with MSIEmbeddedChainer](http://softwareinstall.blogspot.com.au/2008/06/fun-with-msiembeddedchainer.html).
@@ -730,7 +730,7 @@ public partial class UserNameDialog : ManagedForm, IManagedDialog
 ```
 Thanks to the `MsiRuntime` base class member you have the full access to the underlying MSI session. Thus you can extract the embedded MSI resources or access the session properties. _MsiRuntime_ is also responsible for the localization.
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ui_localization.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ui_localization.png)
 
 Thus if you embed any text surrounded by square brackets in any Control.Text of your UI element MsiRuntile will try to substitute it with the value from the localization file or the runtime MSI property. The substitution will happen when dialog is initialized. Though you can trigger the dialog localization at any time by calling base class `Localize()` method. Alternatively you can localize an individual string values with `MsiRuntime.Localize()`:
 ```C#
@@ -748,9 +748,9 @@ project.ManagedUI.InstallDialogs.Add<WelcomeDialog>()
                                 .Add<ExitDialog>();
 ``` 
 It is also possible to change the look and behavior of any standard dialog. This can be achieved by creating the VS project from the "Custom UI" template. The freshly created project will contain a source code for all standard dialogs and the customization will be no different to the customization of any WinForm application:
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/completeui_vs.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/completeui_vs.png)
 Note that Wix# default implementation of Features Dialog offers an alternative simplified user experience when interacting with features tree view. Thus the all features in the tree have checkboxes instead of the usual clickable icons with context menus.
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/FeatureItemRendering.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/FeatureItemRendering.png)
  
 
 The user experience is very simple and intuitive. If the feature's checkbox is checked the feature will be installed, otherwise it will not. If the feature is defined as read-only (user cannot change its "to be installed" state) the check box will be disabled and user will not be able to change its checked state.
