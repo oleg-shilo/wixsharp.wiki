@@ -1,4 +1,4 @@
->_All samples in this document are from the '<Wix#>/Samples/Managed UI' folder._
+>_All samples in this document are from the '<Wix#>/Samples/Managed UI' folder
 _All of the samples are also reflected in the Visual Studio templates available as a "[WixSharp Project Templates](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates)" extension._
 
 The objective of Wix# is to bring MSI authoring inline with the other software development/programming activities. The initial Wix# development was mainly about integrating the authoring process with the C# syntactical model and C# and WiX compilers. However it was only a part of the problem that WiX# was trying to solve. A more fundamental task was to change the over-engineered and often outdated MSI programming model. Thus Wix# allows avoiding definition of the MSI/WiX elements that have low (or no) deployment value and yet can be generated automatically. Hence IDs, elements associations are optional for the cases when Wix# engine can establish them without user involvement. MSI Components are even become completely hidden without any exposure to the user. Another dramatic improvement is the ability to define Custom Action implementations directly in the build script. 
@@ -19,7 +19,7 @@ However Wix# is different. While inheritably exhibiting all MSI limitations it h
 
 Managed Setup is a "lean setup", which delivers event-driven runtime behavior instead of action-scheduling normally enforced by MSI. Instead of dealing with ~80 execution steps Managed Setup recognizes only three most important installation events: Load, BeforeInstall and  AfterAinstall. The diagram below demonstrates the "placement" of these events with respect to the major installation stages.  
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/stages.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/stages.png)
 
 Thus ManagedProject class allows developers using an event-driven programming model so common in the main stream application development. 
 
@@ -77,7 +77,7 @@ static void msi_AfterInstall(SetupEventArgs e)
 
 Scheduling of AfterInstall is slightly different to the other two events. It is actually a deferred Custom Action. This means that it will always run elevated. This implies that the actual MSI session object (```WixSharp.SetupEventArgs.Session```) is already closed and the MSI properties are no longer available (deferred actions limitation). But Wix# preserves the all important properties so they are still available for use. The ```WixSharp.SetupEventArgs.ToString``` gives a good idea what session properties can be accesses even when they are already unavailable with the native MSI session object:
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/AfterExecute.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/AfterExecute.png)
 _Note that not all properties of are the `SetupEventArgs`  are populated by MSI runtime. This due to the fact that same of them are only available after the isntallation (e.g. session["Installed"])._
 ## Managed UI
 
@@ -95,7 +95,7 @@ Wix# recognizes _Embedded UI_ as a major API model and now it is a recommended w
 
 Wix# _Standard Dialogs_ support is implemented as a main window shell stepping through the sequence of the user defined or standard dialogs and displaying a single dialog at the time:.
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/ManagedUI.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/ManagedUI.png)
 The easiest way of customizing the UI is to create the VS project from one of the Wix# [VS templates](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/Visual%20Studio%20Template.png):
 
 ![image](https://i1.visualstudiogallery.msdn.s-msft.com/4e093ce7-be66-40ed-ab16-61a1186c530e/image/file/172582/1/visual%20studio%20template.png) 
@@ -103,7 +103,7 @@ The "Custom Dialog" template will create a project with an empty custom dialog a
 
 The "Custom UI" project will create a project with the source code for all standard dialogs forming a typical standard MSI UI everyone is well familiar with. You will note that some of the usual UI features as (disk space estimation, countless confirmation message boxes, feature item context menus .etc) are completely omitted due to the low practical value. But should you require them (or any new feature) you can easily implement them by yourself. For example Wix# implements slightly different standard _Exit Dialog_. It allows an immediate inspection of the setup log file without restarting the *.msi/msiexec.exe with extra command line arguments:
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/StdUICustomization.png)
+![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/StdUICustomization.png)
 
 When customizing UI it can be beneficial to be able to preview the dialog or the whole dialogs sequence without executing the actual msi. Wix# allows this by running UI dialogs in a demo-mode. 
 ```C#
