@@ -36,8 +36,8 @@ Extensive collection of the code samples (<WixSharp>\Samples) from release packa
 
 * _**CodePlex Wiki**_
   * [Building MSI](https://github.com/oleg-shilo/wixsharp/wiki/Building-MSI-%E2%80%93-Step-by-step-tutorial)  –  step-by-step tutorial
-  * [Developer's Guide](https://wixsharp.codeplex.com/wikipage?title=Developer%27s%20Guide)
-  * [Managed Setup](https://wixsharp.codeplex.com/wikipage?title=Managed%20Setup)  – a must read Wix# architecture overview
+  * [Developer's Guide](https://github.com/oleg-shilo/wixsharp/wiki/Developer's-Guide)
+  * [Managed Setup](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model)  – a must read Wix# architecture overview
 
 * [_**Code Contribution Guideline**_](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)<br>
 A small set of development points to assist developers with contributing to the Wix# project.
