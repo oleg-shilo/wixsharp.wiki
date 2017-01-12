@@ -264,6 +264,8 @@ project.MajorUpgrade = new MajorUpgrade
     DowngradeErrorMessage = "A later version of [ProductName] is already installed. Setup will now exit."
 };
 ```
+
+Sometimes it is required to implement conditional installation based on detecting upgrade (as opposite to install) session. It's not as straightforward as one may expect. Read this article for details: https://github.com/oleg-shilo/wixsharp/wiki/Detecting-upgrade-at-runtime.
  
 ### Working with environment variables
 _Sample: EnvVariables_
@@ -748,7 +750,9 @@ project.ManagedUI.InstallDialogs.Add<WelcomeDialog>()
                                 .Add<ExitDialog>();
 ``` 
 It is also possible to change the look and behavior of any standard dialog. This can be achieved by creating the VS project from the "Custom UI" template. The freshly created project will contain a source code for all standard dialogs and the customization will be no different to the customization of any WinForm application:
+
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/completeui_vs.png)
+
 Note that Wix# default implementation of Features Dialog offers an alternative simplified user experience when interacting with features tree view. Thus the all features in the tree have checkboxes instead of the usual clickable icons with context menus.
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/FeatureItemRendering.png)
  
