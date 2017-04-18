@@ -58,14 +58,15 @@ Now you need to execute setup.cs script. It can be bone using one of the followi
   * Place WixSharp.dll from WixSharp [package](https://github.com/oleg-shilo/wixsharp/releases) in the root directory.<br>
 Alternatively you can instruct Notepad++ to download the dll from the NuGet server by placing `//css_nuget directive` at the top of your script:
 
-```C#
-//css_nuget WixSharp.bin;
-//css_ref System.Core.dll;
-using System;
-using WixSharp;
-...
-```
-   * * Load setup.cs in Notepad++ and press F5.
+    ```C#
+    //css_nuget WixSharp.bin;
+    //css_ref System.Core.dll;
+    using System;
+    using WixSharp;
+    ...
+    ```
+
+  * Load setup.cs in Notepad++ and press F5.
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/css_npp.png)
  
 
