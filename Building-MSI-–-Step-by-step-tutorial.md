@@ -57,21 +57,23 @@ Now you need to execute setup.cs script. It can be bone using one of the followi
   ![CSScript.Npp](http://www.csscript.net/npp/plugin_manager.png)
   * Place WixSharp.dll from WixSharp [package](https://github.com/oleg-shilo/wixsharp/releases) in the root directory.<br>
 Alternatively you can instruct Notepad++ to download the dll from the NuGet server by placing `//css_nuget directive` at the top of your script:
-  ```C#
+
+```C#
 //css_nuget WixSharp.bin;
 //css_ref System.Core.dll;
 using System;
 using WixSharp;
 ...
 ```
-  * Load setup.cs in Notepad++ and press F5.
+   * * Load setup.cs in Notepad++ and press F5.
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/css_npp.png)
  
+
 * _**Building with Visual Studio**_<br>
- - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
- - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
- - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
- - If In the project properties ensure ‘Target framework’ is set to v3.5. _Strictly speaking you can set it to any version. "3.5" is arguebly the safest choice as this version most likely is present on all deployment targets._ 
+  - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
+  - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
+  - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
+  - If In the project properties ensure ‘Target framework’ is set to v3.5. _Strictly speaking you can set it to any version. "3.5" is arguably the safest choice as this version most likely is present on all deployment targets._ 
   ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/vs_version.png)
- - Build/Rebuild project
+  - Build/Rebuild project
 
