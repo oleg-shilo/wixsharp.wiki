@@ -24,8 +24,9 @@ Instantiating the Wix# project is as simple as instantiating any C# class. And a
 var docFile = new File(@"Files\Docs\Manual.txt");
 var exeFile = new File(@"Files\Bin\MyApp.exe");
 var dir = new Dir(@"%ProgramFiles%\My Company\My Product");
- 
-dir.Files = new[] { docFile, exeFile };
+var myCompanyDir = dir.Dirs[0];
+var myProductDir = myCompanyDir.Dirs[0];
+myCompanyDir.Files = new[] { docFile, exeFile };
         
 var project = new Project();
 project.Dirs = new[] { dir };
@@ -40,12 +41,24 @@ var project =
         GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b"),
         Dirs = new[]
         {
-            new Dir(@"%ProgramFiles%\My Company\My Product")
+            new Dir("%ProgramFiles%")
             {
-                Files = new []
+                Dirs = new[]
                 {
-                    new File(@"Files\Docs\Manual.txt"),
-                    new File(@"Files\Bin\MyApp.exe")
+                    new Dir("My Company\My Product")
+                    {
+                        Dirs = new []
+                        {    
+                            new Dir("My Product")
+                            {
+                                Files = new []
+                                {
+                                    new File(@"Files\Docs\Manual.txt"),
+                                    new File(@"Files\Bin\MyApp.exe")
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
