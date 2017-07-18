@@ -45,7 +45,7 @@ var project =
             {
                 Dirs = new[]
                 {
-                    new Dir("My Company\My Product")
+                    new Dir("My Company")
                     {
                         Dirs = new []
                         {    
