@@ -29,6 +29,7 @@ public XContainer[] ToXml()
     return new[] { element };
 }
 ```
+"[EventSource](https://github.com/oleg-shilo/wixsharp/blob/master/Source/src/WixSharp/EventSource.cs)" element support is another good example of extending WixSharp with the support for new WiX elements.
 
 *<u>_Take advantage from an extensive XML manipulation Wix# API_</u>*<br>
 The Wix# XML fluent method extensions allow simple XML manipulations without dealing with namespaces. Thus all lookup operations are based on the matching LocalNames instead of Names. For all practical reasons it is more convenient than specifying the namespaces all the time. The extensions map all major lookup operations: 
