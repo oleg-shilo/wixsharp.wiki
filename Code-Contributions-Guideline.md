@@ -29,7 +29,29 @@ public XContainer[] ToXml()
     return new[] { element };
 }
 ```
-"[EventSource](https://github.com/oleg-shilo/wixsharp/blob/master/Source/src/WixSharp/EventSource.cs)" element support is another good example of extending WixSharp with the support for new WiX elements.
+"[EventSource](https://github.com/oleg-shilo/wixsharp/blob/master/Source/src/WixSharp/EventSource.cs)" element support is another good example of extending WixSharp with the support for new WiX elements. 
+
+This example is particularly useful as it demonstrates an alternative technique for automatic generation of the required XM based on class members marked with the `XML` attribute. Thus you don't need to call `SetAttribute` for all your class members:
+```C#
+public class IniFileElement : WixEntity
+{
+    [Xml]
+    public IniFileAction? Action;
+    [Xml]
+    public string Directory;
+    [Xml]
+    public string Key;
+    ...
+    public XElement ToXml()
+    {
+        var retval = this.ToXElement("IniFile")
+                         .SetAttribute("Id", this.Id);
+   
+        return retval;
+    }
+}
+```
+
 
 *<u>_Take advantage from an extensive XML manipulation Wix# API_</u>*<br>
 The Wix# XML fluent method extensions allow simple XML manipulations without dealing with namespaces. Thus all lookup operations are based on the matching LocalNames instead of Names. For all practical reasons it is more convenient than specifying the namespaces all the time. The extensions map all major lookup operations: 
