@@ -36,6 +36,8 @@ This example is particularly useful as it demonstrates an alternative technique 
 public class IniFileElement : WixEntity
 {
     [Xml]
+    public string Id { get => base.Id; set => base.Id = value; }
+    [Xml]
     public IniFileAction? Action;
     [Xml]
     public string Directory;
@@ -44,9 +46,7 @@ public class IniFileElement : WixEntity
     ...
     public XElement ToXml()
     {
-        var retval = this.ToXElement("IniFile")
-                         .SetAttribute("Id", this.Id);
-   
+        var retval = this.ToXElement("IniFile");
         return retval;
     }
 }
