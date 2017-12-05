@@ -21,10 +21,10 @@ However WixSharp core has matured and the majority of the new features fit the s
     **Needs to be done by the developer. Need to create new class that implements IGenericEntity interface and mark all serializable members with the `XML` attribute**
  
     2. Adding new collection member to the `WixSharp.Project` to store new types<br>
-    _No need for development.. WixSharp already has collections for the new types in all expected 'parent' entities- `WixSharp.Project.GenericItems`, `WixSharp.Dir.GenericItems` and `WixSharp.File.GenericItems`_<br>
+    _No need for development. <br>WixSharp already has collections for the new types in all expected 'parent' entities- `WixSharp.Project.GenericItems`, `WixSharp.Dir.GenericItems` and `WixSharp.File.GenericItems`_<br>
 
     3. Adding extension methods (`WixSharp.CommonTasks`) for modifying `WixSharp.Project` new collection members  <br>
-       _Not beneficial/applicable for generic items_
+       _Not need for development. The corresponding methods already exist._
 
 2. Extending WixSharp.Compiler with  
     1. XML serialization routines for the new types.<br>
