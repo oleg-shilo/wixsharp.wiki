@@ -52,6 +52,8 @@ public class IniFileElement : WixEntity
 }
 ```
 
+Read more in this article [WixSharp API evolution](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
+
 
 *<u>_Take advantage from an extensive XML manipulation Wix# API_</u>*<br>
 The Wix# XML fluent method extensions allow simple XML manipulations without dealing with namespaces. Thus all lookup operations are based on the matching LocalNames instead of Names. For all practical reasons it is more convenient than specifying the namespaces all the time. The extensions map all major lookup operations: 
