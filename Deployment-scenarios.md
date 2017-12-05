@@ -63,7 +63,46 @@ new Project("MyProduct",
         new Dir("Manual",
             new File(new Id("Manual_File"), @"Files\Docs\Manual.txt"))));
 ```            
-Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See `Explicit IDs` sample for details.
+Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See [Custom_IDs](https://github.com/oleg-shilo/wixsharp/blob/v1.5.0.0/Source/src/WixSharp.Samples/Wix%23%20Samples/Custom_IDs/setup.cs) sample for details.
+
+_**ID allocation customization**_
+
+The need for user defined ID allocation algorithm was expressed in the multiple reports. The existing ID auto-generation algorithm exhibited certain practical limitations in some scenarios. While manual ID allocation gives the user the complete control over ID allocation, having a hybrid solution when user has ability to customize the **auto**-allocation was an attractive option. 
+
+Starting from this release user as an ability to provide a customid-allocation algorithm, which is invoked by WixSharp if no explicit Id for the WixEntity is specified:
+
+```C#
+project.CustomIdAlgorithm = 
+        entity =>
+        {
+            if (entity is File file)
+            {
+                var target_path = this.GetTargetPathOf(file);
+
+                var dir_hash = Math.Abs(target_path.PathGetDirName().GetHashCode32());
+                var file_name = target_path.PathGetFileName();
+
+                return $"File.{dir_hash}.{file_name}"; // pass to default ID generator
+            }
+        };
+```
+
+WixSharp also provides an alternative ready to go id-allocation algorithm, which addresses the reported limitations. Thus instead of emitting indexed IDs it produces ID with the target path hash for all File entities/elements.  Note this feature does not affect user ability to set IDs manually.
+ 
+```C#
+// globally via configuration
+Compiler.AutoGeneration.LegacyDefaultIdAlgorithm = false;
+
+// for project only via delegate
+project.CustomIdAlgorithm = project.HashedTargetPathIdAlgorithm;
+```
+The feature implementation took into account the community feedback provided via #204. 
+
+The new approach is more reliable but it will affect the users who stores the generated WXS files under source control. That's why the new API allows switching back to legacy ID-allocation algorithm if required.
+
+Currently (in this release) the new hash-based algorithm is disabled by default to allow the users some time to get used to the new algorithm. But it will be made enabled by default in the next release.
+
+_**Install Dir**_
 
 The target install directory has special importance. The install directory is a the first directory containing the files to be installed. In the code sample above it will be `%ProgramFiles%/My Company/My Product`. And if user doesn't specify the Id for the install directory Wix# always assigned it to the `INSTALLDIR`.
 
