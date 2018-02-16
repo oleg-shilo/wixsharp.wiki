@@ -801,7 +801,9 @@ The user experience is very simple and intuitive. If the feature's checkbox is c
 _Limitations:_ 
 
 * Windows WinForms TreeView control doesn't natively indicate read-only mode for nodes. Thus Wix# visually indicates read-only mode with grayed out checkbox and text. However some target systems may not **fully** support advanced custom rendering (owner draw) for TreeView. Thus Wix# may disable graying out of read only check boxes if it detects that the system is rendering incompatible. Alternatively you can disable advanced rendering unconditionally with `project.MinimalCustomDrawing = true`. This limitation does not affect feature node text, which will be grayed out always for all read-only nodes.
-Read more in this discussion: https://wixsharp.codeplex.com/discussions/656266
+
+  Read more in this discussion: https://wixsharp.codeplex.com/discussions/656266
 
 * ManagedUI, as well as all other implementations of EmbeddedUI, cannot possibly control UAC prompt focus management. It is done by MSI runtime, which has a flaw that leads (at least on some OSs) to the situation when MSI triggers UAC prompt being minimized and flushing on the taskbar. While a simple clicking the UIC item on the taskbar lets the setup proceed as usual it definitely affects the overall user experience. 
-A detailed discussion of the problem can be found here: https://github.com/oleg-shilo/wixsharp/issues/151.
+
+  A detailed discussion of the problem can be found here: https://github.com/oleg-shilo/wixsharp/issues/151.
