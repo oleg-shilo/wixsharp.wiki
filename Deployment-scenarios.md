@@ -804,6 +804,13 @@ _Limitations:_
 
   Read more in this discussion: https://wixsharp.codeplex.com/discussions/656266
 
-* ManagedUI, as well as all other implementations of EmbeddedUI, cannot possibly control UAC prompt focus management. It is done by MSI runtime, which has a flaw that leads (at least on some OSs) to the situation when MSI triggers UAC prompt being minimized and flushing on the taskbar. While a simple clicking the UIC item on the taskbar lets the setup proceed as usual it definitely affects the overall user experience. 
+* ManagedUI, as well as all other implementations of EmbeddedUI, cannot possibly _control UAC prompt_ focus management. It is done by MSI runtime, which has a flaw that leads (at least on some OSs) to the situation when MSI triggers UAC prompt being minimized and flushing on the taskbar. 
 
-  A detailed discussion of the problem can be found here: https://github.com/oleg-shilo/wixsharp/issues/151.
+  While a simple clicking the UAC item on the taskbar lets the setup proceed as usual it definitely affects the overall user experience. 
+
+  If it is something you want to address more proactively you can use WixSharp `UACRevealer`. It is a simple class that implements work around by shifting the focus to the taskbar just before UAC prompt is triggred. This helps to address the problem but you should test it first to ensure it is exactly what you need.  You can enable the `UACRevealer` by placing this statement in your code:
+  ```C#
+  UACRevealer.Enabled = true; 
+  ```
+
+  A detailed discussion of the problem can be found here: [#151](https://github.com/oleg-shilo/wixsharp/issues/151) and [#301](https://github.com/oleg-shilo/wixsharp/issues/301). 
