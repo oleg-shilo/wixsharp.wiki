@@ -134,7 +134,7 @@ new Dir("%ProgramFiles%",
         new Dir(new Id("my_prod_id"), "My Product", ...
 ``` 
 
-Be careful the unfolding may lead to some expected results when used without a proper attention:
+Be careful, the unfolding may lead to some unexpected results when used without proper attention:
 
 ```C#
 var dir = new Dir("%ProgramFiles%\My Company\My Product", ...
