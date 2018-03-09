@@ -6,6 +6,7 @@
 While most of the deployment scenarios reflected in the product samples are self-explanatory some of them may benefit from some extra explanations:
 
 * [Identities and Naming](#identities-and-naming)
+* [Installation Directory](#installation-directory)
 * [Working with registry](#working-with-registry)
 * [Windows Services](#windows-services)
 * [.NET prerequisite](#net-prerequisite)
@@ -102,7 +103,7 @@ The new approach is more reliable but it will affect the users who stores the ge
 
 Currently (in this release) the new hash-based algorithm is disabled by default to allow the users some time to get used to the new algorithm. But it will be made enabled by default in the next release.
 
-_**Install Dir**_
+### Installation Directory
 
 The target install directory has special importance. The install directory is a the first directory containing the files to be installed. It is the one that user can change in the _Installation Directory_ dialog when using UI.
 
