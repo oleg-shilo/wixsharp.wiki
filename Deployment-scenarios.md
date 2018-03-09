@@ -104,7 +104,63 @@ Currently (in this release) the new hash-based algorithm is disabled by default 
 
 _**Install Dir**_
 
-The target install directory has special importance. The install directory is a the first directory containing the files to be installed. In the code sample above it will be `%ProgramFiles%/My Company/My Product`. And if user doesn't specify the Id for the install directory Wix# always assigned it to the `INSTALLDIR`.
+The target install directory has special importance. The install directory is a the first directory containing the files to be installed. It is the one that user can change in the _Installation Directory_ dialog when using UI.
+
+In the code sample above it will be `%ProgramFiles%/My Company/My Product`. And if user doesn't specify the Id for the install directory Wix# always assigned it to the `INSTALLDIR`. Or if to be more accurate the value of the `Compiler.InstallDirDefaultId`. 
+
+The most obvious way of specifying he installation directory (e.g. '`%ProgramFiles%/My Company/My Product') is to define a `Dir` tree:
+```C#
+new Dir("%ProgramFiles%",
+    new Dir("My Company",
+        new Dir("My Product", ...
+```
+However you can simplify the definition by using a path as the directory name:
+
+```C#
+new Dir("%ProgramFiles%\My Company\My Product", ...
+```
+In this case the `Dir` constructor will automatically create (unfold) the required tree structure.
+
+Note, that the constructor is smart enough to tunnel the arguments to the last `Dir` item as it should:
+
+```C#
+new Dir(new Id("my_prod_id"), "%ProgramFiles%\My Company\My Product", ...
+
+// is equivalent of 
+
+new Dir("%ProgramFiles%",
+    new Dir("My Company",
+        new Dir(new Id("my_prod_id"), "My Product", ...
+``` 
+
+Be careful the unfolding may lead to some expected results when used without a proper attention:
+
+```C#
+var dir = new Dir("%ProgramFiles%\My Company\My Product", ...
+string name = dir.Name;
+```
+
+In the code above the value of `name` is "%ProgramFiles%".
+if you want to post-access the "My Product" dir you can do it via `Project`:
+
+```C#
+var dir = project.FindDir(@"%ProgramFiles%\CustomActionTest");
+string name = dir.Name;
+```
+In the code above now the value of `name` is "My Product".
+
+
+Sometimes it is required to have multiple root directories. In this case WixSharp incorrectly identify the one that has to play the role of the "installation directory". In this case user can explicitly indicate that the directory is the "installation directory" by assigning `IsInstallDir` property of the `Dir` object. In the later versions of WixSharp there is a dedicated `InstallDir` class that is identical to class `Dir`, except it has `IsInstallDir` set to true by default:
+
+```C#
+var project = 
+    new ManagedProject("Test",
+        new Dir("%ProgramFiles%",
+            new InstallDir("MyProduct", 
+                new File("setup.cs")),
+            new Dir(@"MSBuild\MyProduct", 
+                new File("readme.txt"))));
+```
 
 ### Working with registry
 _Sample: Registry_
