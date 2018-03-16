@@ -11,6 +11,7 @@
 * [NuGet packages](#nuget-packages) 
 * [Building environment integration](#building-environment-integration)
 * [Overcoming Wix# limitations](#overcoming-wix-limitations)
+* [Extending Wix# type system](#extending-wix-type-system)
 
 ### Defining Wix# Project<br>
 _&lt;Wix# Samples&gt;/CodingStyles_
@@ -288,9 +289,84 @@ Wix# also offers support for WiX includes. It is implemented via Wix# entity ext
 ```C#
 new File("Source="Files\Docs\Manual.txt").AddXmlInclude("FileCommonProperies.wxi")
 ```
-Will produce the following _wxs _code:
+Will produce the following _wxs_ code:
 ```
 <File Id="Manual.txt" Source="Files\Docs\Manual.txt">
    <?include FileCommonProperies.wxi?>
 </File>
 ```
+
+### Extending Wix# type system
+Sometimes you may find that WixSharp may have no direct support not only some attributes but for the whole WiX element(s). Of course you can still use XML injection to insert the desired XML, however there is a much better approach that makes this task very straight forward.
+
+You can define your ow type that defines the desired XML element content structure. Such a class has to implement `IGenericEntity` interface.
+
+The sample below implements WiX `RemoveFolderEx` element from _Utils_ extension:
+
+```C#
+public enum InstallEvent
+{
+    install,
+    uninstall,
+    both
+}
+
+public class RemoveFolderEx : WixEntity, IGenericEntity
+{
+    [Xml]
+    public InstallEvent? On;
+
+    [Xml]
+    public string Property;
+
+    [Xml]
+    new public string Id;
+
+    public void Process(ProcessingContext context)
+    {
+        context.Project.Include(WixExtension.Util); //indicate that candle needs to use WixUtilExtension.dll
+
+        XElement element = this.ToXElement(WixExtension.Util.ToXName("RemoveFolderEx"));
+
+        context.XParent
+               .FindFirst("Component")
+               .Add(element);
+    }
+}
+```  
+The `Process` method is responsible for emitting the require XML and adding it to the required parent XML element.
+
+And in order to use this new WixSharp class you just need to pass it to the `Dir` constructor:
+
+```C#
+var project = 
+        new Project("CustomActionTest",
+            new Dir(@"%ProgramFiles%\CustomActionTest",
+                new RemoveFolderEx { On = InstallEvent.uninstall, Property = "DIR_PATH_PROPERTY_NAME" },
+                ...
+```
+
+Note that the extension method `ToXElement` is an extremely convenient approach for creating `XElement` from the object. All properties and fields of the object that are marked with `[XML]` attribute become the XML attributes during the `ToXElement` conversion. 
+
+Similarly you can extend `Bandle` with a new `bal.Condition` element from _Bal_ WiX extension:
+```C#
+class BalCondition : WixEntity, IGenericEntity
+{
+    public string Condition;
+
+    public string Message;
+
+    public void Process(ProcessingContext context)
+    {
+        context.Project.Include(WixExtension.Bal); //indicate that candle needs to use WixBlExtension.dll
+
+        var element = new XElement(WixExtension.Bal.ToXName("Condition"), Condition)
+                          .SetAttribute("Message", Message);
+
+        context.XParent.Add(element);
+    }
+}
+...
+bootstrapper.GenericItems.Add(new BalCondition { Condition = "some condition", Message = "Warning: ..." });
+``` 
+
