@@ -358,15 +358,20 @@ class BalCondition : WixEntity, IGenericEntity
 
     public void Process(ProcessingContext context)
     {
-        context.Project.Include(WixExtension.Bal); //indicate that candle needs to use WixBlExtension.dll
+        context.Project.Include(WixExtension.Bal);
 
-        var element = new XElement(WixExtension.Bal.ToXName("Condition"), Condition)
-                          .SetAttribute("Message", Message);
+        var element = new XElement(WixExtension.Bal.ToXName("Condition"), Condition);
+        element.SetAttribute("Message", Message);
 
         context.XParent.Add(element);
     }
 }
 ...
-bootstrapper.GenericItems.Add(new BalCondition { Condition = "some condition", Message = "Warning: ..." });
+var bootstrapper = new Bundle("My Product Suite",...
+bootstrapper.GenericItems.Add(new BalCondition 
+                              { 
+                                 Condition = "some condition", 
+                                 Message = "Warning: ..." 
+                              });
 ``` 
 
