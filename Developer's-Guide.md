@@ -367,7 +367,9 @@ class BalCondition : WixEntity, IGenericEntity
         context.XParent.Add(element);
     }
 }
+
 ...
+
 var bootstrapper = new Bundle("My Product Suite",...
 bootstrapper.GenericItems.Add(new BalCondition 
                               { 
