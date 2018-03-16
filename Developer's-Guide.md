@@ -324,7 +324,8 @@ public class RemoveFolderEx : WixEntity, IGenericEntity
 
     public void Process(ProcessingContext context)
     {
-        context.Project.Include(WixExtension.Util); //indicate that candle needs to use WixUtilExtension.dll
+        // indicate that candle needs to use WixUtilExtension.dll
+        context.Project.Include(WixExtension.Util); 
 
         XElement element = this.ToXElement(WixExtension.Util.ToXName("RemoveFolderEx"));
 
