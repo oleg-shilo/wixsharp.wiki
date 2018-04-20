@@ -27,6 +27,8 @@ However, from the moment the .NET installation is complete Burn immediately clos
 **Q:** Why setting DisplayInternalUI to true works for native MSI package UI but not for the EmbeddedUI?
 
 **A:** Indeed it is a problem. Its cause is unclear and the initial assessment indicates that somehow Burn runtime doesn't detect the MSI EmbeddeUI in the MSI package.
-It seems like currently there is no any workaround so the corresponding defect was logged on WiX Issue tracking system: http://wixtoolset.org/issues/4918/
+It seems like currently there is no any workaround so the corresponding defect was logged on WiX Issue tracking system: 
+- http://wixtoolset.org/issues/4918/
+- https://github.com/wixtoolset/issues/issues/4921/
 
 Thus the only option for managed UI with bootstrapper is "Injection of a CLRDialog". Well 'the only option' until WiX made the fix available to public.
