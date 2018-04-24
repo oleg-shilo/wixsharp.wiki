@@ -13,11 +13,11 @@ Thus SilentBootstrapperApplication (SilentBA) is a typical bootstrapper applicat
 
 **Q:** Can CustomBA (e.g. SilentBA) be used to deploy a package on the target system where .NET is not present?
 
-**A:** Yes it can. Any CustomBA is a managed application thus it naturally establishes the dependency on the corresponding version of .NET being installed on the target system before CustopmBA can be loaded. However Burn runtime is smart enough to handle such dependency and to bootstrapp .NET automatically if it is not detected at target system at runtime. Burn also delays loading the CaustoBA until .NET is fully installed.
+**A:** Yes it can. Any CustomBA is a managed application thus it naturally establishes the dependency on the corresponding version of .NET on the target system, before CustopmBA can be loaded. Burn runtime is smart enough to handle such dependency and to bootstrapp .NET automatically if it is not detected at target system at runtime. Burn also delays loading the CaustoBA until .NET is fully installed.
 
 **Q:** Why bootstrepper shows Burn dialog for a bootstrapped .NET installation even if SilentBA is set as a bootstrapper application?
 
-**A:** Burn doesn't understand that the CustomBA (e.g. SilentBA) is going to show no UI. For Burn it is just another managed application, which requires.NET to be installed before the CustomBA can be loaded. And indeed Burn shows its native UI while downloading and installing .NET. Displaying it is the only sensible behavior in this case as the installation can take up to a few minutes and leaving the user without any visual feedback would create a really questionable User Experience. On top of this Burn must collect user input for accepting the .NET distribution licence. Thus showing a native UI is a must.
+**A:** Burn doesn't understand that the CustomBA (e.g. SilentBA) is going to show no UI. For Burn it is just another managed application (CustomBA), which requires.NET to be installed before this CustomBA can be loaded. And indeed Burn shows its native UI while downloading and installing .NET. Displaying it is the only sensible behavior in this case, as the installation can take up to a few minutes and leaving the user without any visual feedback would create a really questionable User Experience. On top of this Burn must collect user input for accepting the .NET distribution licence. Thus showing a native UI is a must.
 However, from the moment the .NET installation is complete Burn immediately closes the native UI and loads the user provided CustomBA.
 
 **Q:** Why uninstall UI of the bootstrapper MSI package is never displayed even if DisplayInternalUI is set to true?
@@ -26,9 +26,9 @@ However, from the moment the .NET installation is complete Burn immediately clos
 
 **Q:** Why setting DisplayInternalUI to true works for native MSI package UI but not for the EmbeddedUI?
 
-**A:** Indeed it is a problem. Its cause is unclear and the initial assessment indicates that somehow Burn runtime doesn't detect the MSI EmbeddeUI in the MSI package.
-It seems like currently there is no any workaround so the corresponding defect was logged on WiX Issue tracking system: 
+**A:** Indeed it is a problem. Various WiX user complains indicates that somehow Burn runtime doesn't detect the MSI EmbeddeUI in the MSI package.
+It seems like currently there is no any workaround so the corresponding defect was logged and acknowledged by the WiX team on their issue tracking system: 
 - http://wixtoolset.org/issues/4918/
 - https://github.com/wixtoolset/issues/issues/4921/
 
-Thus the only option for managed UI with bootstrapper is "Injection of a CLRDialog". Well 'the only option' until WiX made the fix available to public.
+Thus the only option for managed UI with bootstrapper is "Injection of a CLRDialog". Well 'the only option' until WiX make the fix available to public.
