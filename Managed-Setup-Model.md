@@ -1,5 +1,5 @@
->_All samples in this document are from the '<Wix#>/Samples/Managed UI' folder
-_All of the samples are also reflected in the Visual Studio templates available as a "[WixSharp Project Templates](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates)" extension._
+>_All samples in this document are from the_ '<Wix#>/Samples/Managed UI' _folder
+All of the samples are also reflected in the Visual Studio templates available as a "[WixSharp Project Templates](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates)" extension._
 
 The objective of Wix# is to bring MSI authoring inline with the other software development/programming activities. The initial Wix# development was mainly about integrating the authoring process with the C# syntactical model and C# and WiX compilers. However it was only a part of the problem that WiX# was trying to solve. A more fundamental task was to change the over-engineered and often outdated MSI programming model. Thus Wix# allows avoiding definition of the MSI/WiX elements that have low (or no) deployment value and yet can be generated automatically. Hence IDs, elements associations are optional for the cases when Wix# engine can establish them without user involvement. MSI Components are even become completely hidden without any exposure to the user. Another dramatic improvement is the ability to define Custom Action implementations directly in the build script. 
 
@@ -83,18 +83,18 @@ _Note that not all properties of are the `SetupEventArgs`  are populated by MSI 
 ## Managed UI
 
 When it comes to UI Wix# offers a few ways of simplifying development of MSI UI:
-* [Injecting Custom WinForm dialog](https://wixsharp.codeplex.com/wikipage?title=Deployment%20scenarios#_winform_dialog)
+* [Injecting Custom WinForm dialog](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios#injecting-custom-winform-dialog)
 > You can define an ordinary WinForm dialog and indicate when in the UI sequence MSI runtime should display it. This model is simple to use though it is somewhat limited as it dosn't allow to modify any of the standard UI dialogs.
 
-* [Complete Custom External UI](https://wixsharp.codeplex.com/wikipage?title=Deployment%20scenarios#_external_ui)
+* [Complete Custom External UI](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios#complete-custom-external-ui)
 > Wix# provides a binding mechanism for integrating a standalone managed UI application with the MSI runtime. This is the most flexible UI development approach though it relies on the complex _interop interface_. The distribution model is a pair of the exe (UI application) and the msi file. Alternatively msi can be embedded into the exe and extracted upon the execution. 
 
-* [Embedded UI](https://wixsharp.codeplex.com/wikipage?title=Deployment%20scenarios#_embedded_ui)
+* [Embedded UI](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios#embedded-ui)
 > WiX/MSI also supports embedding an external UI directly into the msi file. Wix# makes embedding the UI as simple as a single line of code: ```project.EmbeddedUI = new EmbeddedAssembly("<assembly path>");```. Embedded UI is nothing else but an _External UI_ assembly stored in the MSI. The _interop interface_ between the UI and MSI runtime is completely hidden within WiX abstraction layer. The distribution model is the same as with any MSI installation - a single msi file.
 
 Wix# recognizes _Embedded UI_ as a major API model and now it is a recommended way for any UI customization. Starting from v1.0.22.3 Wix# extends the _Embedded UI_ model even further by reimplementing all standard MSI dialogs in C# (WinForms). It means that now UI can be as customizable as any .NET UI.  
 
-Wix# _Standard Dialogs_ support is implemented as a main window shell stepping through the sequence of the user defined or standard dialogs and displaying a single dialog at the time:.
+Wix# _Standard Dialogs_ support is implemented as a main window shell stepping through the sequence of the user defined or standard dialogs and displaying a single dialog at the time:
 
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/ManagedUI.png)
 The easiest way of customizing the UI is to create the VS project from one of the Wix# [VS templates](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/ManagedSetup/Visual%20Studio%20Template.png):
