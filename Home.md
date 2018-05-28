@@ -33,6 +33,7 @@ XML documentation contains the code samples (embedded in the class summaries) as
 
 * _**Code samples**_<br>
 Extensive collection of the code samples (<WixSharp>\Samples) from release package. This is the most useful source of information and the best way of learning Wix#. All samples are self-sufficient and cover an extremely wide range of the deployment scenarios. The code samples make a significant part of the total Wix# codebase volume.
+you can also browse read-only samples directly in GitHub [samples folder](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples)
 
 * _**CodePlex Wiki**_
   * [Building MSI](https://github.com/oleg-shilo/wixsharp/wiki/Building-MSI-%E2%80%93-Step-by-step-tutorial)  –  step-by-step tutorial
