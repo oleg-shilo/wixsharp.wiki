@@ -1,11 +1,43 @@
 _These are the key points of the investigation that was triggered by numerous questions regarding the Bootstrapper (Burn) support. Some of the points are just more detailed explanations of the architectural aspects of both WiX/Burn and Wix#.
 The content is presented in the form of Question/Answer. Thus it is in a way a short FAQ page that is opened for the discussion. So any feedback that can help to improve the Bootstrapper support will be appreciated._
 
+_It is important to note that Burn, despite being a mature solution exhibit a number of fundamental flaws. This results in the most requested scenario of bootstrapping with the product a user chosen .NET setup being not supported adequately. WixSharp addresses this problem by supporting starting from v1.7.0 building fully native bootstrappers with NSIS compiler. The very first Q/A pair provides the details about this feature._   
+
 ---
+
+**Q:** Are they a way to automatic switches between custom/default UI. If dotNet 4.x is present/missing respectively.
+
+**A:**
+No, it is impossible. The decision on UI hosting needs to be made at msi build time. This is the constrain of the MSI technology. 
+
+To solve this problem one must bootstrap the dependency setup (.NET setup file) into the deployment package. And this is exactly what all it bootstrapping solutions do. Burn is one of them. While working very well, it has a few significant draw backs. 
+
+First one is the long standing bug (http://wixtoolset.org/issues/4918/ and https://github.com/wixtoolset/issues/issues/4921/), which prevents displaying MSI own UI for the "EmbeddedUI" scenarios. It's not clear if this bug is ever going to be fixed.
+ 
+Second one is the absence of any support for invisible bootstrapper UI. WixSharp Burn integration fixes this by providing a CustomBA with no window but such an installation still not ideal. Burn may need at runtime to implicitly install .NET for its own UI and user has no control over it. Controlling effectively .NET version of both (implicit and explicit) scenarios is close to impossible.
+
+This is where NSIS comes to the rescue. It allows producing clean native bootstrapper with no own UI and all embedded setups (with their respective UIs) simply being chained and executed one by one. Because NSIS is a native app there is no any implicit installation. Thus the bootstrapper only installs the setups that user included during the build. 
+
+Below is a simple setup that deploys the user chosen .NET first if it is not detected on the system. 
+
+```C#
+ static public void Main()
+ {
+     // ensure NSIS is installed
+     var setup = new NsisBootstrapper();
+     setup.DoNotPostVerifyPrerequisite = true;
+     setup.PrerequisiteFile = "NDP451-KB2859818-Web.exe"; // bootstrapped .NET 4.51 setup
+     setup.PrimaryFile = "MainProduct.msi";
+     setup.OutputFile = "MainProduct.exe";
+     setup.PrerequisiteRegKeyValue = @"HKLM:SOFTWARE\Microsoft\.NETFramework\v4.0.30319\SKUs\.NETFramework,Version=v4.5:";
+
+     setup.Build();
+ }
+```
 
 **Q:** What exactly SilentBootstrapperApplication does?
 
-**A:** First of all Burn doesn't implement (nor support) no-UI behavior. Burn allows building the bootstrtapper, which is controlled by either built-in native boostratpper application (default UI) or by the custom managed bootstrapper application CustomBA. Wix# facilitates a building CustomBA. It also provides a pre-built CustomBA that does not have any window displayed at runtime:
+**A:** First of all, Burn doesn't implement (nor support) no-UI behavior. Burn allows building the bootstrtapper, which is controlled by either built-in native boostratpper application (default UI) or by the custom managed bootstrapper application CustomBA. Wix# facilitates a building CustomBA. It also provides a pre-built CustomBA that does not have any window displayed at runtime:
 
     bootstrapper.Application = new SilentBootstrapperApplication();
 
@@ -14,6 +46,8 @@ Thus SilentBootstrapperApplication (SilentBA) is a typical bootstrapper applicat
 **Q:** Can CustomBA (e.g. SilentBA) be used to deploy a package on the target system where .NET is not present?
 
 **A:** Yes it can. Any CustomBA is a managed application thus it naturally establishes the dependency on the corresponding version of .NET on the target system, before CustopmBA can be loaded. Burn runtime is smart enough to handle such dependency and to bootstrapp .NET automatically if it is not detected at target system at runtime. Burn also delays loading the CaustoBA until .NET is fully installed.
+
+**Q:** Are they a way to automatic switches between custom/default UI (_msi UI_). If dotNet 4.x is present/missing respectively.
 
 **Q:** Why bootstrepper shows Burn dialog for a bootstrapped .NET installation even if SilentBA is set as a bootstrapper application?
 
