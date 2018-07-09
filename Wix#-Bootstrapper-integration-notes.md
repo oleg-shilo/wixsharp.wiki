@@ -16,7 +16,7 @@ First one is the long standing bug (http://wixtoolset.org/issues/4918/ and https
  
 Second one is the absence of any support for invisible bootstrapper UI. WixSharp Burn integration fixes this by providing a CustomBA with no window but such an installation still not ideal. Burn may need at runtime to implicitly install .NET for its own UI and user has no control over it. Controlling effectively .NET version of both (implicit and explicit) scenarios is close to impossible.
 
-This is where NSIS comes to the rescue. It allows producing clean native bootstrapper with no own UI and all embedded setups (with their respective UIs) simply being chained and executed one by one. Because NSIS is a native app there is no any implicit installation. Thus the bootstrapper only installs the setups that user included during the build. 
+This is where [NSIS Bootstrapper](NSISBootstrapper) comes to the rescue. It allows producing clean native bootstrapper with no own UI and all embedded setups (with their respective UIs) simply being chained and executed one by one. Because NSIS is a native app there is no any implicit installation. Thus the bootstrapper only installs the setups that user included during the build. 
 
 Below is a simple setup that deploys the user chosen .NET first if it is not detected on the system. 
 
