@@ -330,7 +330,7 @@ _Sample: MajorUpgrade1,MajorUpgrade2_
 
 Upgrading is a relatively simple deployment concept. However its MSI implementation is a bit convoluted and not very intuitive. Wix# allows handling the upgrade scenario in a relatively simple way. Working with the product identities is described in the 'Identities and Naming' section and this section covers the actual upgrade implementation.
 
-MSI recognizes _Major _and _Minor Upgrade_ scenarios. However the practical application of _Minor Upgrades_ is almost non existent and the latest MS deployment technology ClickOnce does not even allow any equivalent of _Minor Upgrade_.
+MSI recognizes _Major_ and _Minor Upgrade_ scenarios. However the practical application of _Minor Upgrades_ is almost non existent and the latest MS deployment technology ClickOnce does not even allow any equivalent of _Minor Upgrade_.
 
 Wix# API provides a special class MajorUpgradeStrategy that defines the upgrade model desired for your product. It includes (as per MSI specification):
 - Range of the versions allowed to be upgraded by your msi (UpgradeVersions)  
@@ -352,7 +352,7 @@ In fact `MajorUpgradeStrategy` already has the code predefined as Default so the
 ```C#
 project.MajorUpgradeStrategy = MajorUpgradeStrategy.Default
 ```
-Note: Note: MajorUpgradeStrategy yields WiX UpgradeVersion element, which is arguably the most comprehensive upgrade definition. However in the later versions of WiX a simplified upgrade definition has been introduced. It relies on MajorUpgrade WiX element. For most of the upgrade scenarios you will find MajorUpgrade allows achieve the same result with much less effort. Wix# supports MajorUpgrade element via MajorUpgrade member:
+Note: MajorUpgradeStrategy yields WiX UpgradeVersion element, which is arguably the most comprehensive upgrade definition. However in the later versions of WiX a simplified upgrade definition has been introduced. It relies on MajorUpgrade WiX element. For most of the upgrade scenarios you will find MajorUpgrade allows achieve the same result with much less effort. Wix# supports MajorUpgrade element via MajorUpgrade member:
 ```C#
 project.MajorUpgrade = new MajorUpgrade
 {    
