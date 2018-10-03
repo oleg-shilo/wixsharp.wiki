@@ -34,7 +34,7 @@ From the other hand, ProductUpgradeCode may seem like something that is associat
 
 MSI is using ProductUpgradeCode to implement upgrades. It is in fact a vital component, without which it is impossible to define relationship between different versions of the same product. And yet... MSI considers it as optional. Meaning that MSI built with the default settings  installs the product that is impossible to upgrade ever. You can remove it and install a new version manually but you cannot upgrade it.
 
-Wix# is trying to bring some order in all this. Instead of already taken ProductId and UpgradeCode (which are still available if required) it introduces on ProductGUID (Project.GUID). Wix# compiler uses Project.GUID as a seed for deterministic auto-generation of both product Id and UpgradeCode. Thus you can have your deployment for two versions of the product as follows:
+Wix# is trying to bring some order in this. Instead of already taken ProductId and UpgradeCode (which are still available if required) it introduces on ProductGUID (Project.GUID). Wix# compiler uses Project.GUID as a seed for deterministic auto-generation of both product Id and UpgradeCode. Thus you can have your deployment for two versions of the product as follows:
 ```C#
 //script AB
 project.new Version("1.0.0.0");
@@ -46,7 +46,7 @@ project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
 ```
 The both produced msi files will have the same ProductUpgradeCode and unique ProductId exactly as MSI requires. In fact, if you are building a one off msi you can even skip assigning Project.GUID and Wix# will use a random one. Unconditional initialization of UpgradeCode by Wix# compiler also allows every msi produced with it to be 'upgradable'.
 
-Naming it is another form of identity of the MSI/WiX entities. For example MSI/WiX requires ever directory to have both Name and Id. Id is used as an internal reference and the name is used as the name of the directory created on the target system after deployment. Wix# allows omitting use of Id in C# code:  
+Naming is another form of identity of the MSI/WiX entities. For example MSI/WiX requires ever directory to have both Name and Id. Th id is used as an internal reference and the name is used as the name of the directory created on the target system after deployment. Wix# allows omitting use of Id in C# code:  
 ```C#
 new Project("MyProduct",
     new Dir(@"%ProgramFiles%\My Company\My Product",
