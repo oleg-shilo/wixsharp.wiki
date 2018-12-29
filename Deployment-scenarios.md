@@ -6,6 +6,7 @@
 While most of the deployment scenarios reflected in the product samples are self-explanatory some of them may benefit from some extra explanations:
 
 * [Identities and Naming](#identities-and-naming)
+* [Component ID Considerations](#component-id-considerations)
 * [Installation Directory](#installation-directory)
 * [Working with registry](#working-with-registry)
 * [Windows Services](#windows-services)
@@ -66,7 +67,7 @@ new Project("MyProduct",
 ```            
 Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See [Custom_IDs](https://github.com/oleg-shilo/wixsharp/blob/v1.5.0.0/Source/src/WixSharp.Samples/Wix%23%20Samples/Custom_IDs/setup.cs) sample for details.
 
-_**Component ID implications**_
+_**Component ID Considerations**_
 
 _Component ID_ is one of the deployment concepts that have been grossly over-engineered and bring more confusion than benefits (similar to MSM and MinorUpgrade). 
 
