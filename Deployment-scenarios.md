@@ -66,6 +66,50 @@ new Project("MyProduct",
 ```            
 Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See [Custom_IDs](https://github.com/oleg-shilo/wixsharp/blob/v1.5.0.0/Source/src/WixSharp.Samples/Wix%23%20Samples/Custom_IDs/setup.cs) sample for details.
 
+_**Component ID implications**_
+
+_Component ID_ is one of the deployment concepts that have been grossly over-engineered and bring more confusion than benefits (similar to MSM and MinorUpgrade). 
+
+Thus a given component id must be globally unique. Otherwise other products can accidentally trigger MSI ref-counting by installing more than one product with the same component id. 
+
+The problem is caused by the mind bending MSi concept that the component identity does not logically belong to the product but to the target system. Thus if two different products happens too define a file with the same component id MSI will treat them as the same deployable artifact (component). 
+
+Using GUID seems to be a good technique to overcome this limitation. Though it's not very common as the wast majority of the samples (e.g. WiX) use human readable ids, which are of course not unique. The excellent reading on the topic can be found here: http://geekswithblogs.net/akraus1/archive/2011/06/17/145898.aspx
+
+WixSharp tries to hide and automate component id allocation. By default it uses conservative technique that simply takes the id of the component's child entity, like `File`. And since the `File` by default has the id determined by the file path on the target system, this mechanism does not warranty global uniqueness of the derived component id. 
+
+This can be improved by setting `Compiler.AutoGeneration.ForceComponentIdUniqueness = true`:    
+
+```C#
+string compId = wFile.GenerateComponentId(wProject);
+...
+string GenerateComponentId(Project project, string suffix = "")
+{
+    return this.GetExplicitComponentId() ??
+            project.ComponentId($"Component.{this.Id}{suffix}");
+}
+...
+string ComponentId(string seed)
+{
+    if (Compiler.AutoGeneration.ForceComponentIdUniqueness)
+        return $"{seed}.{this.GUID.ToString().Replace("-", "")}";
+    else
+        return seed;
+}
+```
+This would allow both readability and uniqueness. Though as per release v1.9.3 `Compiler.AutoGeneration.ForceComponentIdUniqueness` is disabled by default to allow users to have some time for adopting this new technique.
+
+And you can also define an explicit component id with attributes:
+
+```C#
+new File(@"Files\Bin\MyApp.exe") 
+{ 
+    AttributesDefinition = "Component:Id=Component.myapp_exe" 
+}                   
+```
+
+This is what WixSharp does for component id with respect of automatic allocation and uniqueness, but the actual runtime behavior based on the component id is entirely controlled by MSI. Thus if you have problems caused by the specific component id values then your bast chances to find the solution are to consult MSI/WiX documentation.   
+
 _**ID allocation customization**_
 
 The need for user defined ID allocation algorithm was expressed in the multiple reports. The existing ID auto-generation algorithm exhibited certain practical limitations in some scenarios. While manual ID allocation gives the user the complete control over ID allocation, having a hybrid solution when user has ability to customize the **auto**-allocation was an attractive option. 
