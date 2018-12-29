@@ -67,7 +67,7 @@ new Project("MyProduct",
 ```            
 Though you will find that in most cases Wix# Id allocation is just fine. A part from being convenient Id auto-allocation allows avoiding potential id clashes associated with the manual id assignments from initializers. See [Custom_IDs](https://github.com/oleg-shilo/wixsharp/blob/v1.5.0.0/Source/src/WixSharp.Samples/Wix%23%20Samples/Custom_IDs/setup.cs) sample for details.
 
-_**Component ID Considerations**_
+### Component ID Considerations
 
 _Component ID_ is one of the deployment concepts that have been grossly over-engineered and bring more confusion than benefits (similar to MSM and MinorUpgrade). 
 
