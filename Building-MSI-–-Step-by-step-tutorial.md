@@ -74,7 +74,7 @@ Alternatively you can instruct Notepad++ to download the dll from the NuGet serv
   - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
   - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
   - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
-  - If In the project properties ensure ‘Target framework’ is set to v3.5. _Strictly speaking you can set it to any version. "3.5" is arguably the safest choice as this version most likely is present on all deployment targets._ 
+  - If In the project properties ensure ‘Target framework’ is set to v4.0. _Strictly speaking you can set it to any version. "4.0" is arguably the safest choice as this version most likely is present on all deployment targets._ 
   ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/vs_version.png)
   - Build/Rebuild project
 
