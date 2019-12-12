@@ -1,8 +1,8 @@
-The feature is already implemented but this page is still under construction.
+MSI does not support localization in a traditional (multi-language) way. Thus a given msi file contains all UI text content embedded in a single language in the `UIText` table. 
 
-==========================================
+![](https://raw.githubusercontent.com/oleg-shilo/wixsharp/master/Documentation/wiki_images/multilang_localization.png)
 
-MSI does not support localization in a traditional (multi-language) way. Thus a given msi file contains all UI text content embedded in a single language in the `UIText` table. And if you want to build msi with non default language you will need indicate the desired language (and the localization file if you use any custom UI text):
+And if you want to build msi with non default language you will need indicate the desired language (and the localization file if you use any custom UI text):
 
 ```C#
 project.Language = "de-de";
@@ -50,7 +50,7 @@ productMsi.SetPackageLanguages("en-US,de-DE".ToLcidList());
 If you need to use custom UI text then you may also need to supply custom localization file in `BuildLanguageTransform(...)`. 
 
 
-And if you don't need any customization then you can simply use a single method `BuildMultilanguageMsi` that encapsualtes the all code above: 
+And if you don't need any customization then you can simply use a single method `BuildMultilanguageMsi` that encapsulates the all code above: 
 
 ```C#
 var product =
@@ -61,6 +61,26 @@ var product =
 product.Language = "en-US,de-DE,ru-RU";
 product.GUID = new Guid("6f330b47-2577-43ad-9095-1861bb258777");
 
-product.OutFileName = $"{product.Name}.ml.v{product.Version}";
 product.BuildMultilanguageMsi();
 ```
+
+It is recommended that in the combined list of supported languages you use your OS language as a first item. 
+```C#
+// Russian OS
+product.Language = "ru-RU,de-DE,en-US";
+
+// English OS
+product.Language = "en-US,de-DE,ru-RU";
+
+```
+
+This will ensure that the all transformations are embedded in such a way that the produced msi can switch to any alternative language both automatically and manually. 
+
+If this recommendation is not followed then it can lead to inability to switch manually to the default language on the OS of the alternative language:
+
+```C#
+// English OS
+product.Language = "ru-RU,de-DE,en-US";
+```
+
+If the produced msi file is executed by double clicking on en-US OS it will automatically show English UI as expected. But an attempt to switch to Russian UI with `msiexec /i setup.msi TRANSFORMS=:1049` will fail as such a transformation does not exist.
