@@ -170,6 +170,33 @@ _NuGet_ package integration also includes injection of the custom target for to 
 
 _**Note:** NuGet packages automatically install dependency package **`WixSharp.bin`**, which contains only Wix# assemblies and no other content. Thus if you want to fetch the latest Wix# binaries for already existing project you can just execute **`update-package wixsharp.bin`** NuGet command for that._   
 
+There are quite a few NuGet packages that you can use when building your MSI based setup. You can list all of them with your package manager app:
+```ps
+nuget list wixsharp*
+```
+
+- WixSharp compilers and dependencies
+  - WixSharp<br>
+    _WixSharp compilers, MSBuild integration (*.targets) and a code sample._ 
+  - WixSharp.bin<br>
+    _WixSharp compilers. Use this package if you aim for as light as possible VS integration. Create WixSharp project as a is a Console Application, define your setup `Project` in static `Main` and build VS project executable and then run it._ 
+  - WixSharp.wix.bin<br>
+    _WiX compilers and binaries. Use this package if you do not want to install WiX SDK._
+- WixSharp extensions
+  - NineDigit.WixSharpExtensions<br>
+  An excellent library of various WixSharp extension. You can find the usage sample here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
+  - DogmaSolutions.WixSharp<br>
+  Another WixSharp utitilies and extensions library.
+  - PrimePenguin.WixSharp<br>
+  Library for running with WixSharp.
+
+- WixSharp experimental features
+  - WixSharp.ClrDialog<br>
+  _A sample code for building a simple MSI with the CLR WinForm dialog inserted into UI sequence between InsallDirDlg and VerifyReadyDlg native MSI dialogs._
+  - WixSharp.Lab<br>
+  _Wix# binaries containing experimental features (e.g. native WiX UI support)._
+  
+
 Your build script will internally handle all errors associated with Wix#; however, any runtime error in the build script itself will fail the post-build action and will print a generic error '255' error message.
 
 If there is a chance that you can have non Wix# specific runtime error then you need to change your main signature to return an int and use exception handling: 
@@ -191,33 +218,6 @@ class Script
     }
 }
 ``` 
-There are other NuGet packages that you can use when building your setup. You can list all of them with your package manager app:
-```ps
-nuget list wixsharp*
-```
-
-- WixSharp compilers and dependencies
-  - WixSharp
-    _WixSharp compilers, MSBuild integration (*.targets) and a code sample._ 
-  - WixSharp.bin
-    _WixSharp compilers. Use this package if you aim for as light as possible VS integration. Create WixSharp project as a is a Console Application, define your setup `Project` in static `Main` and build VS project executable and then run it._ 
-  - WixSharp.wix.bin
-    _WiX compilers and binaries. Use this package if you do not want to install WiX SDK._
-- WixSharp extensions
-  - NineDigit.WixSharpExtensions 
-  An excellent library of various WixSharp extension. You can find the usage sample here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
-  - DogmaSolutions.WixSharp
-  Another WixSharp utitilies and extensions library.
-  - PrimePenguin.WixSharp
-  Library for running with WixSharp.
-
-- WixSharp experimental features
-  - WixSharp.ClrDialog
-  _A sample code for building a simple MSI with the CLR WinForm dialog inserted into UI sequence between InsallDirDlg and VerifyReadyDlg native MSI dialogs._
-  - WixSharp.Lab
-  _Wix# binaries containing experimental features (e.g. native WiX UI support)._
-  
-
 
 ### Building environment integration
 
