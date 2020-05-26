@@ -26,6 +26,34 @@ class Script
     }
 }
 ```
+
+### Dependencies
+
+You can build MSI/Burn binaries either with Visual Studio, VSCode or [CS-Script](https://www.cs-script.net/cs-script/) (Python like C# scripting engine).
+
+You will need to use at least one NuGet package `WixSharp.bin` and have WiX installed (can also be used as a package). 
+
+These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can use: 
+`nuget list wixsharp*`
+
+
+- WixSharp compilers and dependencies
+  - WixSharp 
+  - WixSharp.bin 
+  - WixSharp.wix.bin 
+
+- WixSharp extensions
+  - NineDigit.WixSharpExtensions 
+  - DogmaSolutions.WixSharp
+  - PrimePenguin.WixSharp
+
+- WixSharp experimental features
+  - WixSharp.ClrDialog
+  - WixSharp.Lab
+
+
+### Documentation
+
 The Wix# documentation comes in the following forms:
 * _**XML code documentation**_<br>
 XML documentation contains the code samples (embedded in the class summaries) as well as the complete description of all class members. While the code documentation is available in the form of [API Reference CHM help file](https://wixsharp.codeplex.com/releases) it is not intended to guide the developers through the development but rather assist with the codding.
