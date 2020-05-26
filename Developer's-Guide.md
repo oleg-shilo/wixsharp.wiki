@@ -184,11 +184,11 @@ nuget list wixsharp*
     _WiX compilers and binaries. Use this package if you do not want to install WiX SDK._
 - WixSharp extensions
   - NineDigit.WixSharpExtensions<br>
-  An excellent library of various WixSharp extension. You can find the usage sample here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
+  _An excellent library of various WixSharp extension. You can find the usage sample here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application_
   - DogmaSolutions.WixSharp<br>
-  Another WixSharp utitilies and extensions library.
+  _Another WixSharp utitilies and extensions library._
   - PrimePenguin.WixSharp<br>
-  Library for running with WixSharp.
+  _Library for running with WixSharp._
 
 - WixSharp experimental features
   - WixSharp.ClrDialog<br>
