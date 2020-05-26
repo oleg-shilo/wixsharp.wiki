@@ -191,6 +191,26 @@ class Script
     }
 }
 ``` 
+There are other NuGet packages that you can use when building your setup. You can list all of them with your package manager app:
+```ps
+nuget list wixsharp*
+```
+
+- WixSharp compilers and dependencies
+  - WixSharp
+  - WixSharp.bin
+  - WixSharp.wix.bin
+
+- WixSharp extensions
+  - NineDigit.WixSharpExtensions (an excellent usage sample can be found here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
+  - DogmaSolutions.WixSharp
+  - PrimePenguin.WixSharp
+
+- WixSharp experimental features
+  - WixSharp.ClrDialog
+  - WixSharp.Lab
+  
+
 
 ### Building environment integration
 
