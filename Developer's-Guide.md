@@ -198,17 +198,24 @@ nuget list wixsharp*
 
 - WixSharp compilers and dependencies
   - WixSharp
+    _WixSharp compilers, MSBuild integration (*.targets) and a code sample._ 
   - WixSharp.bin
+    _WixSharp compilers. Use this package if you aim for as light as possible VS integration. Create WixSharp project as a is a Console Application, define your setup `Project` in static `Main` and build VS project executable and then run it._ 
   - WixSharp.wix.bin
-
+    _WiX compilers and binaries. Use this package if you do not want to install WiX SDK._
 - WixSharp extensions
-  - NineDigit.WixSharpExtensions (an excellent usage sample can be found here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
+  - NineDigit.WixSharpExtensions 
+  An excellent library of various WixSharp extension. You can find the usage sample here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
   - DogmaSolutions.WixSharp
+  Another WixSharp utitilies and extensions library.
   - PrimePenguin.WixSharp
+  Library for running with WixSharp.
 
 - WixSharp experimental features
   - WixSharp.ClrDialog
+  _A sample code for building a simple MSI with the CLR WinForm dialog inserted into UI sequence between InsallDirDlg and VerifyReadyDlg native MSI dialogs._
   - WixSharp.Lab
+  _Wix# binaries containing experimental features (e.g. native WiX UI support)._
   
 
 
