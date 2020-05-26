@@ -43,7 +43,7 @@ These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can
   - WixSharp.wix.bin 
 
 - WixSharp extensions
-  - NineDigit.WixSharpExtensions 
+  - NineDigit.WixSharpExtensions (an excellent usage sample can be found here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
   - DogmaSolutions.WixSharp
   - PrimePenguin.WixSharp
 
