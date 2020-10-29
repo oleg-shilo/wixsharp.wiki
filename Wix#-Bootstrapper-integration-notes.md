@@ -10,7 +10,7 @@ _It is important to note that Burn, despite being a mature solution exhibit a nu
 **A:**
 No, it is impossible. The decision on UI hosting needs to be made at msi build time. This is the constrain of the MSI technology. 
 
-To solve this problem one must bootstrap the dependency setup (.NET setup file) into the deployment package. And this is exactly what all it bootstrapping solutions do. Burn is one of them. While working very well, it has a few significant draw backs. 
+To solve this problem one must bootstrap the dependency setup (.NET setup file) into the deployment package. And this is exactly what all bootstrapping solutions do. Burn is one of them. While working very well, it has a few significant draw backs. 
 
 First one is the long standing bug (http://wixtoolset.org/issues/4918/ and https://github.com/wixtoolset/issues/issues/4921/), which prevents displaying MSI own UI for the "EmbeddedUI" scenarios. It's not clear if this bug is ever going to be fixed.
  
