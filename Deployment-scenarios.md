@@ -26,6 +26,7 @@ While most of the deployment scenarios reflected in the product samples are self
 * [Embedded UI](#embedded-ui)
 * [Embedded UI limitations](#embedded-ui-limitations)
 * [Managed (Standard) UI](#managed-standard-ui)
+* [Managed WPF UI](#managed-wpf-ui)
 
 ### Identities and Naming
 
