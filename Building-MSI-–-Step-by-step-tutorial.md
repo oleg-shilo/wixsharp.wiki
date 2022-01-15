@@ -1,16 +1,16 @@
 ## WixSharp Installation
 
-Building MSI with Wix# is quite simple. But first you need prepare your building environment: 
+Building MSI with Wix# is quite simple. But first, you need prepare your building environment: 
 
-* Download (and extract) Wix# binaries from the [Releases](https://github.com/oleg-shilo/wixsharp/releases) section. You may but don’t have to download WiX as Wix# package already contains compatible copy of WiX.
+* [Optional step] Download (and extract) Wix# binaries from the [Releases](https://github.com/oleg-shilo/wixsharp/releases) section. You may but don’t have to download WiX as Wix# package already contains a compatible copy of WiX. You only need this step if you are not going to use Visual Studio or MSBuild.
 * If you don't have WiX installed, create environment variable WIXSHARP_WIXDIR pointing to the WiX ‘bin’ folder
-  - you can do it either manually. Normally the ‘bin’ path is `<WixSharp>\Wix_bin\bin`
+  - you can do it either manually (normally the ‘bin’ path is `<WixSharp>\Wix_bin\bin`)
   - or you can just execute install.cmd from the Wix# package
-You will need to ensure that `WIXSHARP_WIXDIR` was properly creates as otherwise Wix# may not be able to find WiX compilers.
+You will need to ensure that `WIXSHARP_WIXDIR` was properly created otherwise Wix# may not be able to find WiX compilers.
 
 _<u>*WiX Toolset installation*</u>_
 
-Wix# does require WiX binaries (compilers, linkers etc.). Wix# is capable of automatically finding WiX tools only if WiX Toolset installed. In all other cases you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
+Wix# does require WiX binaries (compilers, linkers etc.). Wix# is capable of automatically finding WiX tools only if WiX Toolset is installed. In all other cases, you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
 
 >_WiX binaries can be brought to the build environment by either installing WiX Toolset, downloading Wix# suite or by adding WixSharp.wix.bin NuGet package to your project. For bringing WiX Tools from NuGet use `Install-Package WixSharp.wix.bin` command._ 
 
@@ -24,7 +24,8 @@ Files to deploy:
     <root>\Files\Bin\MyApp.exe
 ```
 **<u>Step 1</u>**<br/>
-In the root folder create setup.cs file (build script) containing the following code:
+In the root folder create the build script setup.cs file (of course you can use canonical `program.cs` instead) containing the following code:
+
 ```C#
 using System;
 using WixSharp;
@@ -70,11 +71,17 @@ Alternatively you can instruct Notepad++ to download the dll from the NuGet serv
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/css_npp.png)
  
 
-* _**Building with Visual Studio**_<br>
+* _**Building with Visual Studio**_<be>
+
+Automated:
+
+- Install WixSharp templates (VS2019-2022) from the Visual Studio extension management dialog.
+- Now create the project from WixSharp template, update the content of `program.cs` and build the project as any other C# project. Find more info [here](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates).  
+
+Manual:
+
   - In the root directory create C# Console Application project. Ensure project file and Program.cs are located in the root directory.
-  - Use package manager to install NuGet package: `Install-Package WixSharp`. This will automatically include in your project WixSharp.dll, setup.cs and Wix# MSBuild build targets 
-  - In Visual Studio project replace auto-generated _Program.cs_ with _setup.cs_ file (from package).
-  - If In the project properties ensure ‘Target framework’ is set to v4.0. _Strictly speaking you can set it to any version. "4.0" is arguably the safest choice as this version most likely is present on all deployment targets._ 
-  ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/tutorial/vs_version.png)
+  - Use package manager to install NuGet package: `WixSharp`.
+  - If In the project properties ensure ‘Target framework’ is set to v4.5.1. _Strictly speaking you can set it to any version higher. "4.5.1" is arguably the safest choice as this version most likely is present on all deployment targets._ 
   - Build/Rebuild project
 
