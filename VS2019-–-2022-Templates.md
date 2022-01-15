@@ -1,13 +1,8 @@
 Wix# comes with various VS2019/2022 project/item templates. They are all packed into Visual Studio Extension - [WixSharp Project Templates](https://marketplace.visualstudio.com/items?itemName=OlegShilo.WixSharpProjectTemplates), which can be downloaded from the Visual Studio Gallery or directly installed from the VS Extension manager.
 
-The extension includes 5 project templates and one item template (Custom UI Dialog).
+The extension includes 5 project templates. The type of the project is reflected in the temple name. I.e. "WixSharp Managed Setup - Custom UI" is template for the managed project WixSharp that has source code for all UI dialogs included in the Visual Studio project.
+ 
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/Visual%20Studio%20Template.png)
-
-Note, while VS templates allows embedding NuGet package configuration this feature has been reported as causing major headache for some Wix# users. The automatic package restoring happens to be fragile and it may not work reliably in some Visual Studio environments. 
-
-Thus the package information has been removed (at least for now) from the all project templates and the user is required to add the package manually after creating the project from the template:
-
-![NuGet Image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/nuget.png)  
 
 _<u>WiX Toolset installation</u>_
 
