@@ -240,6 +240,15 @@ var project = new Project("MyProduct", values.ToWObject(), ...
 project.ImportRegFile("MyProduct.reg");
 ``` 
 
+When writing to the registry on x64 systems by default the values go to the `WOW6432Node` hive, which is a destination of all registry IO for Win32 applications. If you want to ensure with are writing to the default x64 hive you need to specify it explicitly:
+
+```C#
+new RegValue(RegistryHive.LocalMachine, @"Software\My Company\My Product", "LICENSE_KEY", "01020304")
+{
+    Win64 = true
+}
+```
+
 ### Windows Services
 _Sample: WinService/With_InstrallUtil; WinService/With_WiX_
 
