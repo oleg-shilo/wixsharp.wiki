@@ -65,4 +65,8 @@ It seems like currently there is no any workaround so the corresponding defect w
 - http://wixtoolset.org/issues/4918/
 - https://github.com/wixtoolset/issues/issues/4921/
 
-Thus the only option for managed UI with bootstrapper is "Injection of a CLRDialog". Well 'the only option' until WiX make the fix available to public.
+Thus the only options for managed UI with bootstrapper are one of these approaches:
+- Use NSIS bootstrapper which is immune to this problem (see the [sample](https://github.com/oleg-shilo/wixsharp/blob/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Bootstrapper/NsisBootstrapper/setup.cs)) 
+- Instead of bundling msi directly you can wrapp it in the executable and then bundle the executable with the appropriate detection algorithm defined. (see [sample]())https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Bootstrapper/WixBootstrapper_EmbeddedUI
+
+Well, 'the only options' until WiX makes the fix available to the public.
