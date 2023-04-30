@@ -25,9 +25,10 @@ The first WixSharp for WiX v4 release preview become available on 12 Apr 2023. B
 
 The porting work will resume after this information becomes available.
 
-The progress of this effort is to be tracked on this [page](https://github.com/oleg-shilo/wixsharp/issues/1281).
+The progress of this effort is to be tracked on this page: [Migrating to WiX v4](https://github.com/oleg-shilo/wixsharp/issues/1281).
 
-All Wix v4 currently unresolved issues are described on this [page](https://github.com/oleg-shilo/wixsharp/issues/1282). Please contribute there if you happen to have any useful information useful for solving these problems.
+All Wix v4 currently unresolved issues are described on this page: [Unresolved issues with WiX v4](https://github.com/oleg-shilo/wixsharp/issues/1282). <br>
+_Please contribute there if you happen to have any useful information useful for solving these problems._
 
 As far as the overall migration plan goes, WixSharp will be following the ".NET Framework"-to-".NET Core" migration model.
 
@@ -37,8 +38,9 @@ After reaching maturity `WiXSharp-WiX4` will be distributed under the name of `W
 
 And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository.
 
-This approach worked very well for CS-Script (C# script engine), another product from the WixSharp family:
+[This approach](https://github.com/oleg-shilo/cs-script/wiki/Transition-from-.NET-Framework-to-.NET) worked very well for CS-Script (C# script engine), another product from the WixSharp family:
  
+_CS-Script migration to .NET Core:_
 ![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/roadmap.png)
 
  
