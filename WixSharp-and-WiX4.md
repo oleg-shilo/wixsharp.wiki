@@ -41,6 +41,7 @@ And at some point `WiXSharp-WiX3` will become obsolete and retired in its own Gi
 [This approach](https://github.com/oleg-shilo/cs-script/wiki/Transition-from-.NET-Framework-to-.NET) worked very well for CS-Script (C# script engine), another product from the WixSharp family:
  
 _CS-Script migration to .NET Core:_
+
 ![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/roadmap.png)
 
  
