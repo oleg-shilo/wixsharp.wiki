@@ -10,3 +10,6 @@
   * [Wix# Visual Studio Integration](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates)
   * [Localization](https://github.com/oleg-shilo/wixsharp/wiki/Localization)
 * [Samples Library](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples)
+* Product Roadmap
+  * [WixSharp and WiX4](WixSharp-and-WiX4)
+  * [WixSharp API](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
