@@ -1,8 +1,10 @@
+## MSI Localization
+
 MSI does not support localization in a traditional (multi-language) way. Thus a given msi file contains all UI text content embedded in a single language in the `UIText` table. 
 
 ![](https://raw.githubusercontent.com/oleg-shilo/wixsharp/master/Documentation/wiki_images/multilang_localization.png)
 
-And if you want to build msi with non default language you will need indicate the desired language (and the localization file if you use any custom UI text):
+And if you want to build msi with non-default language you will need to indicate the desired language (and the localization file if you use any custom UI text):
 
 ```C#
 project.Language = "de-de";
@@ -13,9 +15,9 @@ project.BuildMsi();
 
 And if you are customizing any UI dialogs you will need to have the new/changed UI text reflected in the localization file.
 
-The things are more complicated when you need to have one msi that supports multiple languages. The problem is that MSI has only a single repository for UI text - `UIText` table. 
+Things are more complicated when you need to have one msi that supports multiple languages. The problem is that MSI has only a single repository for UI text - `UIText` table. 
 
-To overcome this problem you have to use a "trick". You can embed (in your MSI) multiple transformation routines that can update the `UIText` table content with a new language equivalent at runtime just before displaying the UI. And if this msi is executed on the OS, which language matches one of the embedded transformations, this transformation will be automatically triggered and effectively switch the setup UI language. Alternatively you can force the the transformation manually via command line parameters of `msiexec.exe` or your bootstrapper:
+To overcome this problem you have to use a "trick". You can embed (in your MSI) multiple transformation routines that can update the `UIText` table content with a new language equivalent at runtime just before displaying the UI. And if this msi is executed on the OS, which language matches one of the embedded transformations, this transformation will be automatically triggered and effectively switch the setup UI language. Alternatively, you can force the transformation manually via command line parameters of `msiexec.exe` or your bootstrapper:
 
 _1031 - German language id_
 ```ps
@@ -27,9 +29,9 @@ Generating transformations and embedding them is not a bit convoluted even thoug
 2. Build msi with the alternative localization (e.g. `setup.de-DE.msi`).
 3. Use `torch.exe` analyze the difference between these two msi files and store it as a transformation file (e.g. `setup.de-DE.mst`).
 4. Insert transformation file content with language ID as a key in the `_Storages` table of the primary msi file.
-5. Update primary msi summary section with the list of all supported languages' IDs. 
+5. Update the primary msi summary section with the list of all supported languages' IDs. 
 
-Thanks WixSharp all this can be automated:
+Thanks, WixSharp all this can be automated:
 
 ```c#
 // #1
@@ -74,9 +76,9 @@ product.Language = "en-US,de-DE,ru-RU";
 
 ```
 
-This will ensure that the all transformations are embedded in such a way that the produced msi can switch to any alternative language both automatically and manually. 
+This will ensure that all transformations are embedded in such a way that the produced msi can switch to any alternative language both automatically and manually. 
 
-If this recommendation is not followed then it can lead to inability to switch manually to the default language on the OS of the alternative language:
+If this recommendation is not followed then it can lead to the inability to switch manually to the default language on the OS of the alternative language:
 
 ```C#
 // English OS
@@ -84,3 +86,42 @@ product.Language = "ru-RU,de-DE,en-US";
 ```
 
 If the produced msi file is executed by double clicking on en-US OS it will automatically show English UI as expected. But an attempt to switch to Russian UI with `msiexec /i setup.msi TRANSFORMS=:1049` will fail as such a transformation does not exist.
+
+## Custom UI localization
+
+The previous section described the localization model supported by MSI/WiX. Basically UI localization should come from the wxl file which contains culture-specific resources. When it comes to the custom UI provided by WixSharp or extended by the user, the wxl approach still works the same way. However, because WixSharp's UI dialogs are nothing else but WinForms/WPF controls, you can also utilize .NET localization resource-based approach (*.resx) as well.
+
+Though, thanks to WixSharp's ability to define rich behaviour with the high-level language, there are even more flexible localisation opportunities.
+
+Thus if you have a few custom elements on the stock dialog or a complete custom dialog, you may choose to avoid customizing wxl file(s) and provide localization for a few new UI elements by just extending wxl-based resources (translations) at runtime from the user-defined C# routine.
+
+_Example:_
+You need to place on the dialog a button for copying text. You want the button text to be "Kopieren" (German) or "Copy" (English).
+
+You can achieve the runtime translation of that single button text without adding new entries to the German and English wxl files.
+
+You will need to enclose the translatable part of the button text in square brackets. I.E. `"[Copy]"`. 
+This is how MSI/WiX recognises the localizable content.
+
+You will also need to add the translation from the `UIInitialized` event handler:
+
+```C#
+
+project.UIInitialized += (e)=>
+{
+    MsiRuntime runtime = e.ManagedUI.Shell.MsiRuntime();
+
+    if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de")
+        runtime.UIText["Copy"] = "Kopieren";
+    else if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")
+        runtime.UIText["Copy"] = "Copy";
+
+};
+```
+That's it. The actual replacement of the button text will be done automatically by WixSharp.
+
+You can find the working sample [here](https://github.com/oleg-shilo/wixsharp/blob/wix-v3-master/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/CustomUI.Dialog/setup.cs). 
+
+
+ 
+
