@@ -1,15 +1,19 @@
 If you want to contribute to the project then grab the latest code from Git and after you are happy with your implementation create the PullRequest.
 
-As an architectural guide line there are few points that are not necessarily obvious:
+Please note that WiX repo has two pseudo master branches to allow concurrent development for WiX3 and WiX4 (until WiX3 edition is phased out):
+- WiX3 build/development: branch [wix-v3-master](https://github.com/oleg-shilo/wixsharp/tree/wix-v3-master)
+- WiX4 build/development: branch [wix-v4-master](https://github.com/oleg-shilo/wixsharp/tree/wix-v4-master)
+
+As an architectural guideline, there are a few points that are not necessarily obvious:
 
 *<u>_Avoid bluntly implementing WiX schema_</u>*<br>
-Wix# isn't a C# binding for WiX. It is a new API interface (an adapter) that is an attempt to shield user from the need to deal with the complicated WiX XML schema. 
-* WiX maps (and works) with MSI tables (e.g. "need to add entry in the CreateFolders table"). 
+Wix# isn't a C# binding for WiX. It is a new API interface (an adapter) that is an attempt to shield users from the need to deal with the complicated WiX XML schema. 
+* WiX maps (and works) with MSI tables (e.g. "need to add an entry in the CreateFolders table"). 
 * Wix# maps deployment requirements (e.g. "need to deploy file into _Program Files_"). 
-Wix# and WiX are ultimately related but they are working on completely different levels and serving very different purpose. This is the reason why Wix# does not deal with many WiX entities (e.g. Component). You can read more about the Wix# fundamental purpose on [InfoQ](http://www.infoq.com/articles/WixSharp)
+Wix# and WiX are ultimately related but they are working on completely different levels and serving very different purposes. This is the reason why Wix# does not deal with many WiX entities (e.g. Component). You can read more about the Wix# fundamental purpose on [InfoQ](http://www.infoq.com/articles/WixSharp)
 
 *<u>_Push XML generation into Wix# entities_</u>*<br>
-When possible place XML emitting routines in the corresponding entities. Initial Wix# code architecture was revolving around `Compiler` class. Today, when the volume of the codebase is much higher the `Compiler.BuildWxs` is becoming a heavy weight routine. Thus, it's desirable not to overload it with new XML emitting functionality. All recently added types  contain `ToXml()` method that `Compiler` is using to obtain the XML. Thus `Compiler` is mainly responsible for the placement of this XML but not for its generation. The `Compiler.ProcessCertificates` and `Certificate.ToXml` is a good example for illustrating the point. The following is the `Certificate.ToXml` implementation:
+When possible place XML emitting routines in the corresponding entities. Initial Wix# code architecture was revolving around the `Compiler` class. Today, when the volume of the codebase is much higher the `Compiler.BuildWxs` is becoming a heavy-weight routine. Thus, it's desirable not to overload it with new XML emitting functionality. All recently added types contain `ToXml()` method that `Compiler` is using to obtain the XML. Thus `Compiler` is mainly responsible for the placement of this XML but not for its generation. The `Compiler.ProcessCertificates` and `Certificate.ToXml` is a good example for illustrating the point. The following is the `Certificate.ToXml` implementation:
 
 ```C#
 public XContainer[] ToXml()
@@ -81,5 +85,5 @@ element.SetAttribute("Count", 10)
 
 
 *<u>_When possible document your contribution_</u>*<br> 
-Xml code documentation (at least for public members) is obviously desirable. GhostDoc can be a great help. 
+XML code documentation (at least for public members) is obviously desirable. GhostDoc can be a great help. 
 Also when it's applicable create a "Hello World" style sample in the sample folder. If you do so then UnitTesting will automatically run your build.cmd during the test.
