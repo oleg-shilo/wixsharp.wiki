@@ -1,4 +1,6 @@
-This page, to a some degree, is "under construction".
+This page, to some degree, is "under construction".
+
+If you are to make any contribution to WiX4 codebase please do it in the `wix-v4-master` branch
 
 ## Why WiX4?
 
