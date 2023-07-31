@@ -1,3 +1,10 @@
+There are a few ways of achieving localization:
+- Localizing MSI<br> 
+  Embedding transformation routines in the msi file so when UI requests UI text resources, msi transforms them into a culture-specific version just before returning them to the called.
+- UI Localization<br>
+  Managed UI can extract from msi culture-specific localization file and apply it to itself.
+ 
+
 ## MSI Localization
 
 MSI does not support localization in a traditional (multi-language) way. Thus a given msi file contains all UI text content embedded in a single language in the `UIText` table. 
@@ -87,13 +94,47 @@ product.Language = "ru-RU,de-DE,en-US";
 
 If the produced msi file is executed by double clicking on en-US OS it will automatically show English UI as expected. But an attempt to switch to Russian UI with `msiexec /i setup.msi TRANSFORMS=:1049` will fail as such a transformation does not exist.
 
-## Custom UI localization
+Working sample: [Source/src/WixSharp.Samples/Wix# Samples/Bootstrapper/MultiLanguageSupport](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Bootstrapper/MultiLanguageSupport)
 
-The previous section described the localization model supported by MSI/WiX. Basically UI localization should come from the wxl file which contains culture-specific resources. When it comes to the custom UI provided by WixSharp or extended by the user, the wxl approach still works the same way. However, because WixSharp's UI dialogs are nothing else but WinForms/WPF controls, you can also utilize .NET localization resource-based approach (*.resx) as well.
 
-Though, thanks to WixSharp's ability to define rich behaviour with the high-level language, there are even more flexible localisation opportunities.
+## UI localization
 
-Thus if you have a few custom elements on the stock dialog or a complete custom dialog, you may choose to avoid customizing wxl file(s) and provide localization for a few new UI elements by just extending wxl-based resources (translations) at runtime from the user-defined C# routine.
+The previous section described the localization model supported by MSI/WiX. Basically UI localization should come from the wxl file which contains culture-specific resources. When it comes to the custom UI provided by WixSharp (ManagedUI) or extended by the user, the wxl approach still works the same way. Though if you also have an option that does not require you to specify the desired language from the command line or from the bootstrapper.
+
+Since MandagedUI allows you to define a reach behaviour you can implement a detection/selection routine that would allow UI then pull the culture-specific routine from the MSI file:
+
+```c#
+static void Localize(this ManagedProject project)
+{
+    project.AddBinary(new Binary(new Id("de_xsl"), "WixUI_de-DE.wxl"))
+           .AddBinary(new Binary(new Id("gr_xsl"), "WixUI_el-GR.wxl"));
+
+    project.UIInitialized += (SetupEventArgs e) =>
+    {
+        MsiRuntime runtime = e.ManagedUI.Shell.MsiRuntime();
+
+        switch (DetectLanguage())
+        {
+            case SupportedLanguages.German:
+                runtime.UIText.InitFromWxl(e.Session.ReadBinary("de_xsl"));
+                break;
+
+            case SupportedLanguages.Greek:
+                runtime.UIText.InitFromWxl(e.Session.ReadBinary("gr_xsl"));
+                break;
+        }
+    };
+}
+. . .
+```
+
+Working sample: [Source/src/WixSharp.Samples/Wix# Samples/Managed Setup/MultiLanguageUI](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/MultiLanguageUI). 
+
+Note, because WixSharp's UI dialogs are nothing else but WinForms/WPF controls, you can also utilize .NET localization resource-based approach (*.resx) as well.
+
+### Add-hock localization
+
+If you have a few custom elements on the stock dialog or a complete custom dialog, you may choose to avoid customizing wxl file(s) and provide localization for a few new UI elements by just extending wxl-based resources (translations) at runtime from the user-defined C# routine.
 
 _Example:_
 You need to place on the dialog a button for copying text. You want the button text to be "Kopieren" (German) or "Copy" (English).
@@ -106,7 +147,7 @@ This is how MSI/WiX recognises the localizable content.
 You will also need to add the translation from the `UIInitialized` event handler:
 
 ```C#
-
+. . .
 project.UIInitialized += (e)=>
 {
     MsiRuntime runtime = e.ManagedUI.Shell.MsiRuntime();
