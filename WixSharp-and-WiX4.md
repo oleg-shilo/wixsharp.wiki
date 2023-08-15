@@ -20,25 +20,13 @@ Well, there are a few good reasons.
 - WiX v4 has an excellent new tool deployment model. All compilers and extensions are pulled in your CI as .NET tools and NuGet packages.
 - MSI/WiX knowledge base will slowly evolve to mainly focus on WiX v4 so when developers are dealing with WiX syntax emitted by WixSharp at compile time.
 
-## Wix v4 Migration Roadmap
-
-Migrating is not an easy process as even after the public release WiX v4 as a technology still has some gaps.
-The first WixSharp for WiX v4 release preview become available on 12 Apr 2023. But the porting was only partial as some of the existing WixSharp features are very challenging to port due to the very current lack of information about some WiX v4 features (e.g. Custom Managed BA).
-
-The porting work will resume after this information becomes available.
-
-The progress of this effort is to be tracked on this page: [Migrating to WiX v4](https://github.com/oleg-shilo/wixsharp/issues/1281).
-
-All Wix v4 currently unresolved issues are described on this page: [Unresolved issues with WiX v4](https://github.com/oleg-shilo/wixsharp/issues/1282). <br>
-_Please contribute there if you happen to have any useful information useful for solving these problems._
-
 As far as the overall migration plan goes, WixSharp will be following the ".NET Framework"-to-".NET Core" migration model.
 
 Thus after the first full release of WixSharp on WiX v4, it will be available under the name `WiXSharp-WiX4`. And it will be supported for quite some time in parallel with `WixSharp` (targeting WiX v3).
 
 After reaching maturity `WiXSharp-WiX4` will be distributed under the name of `WiXSharp`, while WiX v3 edition will become `WiXSharp-WiX3`.
 
-And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository. Somewhat similar to the evolution of .NET Framework > .NET.Core > .NET:
+And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository:
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/2ed4ce17-2515-4a66-893c-c535abe311bb)
 
