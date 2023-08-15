@@ -36,15 +36,9 @@ As far as the overall migration plan goes, WixSharp will be following the ".NET 
 
 Thus after the first full release of WixSharp on WiX v4, it will be available under the name `WiXSharp-WiX4`. And it will be supported for quite some time in parallel with `WixSharp` (targeting WiX v3).
 
-After reaching maturity `WiXSharp-WiX4` will be distributed under the name of `WiXSharp`, while Wix v3 edition will become `WiXSharp-WiX3`.
+After reaching maturity `WiXSharp-WiX4` will be distributed under the name of `WiXSharp`, while WiX v3 edition will become `WiXSharp-WiX3`.
 
-And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository.
+And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository. Somewhat similar to the evolution of .NET Framework > .NET.Core > .NET:
 
-[This approach](https://github.com/oleg-shilo/cs-script/wiki/Transition-from-.NET-Framework-to-.NET) worked very well for CS-Script (C# script engine), another product from the WixSharp family:
- 
-_CS-Script migration to .NET Core:_
-
-![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/roadmap.png)
-
- 
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/2ed4ce17-2515-4a66-893c-c535abe311bb)
 
