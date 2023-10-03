@@ -618,7 +618,7 @@ If you need to define multiple custom actions then you may want to define a comm
 ```C#
 project.DefaultRefAssemblies.Add("CommonAsm.dll");   
 ```
-Thanks to the fact that `ManagedAction `is implemented in a plain .NET assembly it can be debugged as easy as any other managed code. The most practical way of debugging is to put an assert statement and to attach the debugger when prompted:
+Thanks to the fact that `ManagedAction `is implemented in a plain .NET assembly it can be debugged as easily as any other managed code. The most practical way of debugging is to put an assert statement and attach the debugger when prompted:
 ```
 [CustomAction]
 public static ActionResult MyAction(Session session)
@@ -626,6 +626,18 @@ public static ActionResult MyAction(Session session)
     Debug.Assert(false);
     ...
 ``` 
+
+Note, when attaching the debugger you need to ensure that you have your Visual Studio is running elevated.
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/5b6d7c6c-c586-4bce-b4ef-dee4fa2c4e8a)
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/3f193c59-3f2d-4892-bbbf-405ebdd44706)
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/3b14112c-2f71-48d4-8525-34e2a138ffdd)
+
+
+ When attaching, you will need to attach to the msiexec.exe process. Normally you will have two 
+
 
 ### Skipping UI Dialogs
 _Sample: Skip_UIDialog_
