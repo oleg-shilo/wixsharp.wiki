@@ -9,6 +9,13 @@ The access to the Managed Setup programming model is implemented via a dedicated
 
 _Note that all code samples in this document are from the "Managed Setup" samples included in the product downloadables._
 
+## Building and running MSI
+The diagrams below show how WixSharp builds msi files and how they are executed:
+ 
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/2e287633-6c49-424d-acc9-2862730234dc)
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/672e370a-2805-40f7-9f0e-b1511deedc65)
+
 ## Event-Driven Custom Actions
 
 When it comes to scheduling Custom Actions MSI allows extremely high level of granularity. A custom action can be scheduled at any of the ~160 possible "execution steps" (before/after ~80 standard actions). Why such an extreme resolution? 
