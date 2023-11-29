@@ -7,7 +7,7 @@
     * [Part 1 - Authoring MSI](https://github.com/oleg-shilo/wixsharp/wiki/Developer's-Guide)
     * [Part 2 - Deployment scenarios](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios) 
     * [Part 3 - Bootstrapper notes](https://github.com/oleg-shilo/wixsharp/wiki/Wix%23-Bootstrapper-integration-notes)
-  * [Wix# Visual Studio Integration](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates)
+  * [Wix# Visual Studio Integration](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates)
   * [Localization](https://github.com/oleg-shilo/wixsharp/wiki/Localization)
 * [Samples Library](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples)
 * Product Roadmap
