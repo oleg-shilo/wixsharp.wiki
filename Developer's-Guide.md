@@ -159,7 +159,7 @@ _&lt;Wix# Samples&gt;/Building with Visual Studio_
 The build script can also be executed with Visual Studio. You just need to include it as an source .cs file to the C# Console Application project and add the reference to WixSharp.dll. You may also need to adjust the working directory in the Debug tab of the project settings.
 
 The actual building of the .msi file will be triggered by the execution (F5) of the project build output file.
-It is highly recommended that you read about how to build MSI using [Wix# with Visual Studio](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates).
+It is highly recommended that you read about how to build MSI using [Wix# with Visual Studio](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates).
 
 ### NuGet packages
 
