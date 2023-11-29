@@ -1,5 +1,7 @@
 Wix# comes with various VS2019/2022 project/item templates. They are all packed into Visual Studio Extension - [WixSharp Project Templates](https://marketplace.visualstudio.com/items?itemName=OlegShilo.WixSharpProjectTemplates), which can be downloaded from the Visual Studio Gallery or directly installed from the VS Extension manager.
 
+> Note, the latest version of VS project Templates is targeting new VS project specifications (like for .NET Core projects). The WixSharp nuget packages are designed to work in full with these projects. 
+
 The extension includes 5 project templates. The type of the project is reflected in the temple name. I.e. "WixSharp Managed Setup - Custom UI" is template for the managed project WixSharp that has source code for all UI dialogs included in the Visual Studio project.
  
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/Visual%20Studio%20Template.png)
