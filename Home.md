@@ -66,7 +66,7 @@ you can also browse read-only samples directly in GitHub [samples folder](https:
   * [Building MSI](https://github.com/oleg-shilo/wixsharp/wiki/Building-MSI-%E2%80%93-Step-by-step-tutorial)  –  step-by-step tutorial
   * [Developer's Guide](https://github.com/oleg-shilo/wixsharp/wiki/Developer's-Guide)
   * [Managed Setup](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model)  – a must read Wix# architecture overview
-  * [Hints and tips](https://github.com/oleg-shilo/wixsharp/issues/1173) - some good performance tips when integrating WixSharp with CI
+  * [Hints and tips](Tips'n'Tricks)
 
 * [_**Code Contribution Guideline**_](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)<br>
 A small set of development points to assist developers with contributing to the Wix# project.
