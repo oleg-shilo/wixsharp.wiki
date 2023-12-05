@@ -29,7 +29,7 @@ public static ActionResult MyAction(Session session)
 Note, when attaching the debugger you need to ensure that you have your Visual Studio is running elevated. Otherwise your VS debugger you may not be able to attach.
 When attaching, you will need to attach to the msiexec.exe process. Normally you will have two process: one is the system Windows Installer service and another one is the active MSI session.
 
-![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/3229bdf1-22c0-48a6-9766-40eb73b12a41)
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/b031d822-d502-4ea0-a7f1-e77c33e9f5d5)
 
 
 
