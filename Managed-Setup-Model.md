@@ -26,7 +26,7 @@ However Wix# is different. While inheritably exhibiting all MSI limitations it h
 
 Managed Setup is a "lean setup", which delivers event-driven runtime behavior instead of action-scheduling normally enforced by MSI. Instead of dealing with ~80 execution steps Managed Setup recognizes only three most important installation events: Load, BeforeInstall and  AfterAinstall. The diagram below demonstrates the "placement" of these events with respect to the major installation stages.  
 
-![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/stages.png)
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/efbb4bbc-eacb-4de9-8f3f-d9b81677fbf1)
 
 Thus ManagedProject class allows developers using an event-driven programming model so common in the main stream application development. 
 
