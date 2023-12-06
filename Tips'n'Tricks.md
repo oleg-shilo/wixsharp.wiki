@@ -48,3 +48,9 @@ If the target system does meet the prerequisite conditions then both events will
 You can read more about event driven WixSharp session architecture [here](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model#event-driven-custom-actions). And this is the diagram that can help you to understand the order of the events:
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/efbb4bbc-eacb-4de9-8f3f-d9b81677fbf1)
+
+Note, if you are using MSI native UI (or a third party EmbeddedUI) you will not have WixSharp UI events `UIInitialized` and `UILoaded` fired.
+In this case the only way to implement a universal generic checking is to use a bootstrapper with a single item (your msi) and the custom BA where you do your checking. 
+
+While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for  fraction of the cost. 
+
