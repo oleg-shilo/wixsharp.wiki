@@ -54,3 +54,54 @@ In this case the only way to implement a universal generic checking is to use a 
 
 While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for  fraction of the cost. 
 
+### Showing MSI internal UI from bootstrapper application
+
+If you are using stock BA application(s) then managing displaying MSI UI is done by setting the MSI package `DisplayInternalUI` and using an appropriate BA application:
+
+_Show both standard BA and MSI UI:_
+
+```c#
+new Bundle("MyProduct",
+    . . .
+    new MsiPackage(productMsi) { DisplayInternalUI = true });
+
+bundle.Application = new LicenseBootstrapperApplication(. . .);
+``` 
+
+_Show MSI UI but hide standard BA UI:_
+
+```c#
+new Bundle("MyProduct",
+    . . .
+    new MsiPackage(productMsi) { . . .});
+
+bundle.Application = new WixInternalUIBootstrapperApplication { . . . };
+``` 
+_Show custom BA UI and MSI UI:_
+
+```c#
+new Bundle("MyProduct",
+    . . .
+    new MsiPackage(productMsi) 
+    { 
+        Id = "MyProductPackageId"
+    });
+
+bootstrapper.Application = new ManagedBootstrapperApplication("%this%") { . . . };
+
+. . . 
+public class ManagedBA : mba.BootstrapperApplication
+{
+    public ManagedBA(mba.IEngine engine, mba.IBootstrapperCommand command) : base(engine)
+    {
+        this.PlanMsiPackage += (s, e) =>
+        {
+            if (e.PackageId == "MyProductPackageId")
+                e.UiLevel = e.Action == ActionState.Uninstall ?
+                                INSTALLUILEVEL.ProgressOnly :
+                                INSTALLUILEVEL.Full;
+        };
+
+        this.Command = command;
+    }
+``` 
