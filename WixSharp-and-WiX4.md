@@ -30,3 +30,11 @@ And at some point `WiXSharp-WiX3` will become obsolete and retired in its own Gi
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/2ed4ce17-2515-4a66-893c-c535abe311bb)
 
+
+
+Some interesting discussions and notes:
+- https://github.com/wixtoolset/issues/issues/7670
+- https://github.com/orgs/wixtoolset/discussions/7591
+- https://github.com/wixtoolset/issues/issues/7625
+- https://github.com/oleg-shilo/wixsharp/issues/1282
+- https://github.com/oleg-shilo/wixsharp/issues/1281
