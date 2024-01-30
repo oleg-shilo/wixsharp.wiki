@@ -56,7 +56,7 @@ productMsi.EmbedTransform(mstFile);
 productMsi.SetPackageLanguages("en-US,de-DE".ToLcidList());
 ``` 
 
-If you need to use custom UI text then you may also need to supply custom localization file in `BuildLanguageTransform(...)`. 
+If you need to use custom UI text then you may also need to supply a custom localization file in `BuildLanguageTransform(...)`. 
 
 
 And if you don't need any customization then you can simply use a single method `BuildMultilanguageMsi` that encapsulates the all code above: 
@@ -73,7 +73,7 @@ product.GUID = new Guid("6f330b47-2577-43ad-9095-1861bb258777");
 product.BuildMultilanguageMsi();
 ```
 
-It is recommended that in the combined list of supported languages you use your OS language as a first item. 
+It is recommended that in the combined list of supported languages, you use your target OS language as a first item. 
 ```C#
 // Russian OS
 product.Language = "ru-RU,de-DE,en-US";
@@ -96,10 +96,24 @@ If the produced msi file is executed by double clicking on en-US OS it will auto
 
 Working sample: [Source/src/WixSharp.Samples/Wix# Samples/Bootstrapper/MultiLanguageSupport](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Bootstrapper/MultiLanguageSupport)
 
+## Custom Content localization
+
+If during the MSI session, you need to localize (translate) some content before displaying it to the user (e.g. with a message box) you need to access the localization data dynamically and apply it to the untranslated content.
+
+The `Session` object gives you access to all localization data that you need. Either MSI localization (UIText table) or WixSharp localization (a wxl file in Binary table).
+
+`MsiRuntime` type is a class for easy access to the session data and in the case of `ManagedProject` it is easily available with the session event argument (`void Project_Loaded(SetupEventArgs e)`). However, if you choose to go with low-level session events (raw Custom Actions) then you need either to access session data manually or construct MsiRuntime on-fly:
+
+```C#
+var runtime = new MsiRuntime(e.Session);
+var rawMsg = "Click [WixUINext] button when you are ready.";
+var translatedMsg = rawMsg.LocalizeWith(runtime.Localize);
+MessageBox.Show(translatedMsg);
+```
 
 ## UI localization
 
-The previous section described the localization model supported by MSI/WiX. Basically UI localization should come from the wxl file which contains culture-specific resources. When it comes to the custom UI provided by WixSharp (ManagedUI) or extended by the user, the wxl approach still works the same way. Though if you also have an option that does not require you to specify the desired language from the command line or from the bootstrapper.
+The previous section described the localization model supported by MSI/WiX. Basically UI localization should come from the wxl file which contains culture-specific resources. When it comes to the custom UI provided by WixSharp (ManagedUI) or extended by the user, the wxl approach still works the same way. However, if you also have an option that does not require you to specify the desired language from the command line or the bootstrapper.
 
 Since MandagedUI allows you to define a reach behaviour you can implement a detection/selection routine that would allow UI then pull the culture-specific routine from the MSI file:
 
