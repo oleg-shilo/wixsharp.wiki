@@ -102,13 +102,25 @@ If during the MSI session, you need to localize (translate) some content before 
 
 The `Session` object gives you access to all localization data that you need. Either MSI localization (UIText table) or WixSharp localization (a wxl file in Binary table).
 
-`MsiRuntime` type is a class for easy access to the session data and in the case of `ManagedProject` it is easily available with the session event argument (`void Project_Loaded(SetupEventArgs e)`). However, if you choose to go with low-level session events (raw Custom Actions) then you need either to access session data manually or construct MsiRuntime on-fly:
+`MsiRuntime` type is a class for easy access to the session data and in the case of `ManagedProject` it is easily available with the session event argument (`void Project_Loaded(SetupEventArgs e)`). 
 
 ```C#
-var runtime = new MsiRuntime(e.Session);
-var rawMsg = "Click [WixUINext] button when you are ready.";
-var translatedMsg = rawMsg.LocalizeWith(runtime.Localize);
-MessageBox.Show(translatedMsg);
+void Project_UIInitialized(SetupEventArgs e)
+{
+    var runtime = e.ManagedUI.Shell.MsiRuntime();
+    var rawMsg = "Click [WixUINext] button when you are ready.";
+    var translatedMsg = rawMsg.LocalizeWith(runtime.Localize);
+
+    MessageBox.Show(translatedMsg);
+```
+
+However, if you choose to go with low-level session events (raw Custom Actions) then you need either to access session data manually or construct MsiRuntime on-fly:
+
+```C#
+[CustomAction]
+public static ActionResult MyAction(Session session)
+{
+    var runtime = new MsiRuntime(session);
 ```
 
 ## UI localization
