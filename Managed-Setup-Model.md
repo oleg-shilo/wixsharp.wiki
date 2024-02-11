@@ -55,7 +55,7 @@ static void msi_AfterInstall(SetupEventArgs e)
 }
 ```
 
-With the event handlers you are no longer required to have the ```CustomActionAttribute``` placed in your code. It is all will be done for you by the Wix# compiler. The even handlers will be invoked at runtime according the following scheduling:
+With the event handlers you are no longer required to have the ```CustomActionAttribute``` placed in your code. It all will be done for you by the Wix# compiler. The even handlers will be invoked at runtime according the following scheduling:
 
 ```C#
 Load          -> When.Before, Step.AppSearch
