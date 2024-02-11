@@ -99,7 +99,7 @@ When it comes to UI Wix# offers a few ways of simplifying development of MSI UI:
 * [Embedded UI](https://github.com/oleg-shilo/wixsharp/wiki/Deployment-scenarios#embedded-ui)
 > WiX/MSI also supports embedding an external UI directly into the msi file. Wix# makes embedding the UI as simple as a single line of code: ```project.EmbeddedUI = new EmbeddedAssembly("<assembly path>");```. Embedded UI is nothing else but an _External UI_ assembly stored in the MSI. The _interop interface_ between the UI and MSI runtime is completely hidden within WiX abstraction layer. The distribution model is the same as with any MSI installation - a single msi file.
 
-Wix# recognizes _Embedded UI_ as a major API model and now it is a recommended way for any UI customization. Starting from v1.0.22.3 Wix# extends the _Embedded UI_ model even further by reimplementing all standard MSI dialogs in C# (WinForms). It means that now UI can be as customizable as any .NET UI.  
+Wix# recognizes _Embedded UI_ as a major API model and now it is a recommended way for any UI customization. Starting from v1.0.22.3 Wix# extends the _Embedded UI_ model even further by reimplementing all standard MSI dialogs in C# (WinForms and WPF). It means that now UI can be as customizable as any .NET UI.  
 
 Wix# _Standard Dialogs_ support is implemented as a main window shell stepping through the sequence of the user defined or standard dialogs and displaying a single dialog at the time:
 
