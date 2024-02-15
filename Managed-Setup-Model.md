@@ -87,6 +87,29 @@ Scheduling of AfterInstall is slightly different to the other two events. It is 
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/AfterExecute.png)
 
 _Note that not all properties of the `SetupEventArgs`  are populated by MSI runtime. This is because some of them are only available after the installation (e.g. session["Installed"])._
+
+### Handling runtime exceptions - Unhandled Exception event
+
+There is also a special runtime event that is not related to the deployment scenario but rather to CLR runtime event. Similar. 
+Similarly to the `AppDomain.UnhandledException` event you can subscribe for a `ManagedProject.UnhandledException` event, which is fired by WixSharp runtime when user uncaught exception is thrown either from Managed UI or from one of the ManagedProject events (wrappers around CA). 
+
+This is how you can use it:
+
+```C#
+project.UnhandledException += Project_UnhandledException;
+
+. . .
+
+void Project_UnhandledException(ExceptionEventArgs e)
+{
+    MessageBox.Show("Project_UnhandledException");
+    Debug.Assert(false);
+}
+```
+
+Note, that raw custom actions defined with the `[CustomAction]` attribute, cannot take benefit of `UnhandledException` mechanism. It is because these CA are invoked by WiX runtime directly wo it is bypassing WixSharp exception monitor.
+
+
 ## Managed UI
 
 When it comes to UI Wix# offers a few ways of simplifying the development of MSI UI:
