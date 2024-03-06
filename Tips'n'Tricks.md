@@ -26,37 +26,39 @@ public static ActionResult MyAction(Session session)
     Debug.Assert(false);
     ...
 
-Note, when attaching the debugger you need to ensure that you have your Visual Studio is running elevated. Otherwise your VS debugger you may not be able to attach.
-When attaching, you will need to attach to the msiexec.exe process. Normally you will have two process: one is the system Windows Installer service and another one is the active MSI session.
+Note, when attaching the debugger you need to ensure that you have your Visual Studio is running elevated. Otherwise, your VS debugger you may not be able to attach.
+When attaching, you will need to attach to the msiexec.exe process if you are debugging Managed UI and to rundll32.exe process if you are debugging a custom action.
+
+Note: Normally you will have two msiexec.exe processes: one is the system Windows Installer service and another one is the active MSI session.
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/b031d822-d502-4ea0-a7f1-e77c33e9f5d5)
 
 
 ### Checking prerequisite conditions as soon as possible.
 
-Some of the checking can be done by native MSI mechanisms (e.g. `LaunchCondition`). Though you do not have much control over when the condition evaluated if you want it to be done before the UI is displayed. You also have rather limited control over CPU architecture context. Thus implementing the condition checking with C# seems like a more versatile option.
+Some of the checking can be done by native MSI mechanisms (e.g. `LaunchCondition`). However, you do not have much control over when the condition is evaluated if you want it to be done before the UI is displayed. You also have rather limited control over CPU architecture context. Thus implementing the condition checking with C# seems like a more versatile option.
 
 It is also important to recognize that you will need to handle both types of installation: with and without UI.
 It seems to me that your task can be solved in a much easier way than it seems.
 
-For "With UI" scenario place your C# routine in your earliest event that is `UIInitialized` event.
+For "With UI" scenario place your C# routine in your earliest event which is `UIInitialized` event.
 For "Without UI" scenario place your C# reading routine in your earliest event that is `Loaded` event.
 
-If the target system does not meet the prerequisite conditions one of these events will detect it and prevents further installation.
+If the target system does not meet the prerequisite conditions one of these events will detect it and prevent further installation.
 If the target system does meet the prerequisite conditions then both events will do the check and happily pass the execution flow further to the chain.
 
-You can read more about event driven WixSharp session architecture [here](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model#event-driven-custom-actions). And this is the diagram that can help you to understand the order of the events:
+You can read more about event-driven WixSharp session architecture [here](https://github.com/oleg-shilo/wixsharp/wiki/Managed-Setup-Model#event-driven-custom-actions). And this is the diagram that can help you to understand the order of the events:
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/efbb4bbc-eacb-4de9-8f3f-d9b81677fbf1)
 
-Note, if you are using MSI native UI (or a third party EmbeddedUI) you will not have WixSharp UI events `UIInitialized` and `UILoaded` fired.
+Note, if you are using MSI native UI (or a third-party EmbeddedUI) you will not have WixSharp UI events `UIInitialized` and `UILoaded` fired.
 In this case the only way to implement a universal generic checking is to use a bootstrapper with a single item (your msi) and the custom BA where you do your checking. 
 
-While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for  fraction of the cost. 
+While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for fraction of the cost. 
 
 ### Showing MSI internal UI from bootstrapper application
 
-If you are using stock BA application(s) then managing displaying MSI UI is done by setting the MSI package `DisplayInternalUI` and using an appropriate BA application:
+If you are using stock BA application(s) then displaying MSI UI is done by setting the MSI package `DisplayInternalUI` and using an appropriate BA application:
 
 _Show both standard BA and MSI UI:_
 
