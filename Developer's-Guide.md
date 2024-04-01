@@ -65,7 +65,7 @@ var project =
         }
     };
 ```
-<u>_XDocument style constructors_</u>
+<u>_XDocument style constructors (preferred)_</u>
 ```C#
 var project =
     new Project("MyProduct",
