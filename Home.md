@@ -35,7 +35,7 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
 
 - WiX3
   - Install it from WiX home page or
-  - Install it as WixSharp nuget package: WixSharp.wix.bin 
+  - Import it as a WixSharp nuget package (WixSharp.wix.bin) in your project. 
 - WiX4
   - Install it as a .NET tool
     ```
