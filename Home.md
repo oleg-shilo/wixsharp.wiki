@@ -31,6 +31,17 @@ class Script
 
 You can build MSI/Burn binaries either with Visual Studio, VSCode or [CS-Script](https://www.cs-script.net/cs-script/) (Python like C# scripting engine).
 
+WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part of WiX Toolset. Meaning that you need to install WiX toolset. You have a few options:
+
+- WiX3
+  - Install it from WiX home page or
+  - Install it as WixSharp nuget package: WixSharp.wix.bin 
+- WiX4
+  - Install it as a .NET tool
+    ```
+    dotnet tool install --global wix
+    ``` 
+
 You will need to use at least one NuGet package `WixSharp.bin` and have WiX installed (can also be used as a package). 
 
 These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can use: 
