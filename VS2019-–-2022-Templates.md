@@ -46,6 +46,9 @@ public class CustomActions
 However, if you run the produced exe (e.g. F5) it in turn will build the desired msi. Instead of running the exe manually every time you can automate it by setting the project post-build event:<br>
 ![post-build event image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/post-build%20event.png)
 
-All Wx# VS samples are composed this way.
+And the overall building process is below:
+![image](https://private-user-images.githubusercontent.com/16729806/278498389-2e287633-6c49-424d-acc9-2862730234dc.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTQ2MTY0MjQsIm5iZiI6MTcxNDYxNjEyNCwicGF0aCI6Ii8xNjcyOTgwNi8yNzg0OTgzODktMmUyODc2MzMtNmM0OS00MjRkLWFjYzktMjg2MjczMDIzNGRjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA1MDIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNTAyVDAyMTUyNFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg5YzczZTQxNmZlYmZhOWRlNDJjODJmMGM4NzE3ZjEwODBmMDliZDU1NDhiY2ZiYzBjZjA2YjE2MjRiNGE0YWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.E82a2Gb7w1UzI11r1IJvua0PmlsODKD8ynWw-1kIa5I)
+
+All Wix# VS samples are composed this way.
 
 _Note, you don't have to set up post-build event manually if you use `WixSharp` Nuget package with Visual Studio. The package installation script does it automatically for you. All proper Wix# Visual Studio project templates also come with the post-build exe execution already scheduled. Though not via the post-build events but rather with *.targets, but that doesn't make any difference for the user._
