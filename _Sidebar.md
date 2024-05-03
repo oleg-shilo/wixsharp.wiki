@@ -9,6 +9,7 @@
     * [Part 3 - Bootstrapper notes](https://github.com/oleg-shilo/wixsharp/wiki/Wix%23-Bootstrapper-integration-notes)
   * [Wix# Visual Studio Integration](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates)
   * [Localization](https://github.com/oleg-shilo/wixsharp/wiki/Localization)
+  * [.NET Core support (.NET 8)](https://github.com/oleg-shilo/wixsharp/wiki/.NET-Core-support)
 * [Samples Library](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples)
 * Product Roadmap
   * [WixSharp and WiX4](WixSharp-and-WiX4)
