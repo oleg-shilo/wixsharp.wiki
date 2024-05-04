@@ -1,8 +1,6 @@
 Wix# comes with various VS2019/2022 project/item templates. They are all packed into Visual Studio Extension - [WixSharp Project Templates](https://marketplace.visualstudio.com/items?itemName=OlegShilo.WixSharpProjectTemplates), which can be downloaded from the Visual Studio Gallery or directly installed from the VS Extension manager.
 
-> Note, the latest version of VS project Templates is targeting new VS project specifications (like for .NET Core projects). The WixSharp nuget packages are designed to work in full with these projects. 
-
-The extension includes 5 project templates. The type of the project is reflected in the temple name. I.e. "WixSharp Managed Setup - Custom UI" is a template for the managed project WixSharp that has source code for all UI dialogs included in the Visual Studio project.
+The extension includes multiple project templates. The type of the project is reflected in the temple name. I.e. "WixSharp Managed Setup - Custom UI" is a template for the managed project WixSharp that has source code for all UI dialogs included in the Visual Studio project.
  
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/Visual%20Studio%20Template.png)
 
@@ -10,15 +8,24 @@ _<u>WiX Toolset installation</u>_
 
 Wix# does require WiX binaries (compilers, linkers etc.). Wix# is capable of automatically finding WiX tools only if WiX Toolset is installed. In all other cases, you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
 
+**_WiX 3_**<br>
 WiX binaries can be brought to the built environment by either installing WiX Toolset, downloading Wix# suite or by adding `WixSharp.wix.bin` NuGet package to your project. For bringing WiX Tools from NuGet use `Install-Package WixSharp.wix.bin` command.
+
+**_WiX 4_**<br>
+The binaries need to be installed as .NET Tool:
+
+```
+dotnet tool install --global wix
+```  
 
 ### MSI Authoring Steps
 
 It is important to understand what is involved in building the MSI as otherwise it may be quite uneasy to troubleshoot the integration problems associated with the use of NuGet, VS and MSBuild.
 
-Every Wix# VS project is a C# project that defines building an exe. This exe is an "MSI builder", which if executed uses WiX compilers to produce the final msi. Thus your `program.cs` file with `static Main(...)` is a build script that builds msi file. Interestingly enough, in the early releases of WixSharp (e.g. for WiX3) `program.cs` file was executed as a script, not as an application executable. 
+Every Wix# VS project is a C# project that defines and builds an exe. This exe is an "MSI builder", which executes WiX compilers to produce the final msi. Thus your `program.cs` file with `static Main(...)` is a build script that builds msi file. Interestingly enough, in the early releases of WixSharp (e.g. for WiX3) `program.cs` file was executed as a script, not as an application executable. 
 
 Thus if you just create manually a simple ConsoleApp project with the Wix# code (as below) and compile it it will build an exe but not msi.
+
 ```C#
 class Script
 {
@@ -43,12 +50,35 @@ public class CustomActions
     }
 }
 ```
-However, if you run the produced exe (e.g. F5) it in turn will build the desired msi. Instead of running the exe manually every time you can automate it by setting the project post-build event:<br>
-![post-build event image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/post-build%20event.png)
+
+However, if you run the produced exe (e.g. F5) it in turn will build the desired msi. 
+
+Thus building MSI involves these two steps:
+
+- Compiling your build script (console application project) containing the C# code defining your setup (Project or ManagedProject).
+- Executing your compiled build script as a VS post-build event. This will produce the msi file.
 
 And the overall building process is below:
 ![image](https://private-user-images.githubusercontent.com/16729806/278498389-2e287633-6c49-424d-acc9-2862730234dc.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTQ2MTY0MjQsIm5iZiI6MTcxNDYxNjEyNCwicGF0aCI6Ii8xNjcyOTgwNi8yNzg0OTgzODktMmUyODc2MzMtNmM0OS00MjRkLWFjYzktMjg2MjczMDIzNGRjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA1MDIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNTAyVDAyMTUyNFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg5YzczZTQxNmZlYmZhOWRlNDJjODJmMGM4NzE3ZjEwODBmMDliZDU1NDhiY2ZiYzBjZjA2YjE2MjRiNGE0YWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.E82a2Gb7w1UzI11r1IJvua0PmlsODKD8ynWw-1kIa5I)
 
-All Wix# VS samples are composed this way.
+Note, instead of running the exe manually every time VS project template automates it by setting the project post-build event scheduled in the project file. 
 
-_Note, you don't have to set up post-build event manually if you use `WixSharp` Nuget package with Visual Studio. The package installation script does it automatically for you. All proper Wix# Visual Studio project templates also come with the post-build exe execution already scheduled. Though not via the post-build events but rather with *.targets, but that doesn't make any difference for the user._
+```xml
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="cd .\&#xD;&#xA;set ide=true&#xD;&#xA;&quot;$(TargetPath)&quot;" />
+  </Target>
+```
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/0c50858b-4456-4607-9eea-a26349f647d1)
+
+If you need to use MSBuild context in your build script pass it to the build script as a CLI argument:
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/78c251bb-12e8-4599-89e0-4985fc488b27)
+
+And then in the build script use the argument as you wish:
+
+```C#
+static void Main(string[] args)
+{
+    var myArg = args.FirstOrDefault(x=>x.StartsWith("-myArg"))?.Split(':').Last();
+```
