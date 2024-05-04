@@ -8,7 +8,7 @@
 * [Defining Wix# Project](#defining-wix-project)
 * [Compiling Wix# Project](#compiling-wix-project)
 * [NuGet packages](#nuget-packages) 
-* [Building environment integration](#building-environment-integration)
+* [Build environment integration](#building-environment-integration)
 * [Overcoming Wix# limitations](#overcoming-wix-limitations)
 * [Extending Wix# type system](#extending-wix-type-system)
 
