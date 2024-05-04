@@ -63,13 +63,22 @@ And the overall building process is below:
 
 Note, instead of running the exe manually every time VS project template automates it by setting the project post-build event scheduled in the project file. 
 
+It contains three importany instructions:
+
+1. Sets the current directory to the VS project directory. Required for WiX compilers.
+2. Sets environment variable `ide`. Required for WiXSharp.
+3. Executes the compiled build script. 
+
+_Project file (*.csproj):_
 ```xml
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="cd .\&#xD;&#xA;set ide=true&#xD;&#xA;&quot;$(TargetPath)&quot;" />
   </Target>
 ```
 
-![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/0c50858b-4456-4607-9eea-a26349f647d1)
+_Project properties dialog:_
+
+![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/e11e6c23-5b2d-404a-a5dc-b43987856c95)
 
 If you need to use MSBuild context in your build script pass it to the build script as a CLI argument:
 
