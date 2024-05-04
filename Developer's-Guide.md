@@ -234,11 +234,11 @@ class Script
 }
 ``` 
 
-### Building environment integration
+### Build environment integration
 
 The simplest, and sometimes the most practical, MSI authoring approach is the direct execution of the build script (setup.cs). You can do it by running "cscs.exe setup.cs". cscs.exe is a standalone CS-Script engine, which is included in Wix# downloadables. Every Wix# sample is accompanied by the batch file (build.cmd) for building the sample MSI this way. Being just an ordinary executable cscs.exe can be integrated with MSBuild or any other CI building environment.
 
-But the most common way of building msi is to use VS project, which is created from one of the Visual Studio templates. While such a project will work just out of box you can still customize it or integrate it with your CI. IE passing MS BUild context information to your build script. See [Wix# VS project templates](https://github.com/oleg-shilo/wixsharp/wiki/VS2013-%E2%80%93-2015-Templates) page for the details. 
+But the most common way of building msi is to use VS project, which is created from one of the Visual Studio templates. While such a project will work just out of box you can still customize it or integrate it with your CI. IE passing MS BUild context information to your build script. See [Wix# Visual Studio project templates](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates) page for the details. 
 
 
 ### Overcoming Wix# limitations
