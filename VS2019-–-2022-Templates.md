@@ -82,3 +82,5 @@ static void Main(string[] args)
 {
     var myArg = args.FirstOrDefault(x=>x.StartsWith("-myArg"))?.Split(':').Last();
 ```
+
+If for whatever reason, you want to disable building the msi and focus on troubleshooting/building the build script executable then you can simply temporarily disable the post-build event as you would do it in any VS project.
