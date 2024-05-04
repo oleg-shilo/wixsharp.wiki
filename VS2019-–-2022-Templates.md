@@ -63,10 +63,12 @@ And the overall building process is below:
 
 Note, instead of running the exe manually every time VS project template automates it by setting the project post-build event scheduled in the project file. 
 
-It contains three importany instructions:
+#### Post-build event and build context
+
+The post-build event contains three important instructions:
 
 1. Sets the current directory to the VS project directory. Required for WiX compilers.
-2. Sets environment variable `ide`. Required for WiXSharp.
+2. Sets environment variable `ide`. Required for WixSharp.
 3. Executes the compiled build script. 
 
 _Project file (*.csproj):_
