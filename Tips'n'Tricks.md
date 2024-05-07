@@ -109,7 +109,7 @@ public class ManagedBA : mba.BootstrapperApplication
 ``` 
 ###  Azure pipeline build 
 
-Based on #1526:
+Based on [#1526](https://github.com/oleg-shilo/wixsharp/issues/1526):
 
 ```yaml 
 task: DotNetCoreCLI@2
@@ -118,4 +118,4 @@ inputs:
 command: custom
 custom: tool
 arguments: 'install --global wix'
-``
+```
