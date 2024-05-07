@@ -107,3 +107,15 @@ public class ManagedBA : mba.BootstrapperApplication
         this.Command = command;
     }
 ``` 
+###  Azure pipeline build 
+
+Based on #1526:
+
+```yaml 
+task: DotNetCoreCLI@2
+displayName: 'Install wix as a dotnet tool -- dotnet tool install --global wix'
+inputs:
+command: custom
+custom: tool
+arguments: 'install --global wix'
+``
