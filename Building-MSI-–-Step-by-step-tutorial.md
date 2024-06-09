@@ -1,20 +1,33 @@
 ## WixSharp Installation
 
-Building MSI with Wix# is quite simple. But first, you need prepare your building environment: 
+_This page is an overview of the project setup steps and the tooling options. It's important that you decide which version of WiX Toolset you want to use. It's important as WiX has two product streams that require very different build approaches. Thus building msi setup files with WixSharp requires different build steps for preparing your build environment._
 
-* [Optional step] Download (and extract) Wix# binaries from the [Releases](https://github.com/oleg-shilo/wixsharp/releases) section. You may but don’t have to download WiX as Wix# package already contains a compatible copy of WiX. You only need this step if you are not going to use Visual Studio or MSBuild.
-* If you don't have WiX installed, create environment variable WIXSHARP_WIXDIR pointing to the WiX ‘bin’ folder
-  - you can do it either manually (normally the ‘bin’ path is `<WixSharp>\Wix_bin\bin`)
-  - or you can just execute install.cmd from the Wix# package
-You will need to ensure that `WIXSHARP_WIXDIR` was properly created otherwise Wix# may not be able to find WiX compilers.
+Building MSI with Wix# is quite simple. But first, you need to prepare your building environment. And preparing it for WiX3 and WiX4+ is different: 
 
-_<u>*WiX Toolset installation*</u>_
+### Installing WiX4+ tools
 
-Wix# does require WiX binaries (compilers, linkers etc.). Wix# is capable of automatically finding WiX tools only if WiX Toolset is installed. In all other cases, you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
+Install WiX as a .NET Tool:
+```
+dotnet tool install --global wix
+```
 
->_WiX binaries can be brought to the build environment by either installing WiX Toolset, downloading Wix# suite or by adding WixSharp.wix.bin NuGet package to your project. For bringing WiX Tools from NuGet use `Install-Package WixSharp.wix.bin` command._ 
+### Installing WiX3 tools
 
-Now you can build your MSIs. As an example let’s create a simple MSI for installing MyApp.exe and readme.txt files.
+WixSharp is capable of automatically finding WiX3 tools but only if WiX Toolset is installed. In case if you just downloaded and extracted WiX tools manually, you need to set the environment variable `WIXSHARP_WIXDIR` or `WixSharp.Compiler.WixLocation` to the valid path to the WiX binaries.
+
+>_WiX binaries can be brought to the build environment by either installing WiX Toolset or by adding WixSharp.wix.bin NuGet package to your project. For bringing WiX Tools from NuGet use `Install-Package WixSharp.wix.bin` command._ 
+
+### Creating the .NET Project
+
+1. Install Visual Studio WixSharp Templates (read more [here](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates))
+2. Create your project from one of the WixSharp templates and you will be able to build the project right away.
+
+### Building your product setup
+
+The project template comes with the `program.cs` file containing the definition of a sample setup. You will need to modify this file to implement your own deployment logic for your product.
+
+As an example let’s create a simple MSI for installing MyApp.exe and readme.txt files.
+
 ```
 Target destination:  
     [Program Files]\My Company\My Product
