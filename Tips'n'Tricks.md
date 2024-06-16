@@ -107,6 +107,9 @@ public class ManagedBA : mba.BootstrapperApplication
         this.Command = command;
     }
 ``` 
+See an interesting relevant discussion here: https://github.com/oleg-shilo/wixsharp/issues/1554
+
+
 ###  Azure pipeline build 
 
 Based on [#1526](https://github.com/oleg-shilo/wixsharp/issues/1526):
