@@ -28,7 +28,7 @@ Managed Setup is a "lean setup", which delivers event-driven runtime behavior in
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/efbb4bbc-eacb-4de9-8f3f-d9b81677fbf1)
 
-Thus ManagedProject class allows developers to use an event-driven programming model so common in the mainstream application development. 
+Thus ManagedProject class allows developers to use an event-driven programming model so common in mainstream application development. 
 
 _Note that ManagedProject also has other three events: WixSourceGenerated, WixSourceFormated and WixSourceSaved. The use of the prefix 'Wix' indicates that these events are raised not at runtime (msi execution) but at compile-time (generation of WiX sources). See the '[XML Injection](https://wixsharp.codeplex.com/wikipage?title=Developer%27s%20Guide#_xmlinjection)' article for more details._
 
@@ -58,9 +58,9 @@ static void msi_AfterInstall(SetupEventArgs e)
 With the event handlers, you are no longer required to have the ```CustomActionAttribute``` placed in your code. It all will be done for you by the Wix# compiler. The event handlers will be invoked at runtime according to the following scheduling:
 
 ```C#
-Load          -> When.Before, Step.AppSearch
-BeforeInstall -> When.Before, Step.InstallFiles
-AfterInstall  -> When.After,  Step.InstallFiles
+Load          -> When.Before, Step.AppSearch, Execute.Immediate
+BeforeInstall -> When.Before, Step.InstallFiles, Execute.Immediate
+AfterInstall  -> When.After,  Step.InstallFiles, Execute.Deferred
 ```
 
 Inside of the event handlers you have access to all session objects via ```SetupEventArgs``` argument:
@@ -82,11 +82,33 @@ static void msi_AfterInstall(SetupEventArgs e)
 }
 ```
 
-Scheduling of AfterInstall is slightly different to the other two events. It is actually a deferred Custom Action. This means that it will always run elevated. This implies that the actual MSI session object (```WixSharp.SetupEventArgs.Session```) is already closed and the MSI properties are no longer available (deferred actions limitation). But Wix# preserves all important properties so they are still available for use. The ```WixSharp.SetupEventArgs.ToString``` gives a good idea of what session properties can be accessed even when they are already unavailable with the native MSI session object:
+## Elevating MSI Events
+
+Scheduling of AfterInstall is slightly different to the other two events. It is actually a deferred Custom Action. This means that it will by default run elevated (because of the default InstallScope). This implies that the actual MSI session object (```WixSharp.SetupEventArgs.Session```) is already closed and the MSI properties are no longer available (deferred actions limitation). But Wix# preserves all important properties so they are still available for use. The ```WixSharp.SetupEventArgs.ToString``` gives a good idea of what session properties can be accessed even when they are already unavailable with the native MSI session object:
 
 ![image](https://github.com/oleg-shilo/wixsharp/blob/master/Documentation/wiki_images/ManagedSetup/AfterExecute.png)
 
-_Note that not all properties of the `SetupEventArgs`  are populated by MSI runtime. This is because some of them are only available after the installation (e.g. session["Installed"])._
+_Note that not all properties of the `SetupEventArgs`  are populated by MSI runtime. This is because some of them are only available after the installation (e.g. session.Property("Installed"))._
+
+You have some level of control over the way three MSI events are scheduled. Thus you can set the desired event execution model but assign the corresponding event-execution property. These are the default values of the tree MSI events supported by WixSharp:
+
+```C# 
+Project.LoadInstallEventExecution = EventExecution.MsiSessionScopeImmediate;
+Project.BeforeInstallEventExecution = EventExecution.MsiSessionScopeImmediate;
+Project.AfterInstallEventExecution = EventExecution.MsiSessionScopeDeferred;
+```
+
+There is a challenge with elevating events/CA. MSI does not provide any mechanism for that and developers usually achieve this by combining `Execute.Deferred` and `InstallScope.perMachine`. However, if you have to use `InstallScope.perMachine` then you have no MSI means to achieve the elevation.
+
+WixSharp provides a workaround for that. Thus there is a special `EventExecution` value that allows execution of the event in a separate elevated process regardless of how the even CA was scheduled. In the example below The event CA is scheduled as an immediate CA for per-user installation and yet, the event will be elevated at runtime.
+
+```C#
+project.Scope = InstallScope.perUser;
+project.BeforeInstallEventExecution = EventExecution.ExternalElevatedProcess;
+```  
+
+Note, in all cases of elevation (via deferred CA or elevated event host process) the session object is disconnected and you can only access it via `session.Property("prop-name")` syntax as it is described in the previous section.  
+
 
 ### Handling runtime exceptions - Unhandled Exception event
 
