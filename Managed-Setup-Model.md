@@ -107,7 +107,7 @@ project.Scope = InstallScope.perUser;
 project.BeforeInstallEventExecution = EventExecution.ExternalElevatedProcess;
 ```  
 
-Note, in all cases of elevation (via deferred CA or elevated event host process) the session object is disconnected and you can only access it via `session.Property("prop-name")` syntax as it is described in the previous section.  
+Note, in all cases of elevation (via deferred CA or elevated event host process) the session object is disconnected and you can only access it via `session.Property("prop-name")` syntax. If you try to access any other `Session` properties or methods it will trigger the exeption.  
 
 
 ### Handling runtime exceptions - Unhandled Exception event
