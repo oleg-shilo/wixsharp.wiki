@@ -60,10 +60,9 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
 
 You will need to use at least one NuGet package `WixSharp.bin` and have WiX installed (can also be used as a package). 
 
-These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can use: 
 _Note, it is highly recommended that instead of importing packages manually you create your Visual Studio project from the appropriate [WixSharp template](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates)._
 
-`nuget list wixsharp*`
+These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can use: `nuget list wixsharp*`
 
 - WixSharp compilers and dependencies
   - WixSharp 
