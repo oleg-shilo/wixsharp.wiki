@@ -37,21 +37,41 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
   - Install it from WiX home page or
   - Import it as a WixSharp nuget package (WixSharp.wix.bin) in your project. 
 - WiX4
-  - Install it as a .NET tool
+  - Install it as a .NET tool (requires .NET SDK)
     ```
     dotnet tool install --global wix
     ``` 
+    <details>
+    <summary>Building MSI without .NET SDK...</summary> <br/>
+    WixSharp by design relies on WiX toolchain. Thus WiX Toolset needs to be deployed on the build system. 
+    WiX Toolset in turn relies on .NET SDK as a <a href="https://wixtoolset.org/docs/intro/">default distribution mechanism</a> for WiX tools.  Thus you need to install .NET SDK v8.0 or higher. <br/> <br/>
+    WixSharp has no runtime dependency on .NET SDK and it can fully function without it. However, it may still try to use <i>dotnet.exe</i> (part of SDK) to automatically install WiX tools if they are not present.<br/> <br/>
+    If for whatever reason you want to build msi on a system that does not have .NET SDK installed you need to bring all WiX tools by any other means. You will also need to disable WixSharp auto-installation of WiX Tools. You can do that starting from v2.3.0 by setting the location of all WiX tools manually:<br/> <br/>
+    <pre>
+    WixTools.SignTool = @"<path>\signtool.exe";
+    WixTools.MakeSfxCA = @"<path>\WixToolset.Dtf.MakeSfxCA.exe";
+    WixTools.Heat = @"<path>\heat.exe";
+    WixTools.DtfWindowsInstaller = @"<path>\WixToolset.Dtf.WindowsInstaller.dll";
+    WixTools.WixToolsetMbaCore = @"<path>\WixToolset.Mba.Core.dll";
+    WixTools.SfxCAx64 = @"<path>\x64\SfxCA.dll";
+    WixTools.SfxCAx86 = @"<path>\x86\SfxCA.dll";
+    </pre>
+    </details>
 
 You will need to use at least one NuGet package `WixSharp.bin` and have WiX installed (can also be used as a package). 
 
 These are the [packages](https://www.nuget.org/packages?q=WixSharp) that you can use: 
-`nuget list wixsharp*`
+_Note, it is highly recommended that instead of importing packages manually you create your Visual Studio project from the appropriate [WixSharp template](https://github.com/oleg-shilo/wixsharp/wiki/VS2019-%E2%80%93-2022-Templates)._
 
+`nuget list wixsharp*`
 
 - WixSharp compilers and dependencies
   - WixSharp 
   - WixSharp.bin 
-  - WixSharp.wix.bin 
+  - WixSharp.WPF.bin
+  - WixSharp_wix4.bin
+  - WixSharp.Core
+  - ... 
 
 - WixSharp extensions
   - NineDigit.WixSharpExtensions (an excellent usage sample can be found here: https://github.com/ninedigit/wixsharpextensions/wiki/Setup-for-ASP.NET-Core-application)
