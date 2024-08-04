@@ -1,4 +1,5 @@
 ## Wix# (WixSharp)   managed interface for WiX
+
 _The project has been migrated to GitHub from CodePlex: [Wix#](https://wixsharp.codeplex.com/). Thus some links may still point to CodeProject Wiki articles._
 
 >_The first publicly available version of Wix# was published in 2009 on CodeProject. The original [CodeProject article](http://www.codeproject.com/KB/install/WixSharpArticle.aspx) along with this [interview for InfoQ](http://www.infoq.com/articles/WixSharp) offer the best explanations of the reasons behind Wix#. They describe very well the problems and common deployment challenges that Wix# is trying to solve. They also provides a good overview of the existing deployment authoring solutions and approaches._
@@ -42,7 +43,7 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
     dotnet tool install --global wix
     ``` 
     <details>
-    <summary>Building MSI without .NET SDK (click to expand)...</summary> <br/>
+    <summary><u title="Click to expand" style="color:blue; cursor: pointer;">Building MSI without .NET SDK...</u></summary> <br/>
     WixSharp by design relies on WiX toolchain. Thus WiX Toolset needs to be deployed on the build system. 
     WiX Toolset in turn relies on .NET SDK as a <a href="https://wixtoolset.org/docs/intro/">default distribution mechanism</a> for WiX tools. Thus you need to install .NET SDK v8.0 or higher. <br/> <br/>
     WixSharp has no runtime dependency on .NET SDK and it can fully function without it. However, it may still try to use <i>dotnet.exe</i> (part of SDK) to automatically install WiX tools if they are not present.<br/> <br/>
