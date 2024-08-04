@@ -42,9 +42,9 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
     dotnet tool install --global wix
     ``` 
     <details>
-    <summary>Building MSI without .NET SDK...</summary> <br/>
+    <summary>Building MSI without .NET SDK (click to expand)...</summary> <br/>
     WixSharp by design relies on WiX toolchain. Thus WiX Toolset needs to be deployed on the build system. 
-    WiX Toolset in turn relies on .NET SDK as a <a href="https://wixtoolset.org/docs/intro/">default distribution mechanism</a> for WiX tools.  Thus you need to install .NET SDK v8.0 or higher. <br/> <br/>
+    WiX Toolset in turn relies on .NET SDK as a <a href="https://wixtoolset.org/docs/intro/">default distribution mechanism</a> for WiX tools. Thus you need to install .NET SDK v8.0 or higher. <br/> <br/>
     WixSharp has no runtime dependency on .NET SDK and it can fully function without it. However, it may still try to use <i>dotnet.exe</i> (part of SDK) to automatically install WiX tools if they are not present.<br/> <br/>
     If for whatever reason you want to build msi on a system that does not have .NET SDK installed you need to bring all WiX tools by any other means. You will also need to disable WixSharp auto-installation of WiX Tools. You can do that starting from v2.3.0 by setting the location of all WiX tools manually:<br/> <br/>
     <pre>
@@ -55,6 +55,7 @@ WixSharp uses various msi authoring tools (e.g. compiler, linker) that are part 
     WixTools.WixToolsetMbaCore = @"<path>\WixToolset.Mba.Core.dll";
     WixTools.SfxCAx64 = @"<path>\x64\SfxCA.dll";
     WixTools.SfxCAx86 = @"<path>\x86\SfxCA.dll";
+    WixTools.WixExtensionsDir = @"%userprofile%\.nuget\packages";
     </pre>
     </details>
 
