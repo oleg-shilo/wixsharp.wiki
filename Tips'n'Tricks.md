@@ -122,3 +122,34 @@ command: custom
 custom: tool
 arguments: 'install --global wix'
 ```
+
+### How to skip a dialog based on a runtime condition
+
+If you are using managed UI then it's easy. You just need to remove the not needed dialog from the runtime dialog sequence.Just iterate through the all dialogs, find the one you want to skip and remove it.
+
+If you want to do it before UI is displayed then you can do it from the UI Initialized event:
+
+```c#
+project.UIInitialized += e =>
+{
+    if (needToSkip)
+        e.ManagedUI.Shell.Dialogs.RemoveAt(1); // remove Licence dialog
+};
+```
+
+If you want to do it from a specific dialog then you do the same but from the dialog event handler. IE on next button click of a previous dialog
+```C#
+// WPF 
+public void GoNext()
+{
+    if (needToSkip)
+        this.shell.Dialogs.RemoveAt(1); // remove Licence dialog
+}
+
+// WinForm
+void next_Click(object sender, EventArgs e)
+{
+    if (needToSkip)
+        this.Shell.Dialogs.RemoveAt(1); // remove Licence dialog
+}
+```
