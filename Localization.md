@@ -158,6 +158,28 @@ Working sample: [Source/src/WixSharp.Samples/Wix# Samples/Managed Setup/MultiLan
 
 Note, because WixSharp's UI dialogs are nothing else but WinForms/WPF controls, you can also utilize .NET localization resource-based approach (*.resx) as well.
 
+#### UI Localization algorithm
+
+At runtime, when the dialog is loaded, WixSharp will always try to translate the labels text and button titles with the localization information you embedded in MSI (section above).
+
+In your custom Dialog WixSharp will iterate through all child elements of the dialog and and perform translations on:
+
+1. WinForm: all `System.Windows.Forms.Control.Text` 
+2. WPF: all `SystemWindows.Controls.TextBlock.Text`  
+3. WPF: all `SystemWindows.Controls.ContentControl.Content` 
+
+If you need to update textual content on any other controls/elements and their properties, then you need to do the localization manually:
+
+```c#
+this.Loaded += (s, e) // dialog Loaded event
+{
+    TextBox.Text = "[EnterPasswordPrompt]"LocalizeWith(ManagedFormHost.Runtime.Localize);
+}
+...
+MessageBox.Show("This is the localized text:\n[WelcomeDlgDescription]".LocalizeWith(ManagedFormHost.Runtime.Localize),
+                "Message localization example.");
+```
+
 ### Add-hock localization
 
 If you have a few custom elements on the stock dialog or a complete custom dialog, you may choose to avoid customizing wxl file(s) and provide localization for a few new UI elements by just extending wxl-based resources (translations) at runtime from the user-defined C# routine.
