@@ -53,4 +53,15 @@ static class WixSharpExtensions
 ```
 However,  you will need a properly licenced (quite expensive) account from FireGiant (see [this info](https://www.firegiant.com/docs/fg-wix/getting-started/firegiant-licensing/)).
  
-There was some discussion of this matter that you may find useful: https://github.com/oleg-shilo/wixsharp/issues/1708.
+There was some talk about this that you may find useful: https://github.com/oleg-shilo/wixsharp/issues/1708.
+
+Be aware that FireGiant MSIX extension is still raw as of Jan-2025. Thus the only [sample found](https://www.firegiant.com/docs/fg-wix/msix/applications-in-msix-packages/) at that time contains invalid attribute `msix:Application.OverrideDisplayName` and there was no documentation on the XML schema to verify or address that. 
+
+
+
+
+
+
+
+
+
