@@ -14,4 +14,5 @@
 * Product Roadmap
   * [WixSharp and WiX4](WixSharp-and-WiX4)
   * [WixSharp API](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
+  * [WixSharp and MSIX](https://github.com/oleg-shilo/wixsharp/wiki/Support-for-MSIX)
 * [Tips'n'Tricks](https://github.com/oleg-shilo/wixsharp/wiki/Tips'n'Tricks)
