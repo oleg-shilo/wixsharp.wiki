@@ -12,7 +12,7 @@
   * [.NET Core support (.NET 8)](https://github.com/oleg-shilo/wixsharp/wiki/.NET-Core-support)
 * [Samples Library](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples)
 * Product Roadmap
-  * [WixSharp and WiX4](WixSharp-and-WiX4)
+  * [WixSharp and WiX4 (or later)](WixSharp-and-WiX4)
   * [WixSharp API](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
   * [WixSharp and MSIX](https://github.com/oleg-shilo/wixsharp/wiki/Support-for-MSIX)
 * [Tips'n'Tricks](https://github.com/oleg-shilo/wixsharp/wiki/Tips'n'Tricks)
