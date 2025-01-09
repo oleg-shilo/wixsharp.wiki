@@ -1,10 +1,10 @@
-This page, to some degree, is "under construction".
-
-If you are to make any contribution to WiX4 codebase please do it in the `wix-v4-master` branch
+> [!NOTE]  
+> - WiX 4.0 introduced the new model for the MSI build toolchain (e.g. distribution of WiX compilers as .NET Tools packages). WixSharp capitalizes on this model by automatically targeting even the future versions of WiX tools present in the build environment. The WixSharp WiX4 codebase releases targeting WiX 4.0 work seamlessly with later WiX releases (e.g. WiX 5.0).
+> - If you are to make any contribution to WiX4 codebase please do it in the `wix-v4-master` branch.
 
 ## Why WiX4?
 
-With the release of WiX v4 on April 5 2023, the need for its integration with WixSharp become a logical step in the evolution of WixSharp as a product.
+With the release of WiX v4 on April 5 2023, the need for its integration with WixSharp became a logical step in the evolution of WixSharp as a product.
 
 Though, it must be said that there is no strong technical reason for WixSharp to do anything about WiX v4. Why that?
 
@@ -29,8 +29,6 @@ After reaching maturity `WiXSharp-WiX4` will be distributed under the name of `W
 And at some point `WiXSharp-WiX3` will become obsolete and retired in its own GitHub repository:
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/2ed4ce17-2515-4a66-893c-c535abe311bb)
-
-
 
 Some interesting discussions and notes:
 - https://github.com/wixtoolset/issues/issues/7670
