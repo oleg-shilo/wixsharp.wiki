@@ -5,6 +5,9 @@ There are two scenarios of how you can build MSIX with WixSharp:
 
 ## Using MsixPackagingTool from MSIX toolset
 
+Dependency: MsixPackagingTool and MSIX drive<br>
+Documentation: https://learn.microsoft.com/en-us/windows/msix/packaging-tool/create-app-package
+
 You can find a working sample [here](https://github.com/oleg-shilo/wixsharp/tree/master/Source/src/WixSharp.Samples/Wix%23%20Samples/Build-MSIX).
 
 This is how you can build MSIX in this sample:
@@ -28,6 +31,8 @@ Note WixSharp still does not offer a true API for building MSI. Instead, it show
 WixSharp does the heavy lifting by updating the MSIX template with the product information available from the msi file. WixSharp also takes care of invoking MSIX compiler with the required CLI parameters.
 
 ## Using FireGiant.HeatWave.BuildTools.Msix extension.
+
+Documentation: https://www.firegiant.com/docs/fg-wix/msix/integrating-the-firegiant-msix-extension/
 
 This is an example of adding a `FireGiant.HeatWave.BuildTools.Msix.wixext` WiX elements and engaging WiX tools for building MSIX:
 
