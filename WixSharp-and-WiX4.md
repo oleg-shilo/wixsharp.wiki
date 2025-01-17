@@ -2,6 +2,15 @@
 > - WiX 4.0 introduced the new model for the MSI build toolchain (e.g. distribution of WiX compilers as .NET Tools packages). WixSharp capitalizes on this model by automatically targeting even the future versions of WiX tools present in the build environment. The WixSharp WiX4 codebase releases targeting WiX 4.0 work seamlessly with later WiX releases (e.g. WiX 5.0).
 > - If you are to make any contribution to WiX4 codebase please do it in the `wix-v4-master` branch.
 
+> [!NOTE]  
+> WiX Toolset version 3 is no longer actively maintained by the WiX team. The latest release, WiX v3.14.1, was provided to address specific vulnerabilities, with a strong recommendation to upgrade to WiX v4.0 or later. 
+> [GitHub](https://github.com/wixtoolset/wix3/releases?utm_source=chatgpt.com)
+> For up-to-date features, security updates, and support, it's advisable to migrate to WiX v4.0 or the latest version, WiX v5.0.2, released on October 4, 2024.
+
+While WixSharp successfully migrated to WiX4 and later to WiX5, this page is still useful for highlighting the differences between WiX editions.
+
+---
+
 ## Why WiX4?
 
 With the release of WiX v4 on April 5 2023, the need for its integration with WixSharp became a logical step in the evolution of WixSharp as a product.
