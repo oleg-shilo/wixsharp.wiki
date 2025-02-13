@@ -174,7 +174,9 @@ project.SignAllFiles = true;
 ### How to handle FormClosing Event in custom UI
 
 If you are using Custom UI then your dialogs will be hosted in the top-level WinForm (shell) and all `Closing` events will be triggered there.
-Thus you will need to subscribe for the top level form dialog events instead. This is how you can do it in WPF dialog:
+Thus you will need to subscribe for the top level form dialog events instead. 
+
+This is how you can do it in WPF dialog:
 
 ```C#
 public partial class WelcomeDialog : WpfDialog, IWpfDialog
@@ -191,4 +193,24 @@ public partial class WelcomeDialog : WpfDialog, IWpfDialog
 
         ViewModelBinder.Bind(new CustomDialogModel { Host = ManagedFormHost }, this, null);
     } 
+```
+
+For WinForms it is the same approach with a very slight difference.
+
+```c#
+public partial class UserNameDialog : ManagedForm, IManagedDialog
+{
+    public UserNameDialog()
+    {
+        InitializeComponent();
+    }
+
+    void UserNameDialog_Load(object sender, EventArgs e)
+    {
+        var topWindow = this.Parent as Form;
+        topWindow.FormClosing += (s, _) =>
+        {
+            MessageBox.Show("Closing...");
+        };
+        . . .
 ```
