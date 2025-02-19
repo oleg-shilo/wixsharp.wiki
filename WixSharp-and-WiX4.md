@@ -6,7 +6,20 @@
 > [GitHub](https://github.com/wixtoolset/wix3/releases?utm_source=chatgpt.com)
 > For up-to-date features, security updates, and support, it's advisable to migrate to WiX v4.0 or the latest version, WiX v5.0.2, released on October 4, 2024.
 
-While WixSharp successfully migrated to WiX4 and later to WiX5, this page is still useful for highlighting the differences between WiX editions.
+## Migrating from WixSharp codebase targeting WiX3
+
+The whole idea of WixSharp is to shield the developers from the details of WiX when it's possible/appropriate. Thus in most cases, you will only need to update the WixSharp NuGet packages and that's it.  
+
+Of course, the breaking changes will need special attention. IE starting from WiX4 support for `Driver` has been dropped so you will need to make your decision about that.
+
+WixSharp has already done work for remapping WixSharp API to the new WiX4 schema so you do not need to actively redesign your code. WiX team also did an excellent job of providing fixing suggestions on the compile failures caused by the compatibility issues. Thus if you stumble on the case when WixSharp does not cover new schema and does not offer any workaround, please log this issue and it will be addressed promptly.
+
+Custom UI support is practically the same. No changes for the developers. All things are remapped to WiX4. Unless you are just using very old templates. Thus the review of the custom UI is highly recommended. You can just create a WiX4 custom UI project in VS and compare the dialog's new 
+initialization routine to the one that you were using in your codebase now.
+
+---
+
+While WixSharp successfully migrated to WiX4 and later to WiX5, the below sections on this page are still useful for highlighting the differences between WiX editions. So you can treat it as legacy documentation.
 
 ---
 
@@ -20,7 +33,7 @@ WiX was the answer to the absurd situation when MSI toolchain was virtually abse
 
 WixSharp is the answer to the situation when you need to think about your setup not in the deployment scenario categories but in setup database tables. WixSharp lets developers define deployment as "I want to deploy these files to this location" and "I want to execute this behaviour at this stage of installation". All this with a single tool (VS/MSBuild) and with a single setup file with the first-class programming language C#. And a cherry on top is the ability to build setup custom UI with a proper UI framework (standard WinForms or WPF) as opposed to MSI/WiX clumsy exotic XML-based markup with zero tooling support (e.g. UI Designer).   
 
-Thus WixSharp already allows all this with WiX v3 so why to go with WiX v4?
+Thus WixSharp already allows all this with WiX v3 so why go with WiX v4?
 
 Well, there are a few good reasons. 
 
