@@ -57,3 +57,17 @@ Some interesting discussions and notes:
 - https://github.com/wixtoolset/issues/issues/7625
 - https://github.com/oleg-shilo/wixsharp/issues/1282
 - https://github.com/oleg-shilo/wixsharp/issues/1281
+
+## Migrating WixSharp solution from targeting WiX3 to WiX4+
+
+The migration path can be accomplished by following one of these approaches:
+
+1. Using that latest WixSharp nuget package. 
+   This brings the required compilers and the integration with the WiX toolset installed. This step is nothing else but a trivial change of the nuget package  `WixSharp` -> `WixSharp_wix4`. You may need to address some compile errors if the API you were using before is no longer available.  
+
+2. You can update your project structure to the new WiX4+ compatible schema either by creating the new project from SV WixSharp project templates and bringing your business logic into it.
+  Alternatively, you can update the project file manually to import the correct nuget packages and have the required post-build steps.
+  To see what exactly the exact changes between WiX3 and WiX4+ templates, you can analyse [WixSharp (WiX3-4).zip](bin/WixSharp%20%28WiX3-4%29.zip) file. It contains two sample templates that were created for the most comprehensive scenario - "Custom UI". 
+  The KDif3 screenshot below shows only a few different files. Though only one (*.csproj) has some meaningful changes. The rest is just random GUID difs and the "using ..." order.
+
+![image](https://github.com/user-attachments/assets/3c6cd42d-71db-4133-8a9e-b0dd589c5a18)
