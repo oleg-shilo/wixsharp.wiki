@@ -1,8 +1,8 @@
-# WiX6 Licencing
+# WiX6 Changes
 
 Starting from [WiX Toolset v6 is distributed](https://github.com/wixtoolset#open-source-maintenance-fee) under a new licencing model [Open Source Maintenance Fee](https://opensourcemaintenancefee.org/)
 
-## WiX6 Licencing - impact on WixSharp
+## Impact on WixSharp
 
 No impact.
 - WixSharp is not built with WiX Toolset
@@ -17,7 +17,7 @@ The relationship between WiX and WixSharp is somewhat similar to the relationshi
 
 Note, the WixSharp legacy package '[WixSharp.wix.bin](https://www.nuget.org/packages/WixSharp.wix.bin)' that does include WiX binaries is discontinued. Currently, it is only available for demo/debugging purposes and is not used by any current WixSharp nuget packages. These legacy WiX binaries are the older ones (v3) that were distributed under [MS-RL license](https://licenses.nuget.org/MS-RL). licence.
 
-## WiX6 Licencing - impact on developers
+## Impact on developers
 
 As stated before, WixSharp does not distribute WiX toolset but only assists the user with using these tools. This means that the developers will need to decide which version of WiX to use based on the licensing implications.
 
