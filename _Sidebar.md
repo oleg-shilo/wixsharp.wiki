@@ -15,5 +15,6 @@
   * [WixSharp and WiX4 (or later)](WixSharp-and-WiX4)
   * [WixSharp API](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
   * [WixSharp and MSIX](https://github.com/oleg-shilo/wixsharp/wiki/Support-for-MSIX)
+  * [WiX 6 Licensing](https://github.com/oleg-shilo/wixsharp/wiki/New-WiX-v6-Licencing-Model)
 * [Tips'n'Tricks](https://github.com/oleg-shilo/wixsharp/wiki/Tips'n'Tricks)
 * [Code Contributions Guideline](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)
