@@ -219,5 +219,16 @@ public partial class UserNameDialog : ManagedForm, IManagedDialog
 
 There is an excellent discussion with the solution on this topic: [discussion #1742](https://github.com/oleg-shilo/wixsharp/discussions/1742#discussioncomment-12138388)
 
+### How to persist bundle variables
 
+You should declare them as persisted. Then you can use them as even if your session was interrupted (e.g. for reboot).
+
+```c#
+bundle.Variables = new[]
+{
+    new Variable("LogFileLocation", @"C:\temp\setup.log") { Persisted = true  },
+    . . .
+```
+
+Special thanks to @AwesomeM4rc for conducting the investigation and [capturing the result](https://github.com/oleg-shilo/wixsharp/discussions/1779#discussioncomment-12910908). 
 
