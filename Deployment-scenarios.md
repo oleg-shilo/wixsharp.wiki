@@ -655,9 +655,9 @@ The equivalent Wix# statement semantically is very similar. The `DialogSequence`
 ```C#
 project.CustomUI = 
         new DialogSequence()
-           .On(Dialogs.WelcomeDlg, Buttons.Next, 
+           .On(NativeDialogs.WelcomeDlg, Buttons.Next, 
                new ShowDialog(Dialogs.InstallDirDlg))
-           .On(Dialogs.InstallDirDlg, Buttons.Back, 
+           .On(NativeDialogs.InstallDirDlg, Buttons.Back, 
                new ShowDialog(Dialogs.WelcomeDlg));
 ``` 
 
