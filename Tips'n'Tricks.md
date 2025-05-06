@@ -1,4 +1,5 @@
 ### How to make the Winform Dialogs look "Nice" (Not Fuzzy) for high res scaled monitors
+
 ``` c#
     public class ManagedBa : BootstrapperApplication
     {
@@ -12,9 +13,12 @@
             base.OnStartup(args);
         }
 ```
-### Performance tips
+---
 
+### Performance tips
 Dedicated wiki page: https://github.com/oleg-shilo/wixsharp/issues/1173
+
+---
 
 ### Debugging
 
@@ -33,6 +37,7 @@ Note: Normally you will have two msiexec.exe processes: one is the system Window
 
 ![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/b031d822-d502-4ea0-a7f1-e77c33e9f5d5)
 
+---
 
 ### Checking prerequisite conditions as soon as possible.
 
@@ -55,6 +60,8 @@ Note, if you are using MSI native UI (or a third-party EmbeddedUI) you will not 
 In this case the only way to implement a universal generic checking is to use a bootstrapper with a single item (your msi) and the custom BA where you do your checking. 
 
 While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for fraction of the cost. 
+
+---
 
 ### Showing MSI internal UI from bootstrapper application
 
@@ -109,6 +116,7 @@ public class ManagedBA : mba.BootstrapperApplication
 ``` 
 See an interesting relevant discussion here: https://github.com/oleg-shilo/wixsharp/issues/1554
 
+---
 
 ###  Azure pipeline build 
 
@@ -122,6 +130,8 @@ command: custom
 custom: tool
 arguments: 'install --global wix'
 ```
+
+---
 
 ### How to skip a dialog based on a runtime condition
 
@@ -154,6 +164,8 @@ void next_Click(object sender, EventArgs e)
 }
 ```
 
+---
+
 ### How to sign all WixSharp DLLs 
 
 All WixSharp SDK assemblies are already signed. However, any other files included in the msi package may not be as normally it is a developer's responsibility to sign them. This can be assisted with WixSharp though. Thus by setting `project.SignAllFiles` to true you can trigger signing the files included in the MSI just before assembling the msi file. And you can control some aspects of the signing process (e.g. which files to sign) via `Compiler.SignAllFilesOptions` settings. See [signing](https://github.com/oleg-shilo/wixsharp/blob/wix-v4-master/Source/src/WixSharp.Samples/Wix%23%20Samples/Signing/setup.cs) sample.
@@ -170,6 +182,8 @@ project.DigitalSignature = new DigitalSignature
                 }
 project.SignAllFiles = true;
 ```
+
+---
 
 ### How to handle FormClosing Event in custom UI
 
@@ -215,9 +229,13 @@ public partial class UserNameDialog : ManagedForm, IManagedDialog
         . . .
 ```
 
+---
+
 ### Signing files with Azure Trusted Signing
 
 There is an excellent discussion with the solution on this topic: [discussion #1742](https://github.com/oleg-shilo/wixsharp/discussions/1742#discussioncomment-12138388)
+
+---
 
 ### How to persist bundle variables
 
@@ -232,3 +250,41 @@ bundle.Variables = new[]
 
 Special thanks to @AwesomeM4rc for conducting the investigation and [capturing the result](https://github.com/oleg-shilo/wixsharp/discussions/1779#discussioncomment-12910908). 
 
+---
+
+### Semantic Versioning Support
+
+You can partially use Semantic Versioning (SemVer) in an MSI built with WixSharp — but with important limitations due to the Windows Installer format.
+
+**🔍 Why the Limitation?**
+
+The **Windows Installer (MSI) format** only supports versions in this format:
+`major.minor.build`
+
+- Each part must be a **non-negative integer**
+- Values must be in range `0–65535`
+- **No support for:**
+        - Pre-release tags like `-beta, -rc.1`
+        - Metadata like `+build.123`
+
+So **you can't directly use full SemVer** (e.g., `1.2.3-beta+sha.d34db33f`) in the `Version` field of your .msi.
+
+**✅ What You Can Do**
+
+**✔️ Use Numeric SemVer Core: `MAJOR.MINOR.PATCH`**
+
+You can directly use numeric SemVer versions, like:
+`project.Version = new Version("1.2.3");`
+
+**✔️ Encode Pre-release/Build Info Elsewhere**
+
+To include semver metadata like `-beta`, `+git.sha`, you can:
+
+1. Append it to the MSI filename, e.g.,
+    `MyApp-1.2.3-beta.msi`
+2. Write it into Add/Remove Programs (ARP) using ARPCOMMENTS or ARPPRODUCTICON
+3. Use a CustomAction to write full version info into:
+    - Registry
+    - A config file
+    - A desktop shortcut name
+    - etc.
