@@ -93,7 +93,7 @@ _Note that not all properties of the `SetupEventArgs`  are populated by MSI runt
 You have some level of control over the way three MSI events are scheduled. Thus you can set the desired event execution model but assign the corresponding event-execution property. These are the default values of the tree MSI events supported by WixSharp:
 
 ```C# 
-Project.LoadInstallEventExecution = EventExecution.MsiSessionScopeImmediate;
+Project.LoadEventExecution = EventExecution.MsiSessionScopeImmediate;
 Project.BeforeInstallEventExecution = EventExecution.MsiSessionScopeImmediate;
 Project.AfterInstallEventExecution = EventExecution.MsiSessionScopeDeferred;
 ```
