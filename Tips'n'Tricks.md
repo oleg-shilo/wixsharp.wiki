@@ -62,7 +62,18 @@ In this case the only way to implement a universal generic checking is to use a 
 While it's possible (e.g. MultiLanguageSupport sample) it seems like a very over-engineered solution for such a simple task. Thus you may want to consider a very simple functional equivalent but without a hefty price tag - [Self-executable_Msi](https://github.com/oleg-shilo/wixsharp/blob/6a60ce1f777c900b757da44b5926e0338d3a26eb/Source/src/WixSharp.Samples/Wix%23%20Samples/Managed%20Setup/Self-executable_Msi/setup.cs). It does the same thing but for fraction of the cost. 
 
 ---
+### Cannot change Dialog size for CustomDialog.
 
+The setup dialogs are just child elements (pages) of the shell window (top-level dialog). These pages are dynamically replaced when setup progresses to the next step in the sequence.
+
+Thus, if you want to change the size of the visible dialog you need to simply traverse top to all parents until you reach the dialog without a parent (shell window) and then change its size.
+
+Or you can just call:
+```c#
+project.UILoaded += e => e.ManagedUI.SetSize(800, 800);
+```
+
+---
 ### Showing MSI internal UI from bootstrapper application
 
 If you are using stock BA application(s) then displaying MSI UI is done by setting the MSI package `DisplayInternalUI` and using an appropriate BA application:
