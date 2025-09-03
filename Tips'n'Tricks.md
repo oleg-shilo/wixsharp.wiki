@@ -196,6 +196,12 @@ project.SignAllFiles = true;
 
 ---
 
+### Signing files with Azure Trusted Signing
+
+There is an excellent discussion with the solution on this topic: [discussion #1742](https://github.com/oleg-shilo/wixsharp/discussions/1742#discussioncomment-12138388)
+
+---
+
 ### How to handle FormClosing Event in custom UI
 
 If you are using Custom UI then your dialogs will be hosted in the top-level WinForm (shell) and all `Closing` events will be triggered there.
@@ -239,12 +245,6 @@ public partial class UserNameDialog : ManagedForm, IManagedDialog
         };
         . . .
 ```
-
----
-
-### Signing files with Azure Trusted Signing
-
-There is an excellent discussion with the solution on this topic: [discussion #1742](https://github.com/oleg-shilo/wixsharp/discussions/1742#discussioncomment-12138388)
 
 ---
 
