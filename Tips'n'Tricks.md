@@ -263,6 +263,23 @@ Special thanks to @AwesomeM4rc for conducting the investigation and [capturing t
 
 ---
 
+### Setting Product Icon
+
+_Based on #1854_
+
+There are three distinctive use cases for displaying the product (custom) icon:
+
+1. Icon for the MSI file (not supported in WiX v5 and higher)
+2. Icon to appear in the AddRemovePrograms (ARP) applet
+3. Icon that appears in the Managed UI dialog. It is the very same icon that appears on the taskbar.
+
+The easiest way to do this is to use the extension method `SetProductIcon`:
+```c#
+project.SetProductIcon(@"release\app_icon.ico");
+```
+
+---
+
 ### Semantic Versioning Support
 
 You can partially use Semantic Versioning (SemVer) in an MSI built with WixSharp — but with important limitations due to the Windows Installer format.
