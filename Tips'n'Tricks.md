@@ -181,6 +181,8 @@ void next_Click(object sender, EventArgs e)
 
 ### How to sign all WixSharp DLLs 
 
+_See more details on the dedicated [text](https://github.com/oleg-shilo/wixsharp/wiki/Signing-Setup-Artifacts)_
+
 All WixSharp SDK assemblies are already signed. However, any other files included in the msi package may not be as normally it is a developer's responsibility to sign them. This can be assisted with WixSharp though. Thus by setting `project.SignAllFiles` to true you can trigger signing the files included in the MSI just before assembling the msi file. And you can control some aspects of the signing process (e.g. which files to sign) via `Compiler.SignAllFilesOptions` settings. See [signing](https://github.com/oleg-shilo/wixsharp/blob/wix-v4-master/Source/src/WixSharp.Samples/Wix%23%20Samples/Signing/setup.cs) sample.
 
 ```c#
