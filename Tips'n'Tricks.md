@@ -76,6 +76,8 @@ project.UILoaded += e => e.ManagedUI.SetSize(800, 800);
 ---
 ### Showing MSI internal UI from bootstrapper application
 
+_More info on custom BA can be found [here](https://github.com/oleg-shilo/wixsharp/wiki/Wix%23-Bootstrapper-integration-notes)_
+
 If you are using stock BA application(s) then displaying MSI UI is done by setting the MSI package `DisplayInternalUI` and using an appropriate BA application:
 
 _Show both standard BA and MSI UI:_
