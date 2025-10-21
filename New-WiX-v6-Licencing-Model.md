@@ -13,7 +13,7 @@ No impact.
 
 WiX is only a dependency of WixSharp, the same way as any other dependency package/tool.
 
-The relationship between WiX and WixSharp is somewhat similar to the relationship between Python and PyCharm (or Qt and VSCode). The two products are completely individual products, managed independently and distributed under individual licenses. Even though both products are involved in the delivering intended development experience to the user.  
+The relationship between WiX and WixSharp is somewhat similar to the relationship between Python and PyCharm (or VSCode). The two products are completely individual products, managed independently and distributed under individual licenses. Even though both products are involved in the delivering intended development experience to the user.  
 
 Note, the WixSharp legacy package '[WixSharp.wix.bin](https://www.nuget.org/packages/WixSharp.wix.bin)' that does include WiX binaries is discontinued. Currently, it is only available for demo/debugging purposes and is not used by any current WixSharp nuget packages. These legacy WiX binaries are the older ones (v3) that were distributed under [MS-RL license](https://licenses.nuget.org/MS-RL). licence.
 
