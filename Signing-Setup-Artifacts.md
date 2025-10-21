@@ -1,5 +1,3 @@
-## &lt;UNDER CONSTRUCTION&gt;
-
 ## Overview
 
 Signing all setup artifacts produced during WiX builds - such as MSI packages, bootstrapper EXEs, and cabinet files—is essential for ensuring authenticity, integrity, and trustworthiness of the installation process. 
@@ -44,6 +42,13 @@ You can either use one of the predefined `DigitalSignature` types:
             PfxFilePath = "TempTestCert.pfx",
             Password = "password123",
             Description = "MyProductMsi",
+        };
+. . .
+  bundle.DigitalSignature = new DigitalSignatureBootstrapper
+        {
+            PfxFilePath = "TempTestCert.pfx",
+            Password = "password123",
+            Description = "MyProductBundleMsi",
         };
 ```
 
