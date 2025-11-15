@@ -26,7 +26,8 @@ However, Wix# is different. While inheritably exhibiting all MSI limitations it 
 
 Managed Setup is a "lean setup", which delivers event-driven runtime behavior instead of action-scheduling normally enforced by MSI. Instead of dealing with ~80 execution steps, Managed Setup recognizes only the three most important installation events: Load, BeforeInstall and  AfterAinstall. The diagram below demonstrates the "placement" of these events concerning the major installation stages.  
 
-![image](https://github.com/oleg-shilo/wixsharp/assets/16729806/efbb4bbc-eacb-4de9-8f3f-d9b81677fbf1)
+<img width="1171" height="818" alt="image" src="https://github.com/user-attachments/assets/1021bad2-ad9e-444e-8fa1-fe57fd9c2a94" />
+
 
 Thus ManagedProject class allows developers to use an event-driven programming model so common in mainstream application development. 
 
@@ -62,6 +63,20 @@ Load          -> When.Before, Step.AppSearch, Execute.Immediate
 BeforeInstall -> When.Before, Step.InstallFiles, Execute.Immediate
 AfterInstall  -> When.After,  Step.InstallFiles, Execute.Deferred
 ```
+`Load` is a special case, as you can control which sequence it should be scheduled in by setting the `project.LoadEventScheduling` property.
+
+- `LoadEventScheduling.OnMsiLaunch` (current default)<br> 
+  Basically, it means "execute as soon as msi file is launched". Either when UI is loaded or a session is started in no-UI scenarios. 
+- `LoadEventScheduling.InExecute` (was default before v2.12)<br>
+  Schedule Load event in InstallExecuteSequence only.
+- `LoadEventScheduling.InUiAndExecute`<br>
+  Schedule Load event in both InstallUISequence and InstallExecuteSequence/Embedded UI)
+ 
+  
+
+
+
+
 
 Inside of the event handlers you have access to all session objects via ```SetupEventArgs``` argument:
 
