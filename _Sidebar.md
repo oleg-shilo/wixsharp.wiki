@@ -17,6 +17,6 @@
   * [WixSharp API](https://github.com/oleg-shilo/wixsharp/wiki/WixSharp-API-evolution)
   * [WixSharp and MSIX](https://github.com/oleg-shilo/wixsharp/wiki/Support-for-MSIX)
   * [WiX3, WiX4 and WiX6-7 integration](https://github.com/oleg-shilo/wixsharp/wiki/WiX-Toolchain-Integration-(Wix3,-Wix4,-WiX6%E2%80%907))
-    * [Licensing](https://github.com/oleg-shilo/wixsharp/wiki/New-WiX-v6-Licencing-Model)
+    * [WiX OSMF Licensing](https://github.com/oleg-shilo/wixsharp/wiki/New-WiX-v6-Licencing-Model)
 * [Tips'n'Tricks](https://github.com/oleg-shilo/wixsharp/wiki/Tips'n'Tricks)
 * [Code Contributions Guideline](https://github.com/oleg-shilo/wixsharp/wiki/Code-Contributions-Guideline)
