@@ -269,7 +269,9 @@ Special thanks to @AwesomeM4rc for conducting the investigation and [capturing t
 
 ### Dealing with "SFXCA: Failed to create temp directory. Error code 5 CustomAction WixSharp_InitRuntime_Action..."
 
-This error is the result of the effective permissions set on a given environment. It is neither triggered by WixSharp nor WiX runtimes. This is one of the most useful user findings for this problem: https://github.com/oleg-shilo/wixsharp/issues/1940#issuecomment-4915518157 
+This error is the result of the effective permissions set on a given environment. It is neither triggered by WixSharp nor WiX runtimes. This is one of the most useful user findings for this problem: https://github.com/oleg-shilo/wixsharp/issues/1940#issuecomment-4915518157
+
+Updating to a later version of WiX toolset (v5 and higher) may help.
 
 ---
 
@@ -294,20 +296,20 @@ project.SetProductIcon(@"release\app_icon.ico");
 
 You can partially use Semantic Versioning (SemVer) in an MSI built with WixSharp — but with important limitations due to the Windows Installer format.
 
-**🔍 Why the Limitation?**
+** Why the Limitation?**
 
 The **Windows Installer (MSI) format** only supports versions in this format:
 `major.minor.build`
 
 - Each part must be a **non-negative integer**
-- Values must be in range `0–65535`
+- Values must be in the range `0–65535`
 - **No support for:**
         - Pre-release tags like `-beta, -rc.1`
         - Metadata like `+build.123`
 
 So **you can't directly use full SemVer** (e.g., `1.2.3-beta+sha.d34db33f`) in the `Version` field of your .msi.
 
-**✅ What You Can Do**
+** What You Can Do**
 
 **✔️ Use Numeric SemVer Core: `MAJOR.MINOR.PATCH`**
 
