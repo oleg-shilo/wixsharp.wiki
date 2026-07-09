@@ -267,6 +267,12 @@ Special thanks to @AwesomeM4rc for conducting the investigation and [capturing t
 
 ---
 
+### Dealing with "SFXCA: Failed to create temp directory. Error code 5 CustomAction WixSharp_InitRuntime_Action..."
+
+This error is the result of the effective permissions set on a given environment. It is neither triggered by WixSharp nor WiX runtimes. This is one of the most useful user findings for this problem: https://github.com/oleg-shilo/wixsharp/issues/1940#issuecomment-4915518157 
+
+---
+
 ### Setting Product Icon
 
 _Based on #1854_
