@@ -38,7 +38,7 @@ MSI is using ProductUpgradeCode to implement upgrades. It is in fact a vital com
 
 Wix# is trying to bring some order into this. Instead of already taken ProductId and UpgradeCode (which are still available if required) it introduces ProductGUID (Project.GUID). Wix# compiler uses Project.GUID as a seed for deterministic auto-generation of both product Id and UpgradeCode. Thus you can have your deployment for two versions of the product as follows:
 ```C#
-//script AB
+//script A
 project.Version = new Version("1.0.0.0");
 project.GUID = new Guid("6f330b47-2577-43ad-9095-1861ba25889b");
  
